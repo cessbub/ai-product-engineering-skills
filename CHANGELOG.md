@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11.0, December 29, 2026
+
+- Three new skills for AI engineering: `ai-approach`, `eval-driven-development` and `ml-project`. With the skills already here, they cover 16 frameworks, from agent vs. workflow to CRISP-DM. They haven't been tested on real tasks yet.
+- Two new scripts: one compares setups by quality, cost and speed, and works out what a cascade would score. The other makes a confusion matrix with precision, recall and F1, next to a baseline.
+- `rag-architecture` explains the RAG triad, and `llm-error-analysis` says how to test a judge for habits such as preferring long answers.
+- Two skills pointed to skills that aren't in this repo. They now point to ones that are.
+
 ## 0.10.0, December 29, 2026
 
 - Four new skills for product and business judgment: `problem-framing`, `prioritize-work`, `business-case` and `product-metrics`. Together they cover 15 frameworks, from 5 Whys to HEART, and pick the one that fits your question. They haven't been tested on real tasks yet.

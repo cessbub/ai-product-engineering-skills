@@ -23,6 +23,9 @@ Find your situation, and say the line next to it. Your own words work too. To as
 | You start or inherit a repo | "Set this repo up for Claude Code" | A `CLAUDE.md` that matches the code, and safe permissions |
 | You aren't sure how to build it | "How should we build this?" | A two-page design with real options and a test plan |
 | A story is ready to become real | "Build this feature end to end" | Nine steps from requirement to live, fewer for a small change |
+| You aren't sure it needs AI, or an agent | "Should this be AI or just code?" | The simplest setup that works, and what would change that |
+| You're about to write the first prompt | "How will we know it works?" | Test cases, a baseline to beat, and the right measure |
+| You want to predict something from past data | "Predict which customers will leave" | A plan, an honest test, and whether a simple rule does as well |
 | Someone is typing numbers out of PDFs | "Pull these fields out of the invoices" | An extractor that shows its source and admits what it can't find |
 | People keep asking what's in the documents | "Build a chat over our policies" | Answers with sources, only from what each person may see |
 | People keep asking for numbers | "Let managers ask our database questions" | Agreed definitions, and answers tested against the right number |
@@ -34,6 +37,7 @@ Find your situation, and say the line next to it. Your own words work too. To as
 | --- | --- | --- |
 | You don't know what to test | "What should we test?" | The riskiest gaps first, and how to test the AI parts |
 | It works, and nobody can read it | "Clean up this code" | Easier code that does the same thing, one tested step at a time |
+| Someone says it's 95% accurate | "Is that accuracy any good?" | What it misses, what it gets mixed up, and what a constant answer would score |
 | You want a second look before merging | "Review this diff before I merge" | What would break, for whom, and the smallest fix |
 | The work is done, and not merged | "Open a PR for this" | A clear description, and help until it can be merged |
 | Checks are still done by hand | "Set up CI" | Automatic tests and releases, with a way back |
@@ -53,6 +57,7 @@ Find your situation, and say the line next to it. Your own words work too. To as
 | Nobody agrees on what success looks like | "What should we measure?" | A few numbers, each with a definition and a warning number |
 | Someone wants last week's numbers | "Show me last week's active users" | A checked number, one chart and a short report |
 | The AI gives bad answers | "Why does it keep getting this wrong?" | The causes, what to fix first, and tests so it stays fixed |
+| The AI is too slow or costs too much | "Can we use a smaller model?" | Setups compared by quality, cost and speed |
 | An import ran twice, or lost rows | "Can I rerun this safely?" | Where data gets lost or doubled, with proof |
 | A pod won't start | "Why is this pod crashing?" | The cause with evidence, and a command for you to approve |
 | Someone is about to change the servers | "Is this Terraform plan safe to apply?" | What would be deleted, opened up or wasted |

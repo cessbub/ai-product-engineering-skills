@@ -1,6 +1,6 @@
 # Skills catalog
 
-What each of the 37 skills does, what it needs, what it leaves behind, and what usually comes next. "Changes your code" means it edits or adds code as part of the job.
+What each of the 40 skills does, what it needs, what it leaves behind, and what usually comes next. "Changes your code" means it edits or adds code as part of the job.
 
 ## Product discovery
 
@@ -27,8 +27,11 @@ What each of the 37 skills does, what it needs, what it leaves behind, and what 
 
 | Skill | What it does | Start with | Leaves behind | Changes your code | Often next |
 |---|---|---|---|---|---|
+| [ai-approach](../skills/ai-approach/SKILL.md) | Chooses between code and AI, prompts and training, steps and agents, and which model | One task, and real examples | A one-page choice with numbers, `runs.jsonl` | No | `eval-driven-development` |
+| [eval-driven-development](../skills/eval-driven-development/SKILL.md) | Writes the tests first, and measures against a simple baseline | A task, and someone who knows the right answers | Test cases, a baseline, `results.jsonl` | Yes, tests | A build skill |
 | [document-extraction](../skills/document-extraction/SKILL.md) | Pulls fields out of documents, with a source for each value | Documents, and the fields you need | An extractor, `verify-extraction.ts` | Yes | `llm-error-analysis` |
 | [rag-architecture](../skills/rag-architecture/SKILL.md) | Answers questions from documents, with access rules and a tested search | Documents people ask about | A tested search, `questions.jsonl` | Yes | `llm-error-analysis` |
+| [ml-project](../skills/ml-project/SKILL.md) | Plans or rescues a model trained on your own data | Past examples with known results | A baseline, an honest test, what to try next | Yes | `pipeline-review` |
 | [llm-error-analysis](../skills/llm-error-analysis/SKILL.md) | Reads real AI outputs to find why they fail, and turns failures into tests | Real outputs, with their inputs | `labels.jsonl`, `eval-cases.jsonl`, `report.md` | Asks first | Whichever skill built the feature |
 
 ## Data engineering
@@ -91,6 +94,7 @@ The [independent-reviewer](../agents/independent-reviewer.md) agent answers "are
 | Someone asks for a chatbot | `problem-framing`, `ai-opportunity-assessment`, `business-case` |
 | Too many ideas | `prioritize-work`, `prd-writer` |
 | Deciding what to fix | `customer-feedback-analysis`, `prd-writer`, `user-stories` |
+| A new AI feature | `ai-approach`, `eval-driven-development`, a build skill, then `llm-error-analysis` |
 | A feature that gives bad answers | `llm-error-analysis`, the skill that built it, then `llm-error-analysis` again to compare |
 | Something broke | `incident-response`, `kubernetes-ops` if it runs in a cluster, the fix, then `production-watch` for a better alert |
 | A customer has a problem | `support-case`, then `incident-response` if others have it too |

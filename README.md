@@ -1,6 +1,6 @@
 # AI product engineering skills
 
-**37 skills and one reviewer that help one person build AI products with Claude Code, from the first client call to something safe to run.**
+**40 skills and one reviewer that help one person build AI products with Claude Code, from the first client call to something safe to run.**
 
 ---
 
@@ -89,7 +89,7 @@ The same Claude becomes a different persona when it loads different skills. Ther
 | **Product designer** | `prioritize-work` + `prd-writer` + `user-stories` + `uat-scenarios` + `docs-system` | Problem → what comes first → PRD → journey → stories → test scenarios → real people try it | "Act as my product designer" |
 | **Product researcher** | `customer-feedback-analysis` + `market-analysis` + `user-stories` | Collect feedback → find what hurts → compare with competitors → trend report | "Act as my product researcher" |
 | **Software engineer** | `ship-a-feature` + `testing-strategy` + `clean-code` + `review-changes` + `pull-request` + `ci-pipeline` | Requirement → design → code → test → clean up → pull request → release | "Act as my software engineer" |
-| **AI engineer** | `document-extraction` or `rag-architecture` + `llm-error-analysis` | Simplest version → read the failures → fix one thing → compare | "Act as my AI engineer" |
+| **AI engineer** | `ai-approach` + `eval-driven-development` + `document-extraction`, `rag-architecture` or `ml-project` + `llm-error-analysis` | AI or plain code → baseline → simplest version → read the failures → fix one thing → compare | "Act as my AI engineer" |
 | **Data engineer** | `pipeline-review` + `data-question-assistant` | Trace the data → run it twice → break it on purpose → fix in a safe order | "Act as my data engineer" |
 | **Data analyst** | `product-metrics` + `metric-report` + `data-question-assistant` | What to measure → "last week's active users" → find the table → SQL → chart → report | "Act as my data analyst" |
 | **Reliability engineer (SRE)** | `production-watch` + `incident-response` + `kubernetes-ops` + `infrastructure-review` | Alert → how bad is it → root cause → fix → tell people | "Act as my SRE" |
@@ -154,13 +154,13 @@ Skip the skills for a typo, a one-off script or a quick prototype with made-up d
 
 ## Skills catalog
 
-36 skills in seven areas, plus one that ties them together. The [full catalog](docs/skills-catalog.md) says what each one does, what it needs, which files it leaves behind and what usually comes next.
+39 skills in seven areas, plus one that ties them together. The [full catalog](docs/skills-catalog.md) says what each one does, what it needs, which files it leaves behind and what usually comes next.
 
 | Area | Skills |
 | --- | --- |
 | **Product discovery** | [problem-framing](skills/problem-framing/SKILL.md), [customer-feedback-analysis](skills/customer-feedback-analysis/SKILL.md), [market-analysis](skills/market-analysis/SKILL.md), [ai-opportunity-assessment](skills/ai-opportunity-assessment/SKILL.md), [business-case](skills/business-case/SKILL.md), [client-call-to-tickets](skills/client-call-to-tickets/SKILL.md) |
 | **Product design** | [prioritize-work](skills/prioritize-work/SKILL.md), [prd-writer](skills/prd-writer/SKILL.md), [user-stories](skills/user-stories/SKILL.md), [uat-scenarios](skills/uat-scenarios/SKILL.md), [docs-system](skills/docs-system/SKILL.md) |
-| **AI engineering** | [document-extraction](skills/document-extraction/SKILL.md), [rag-architecture](skills/rag-architecture/SKILL.md), [llm-error-analysis](skills/llm-error-analysis/SKILL.md) |
+| **AI engineering** | [ai-approach](skills/ai-approach/SKILL.md), [eval-driven-development](skills/eval-driven-development/SKILL.md), [document-extraction](skills/document-extraction/SKILL.md), [rag-architecture](skills/rag-architecture/SKILL.md), [ml-project](skills/ml-project/SKILL.md), [llm-error-analysis](skills/llm-error-analysis/SKILL.md) |
 | **Data engineering** | [pipeline-review](skills/pipeline-review/SKILL.md), [product-metrics](skills/product-metrics/SKILL.md), [metric-report](skills/metric-report/SKILL.md), [data-question-assistant](skills/data-question-assistant/SKILL.md) |
 | **Software engineering** | [technical-design](skills/technical-design/SKILL.md), [ship-a-feature](skills/ship-a-feature/SKILL.md), [testing-strategy](skills/testing-strategy/SKILL.md), [pull-request](skills/pull-request/SKILL.md), [ci-pipeline](skills/ci-pipeline/SKILL.md), [security-check](skills/security-check/SKILL.md), [pii-and-cost-check](skills/pii-and-cost-check/SKILL.md), [hardware-tuning](skills/hardware-tuning/SKILL.md) |
 | **Operations** | [production-watch](skills/production-watch/SKILL.md), [incident-response](skills/incident-response/SKILL.md), [support-case](skills/support-case/SKILL.md), [kubernetes-ops](skills/kubernetes-ops/SKILL.md), [infrastructure-review](skills/infrastructure-review/SKILL.md) |

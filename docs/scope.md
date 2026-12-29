@@ -10,7 +10,7 @@ The skills added in 0.8.0 are an exception. I wanted whole workflows for six mor
 
 | Left out | Why | Where to look |
 |---|---|---|
-| Judge prompts, annotation apps, scoring RAG answers | The people who teach this do it better | [ai-evals-course/evals-skills](https://github.com/ai-evals-course/evals-skills) |
+| Annotation apps, and judge prompts for every situation | The basics are in `llm-error-analysis` and `rag-architecture`. The people who teach this go deeper. | [ai-evals-course/evals-skills](https://github.com/ai-evals-course/evals-skills) |
 | Test-first coding, debugging, planning | Covered well already | [obra/superpowers](https://github.com/obra/superpowers) |
 | Spark, Kafka, dbt and warehouse guides | Each tool needs its own pack | [vaquarkhan/data-engineering-agent-skills](https://github.com/vaquarkhan/data-engineering-agent-skills) |
 | Billing, sign-in, email and launch | Belongs with a specific stack | [phuryn/product-engineering](https://github.com/phuryn/product-engineering) |
@@ -60,7 +60,9 @@ Every topic in the [enterprise-harness-engineering](https://github.com/addxai/en
 
 ## Frameworks, and who they come from
 
-Four skills use well-known product frameworks. The explanations, examples and scripts are my own, and the ideas belong to the people below.
+Several skills use well-known frameworks for product and AI work. The explanations, examples and scripts are my own, and the ideas belong to the people below.
+
+### Product and business
 
 | Framework | From | Here |
 |---|---|---|
@@ -78,3 +80,22 @@ Four skills use well-known product frameworks. The explanations, examples and sc
 | North Star Metric | Common in product teams. I couldn't confirm who was first. | `product-metrics` |
 | AARRR | Dave McClure | `product-metrics` |
 | HEART | Kerry Rodden, Hilary Hutchinson and Xin Fu, in a [2010 paper from Google](https://research.google/pubs/measuring-the-user-experience-on-a-large-scale-user-centered-metrics-for-web-applications/) | `product-metrics` |
+
+### AI engineering
+
+| Framework | From | Here |
+|---|---|---|
+| AI vs. deterministic programming | Common practice | `ai-approach`, `technical-design` |
+| Prompting vs. RAG vs. fine-tuning | Common practice | `ai-approach` |
+| Agent vs. workflow | The difference as described in Anthropic's [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) | `ai-approach` |
+| Human-in-the-loop | Common practice | `ai-approach` |
+| Quality, cost and latency trade-offs | Common practice | `ai-approach` |
+| Model cascading | Studied by Lingjiao Chen, Matei Zaharia and James Zou in [FrugalGPT](https://arxiv.org/abs/2305.05176) | `ai-approach` |
+| Baseline-first and eval-driven development | Common practice, with no single author I could find | `eval-driven-development` |
+| Precision, recall, F1 and the confusion matrix | Standard measures | `eval-driven-development` |
+| RAG architecture | See the list of repos above | `rag-architecture` |
+| RAG evaluation triad | TruEra, in [TruLens](https://trulens.org/getting_started/core_concepts/rag_triad) | `rag-architecture` |
+| Error taxonomy | See the list of repos above | `llm-error-analysis` |
+| LLM-as-a-judge | Its habits, such as preferring longer answers, are studied by Zheng and others in [a 2023 paper](https://arxiv.org/abs/2306.05685). Newer models may behave differently, so the skill tests for them. | `llm-error-analysis` |
+| Bias-variance trade-off | A classic idea in statistics, explained for neural networks by Geman, Bienenstock and Doursat in [1992](https://mlanthology.org/neco/1992/geman1992neco-neural) | `ml-project` |
+| CRISP-DM | [A group of companies](https://en.wikipedia.org/wiki/Cross-industry_standard_process_for_data_mining) in the late 1990s | `ml-project` |

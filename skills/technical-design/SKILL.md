@@ -45,6 +45,8 @@ For each step, choose the plainest thing that works.
 - A model: reading messy text or images, drafting, sorting by meaning
 - A person: anything that costs someone money, health, rights or safety if it's wrong
 
+`ai-approach` goes further: prompting, RAG or fine-tuning, workflow or agent, and which model.
+
 Give the model as little as it needs. It gets no secrets, no permission to change data directly, and no say in who may see what. Its answer is checked by code before it's saved or shown.
 
 ## 5. Compare real options

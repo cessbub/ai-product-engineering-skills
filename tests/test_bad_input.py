@@ -56,6 +56,8 @@ def scripts():
     read = [{"id": "a", "status": "ok", "fields": {"total": {"value": 5, "quote": "5"}, "po": None}}]
     backlog = examples("prioritize-work/references/format.md")[0]
     options = examples("business-case/references/format.md")[0]
+    setups = examples("ai-approach/references/format.md")[0]
+    labelled = examples("eval-driven-development/references/classification.md")[0]
     feedback, tags = examples("customer-feedback-analysis/references/format.md")
     labels = [
         {"id": "a", "sample": "random", "verdict": "fail", "note": "n", "type": "t", "cause": "model", "severity": "low", "judge": "fail"},
@@ -72,6 +74,8 @@ def scripts():
     return {
         "client-call-to-tickets/scripts/check_tickets.py": [ticket, "a call"],
         "ai-opportunity-assessment/scripts/assess.py": [ideas],
+        "ai-approach/scripts/compare_setups.py": [setups],
+        "eval-driven-development/scripts/classify_report.py": [labelled],
         "prioritize-work/scripts/rank.py": [backlog],
         "business-case/scripts/compare_costs.py": [options],
         "customer-feedback-analysis/scripts/count_themes.py": [feedback, tags],

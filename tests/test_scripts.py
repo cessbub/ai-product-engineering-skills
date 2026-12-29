@@ -53,7 +53,7 @@ class SkillFiles(unittest.TestCase):
         names = [p.name for p in SKILLS.iterdir() if p.is_dir()]
         for name in names:
             self.assertIn(f"](skills/{name}/SKILL.md)", readme)
-        self.assertEqual(len(names), 37, "update the number of skills in README.md, CLAUDE.md and marketplace.json")
+        self.assertEqual(len(names), 40, "update the number of skills in README.md, CLAUDE.md and marketplace.json")
         version = json.loads((ROOT / ".claude-plugin/plugin.json").read_text())["version"]
         self.assertIn(f"\n## {version}", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"))
         for link in re.findall(r"\]\((?!https?:)([^)#]+)\)", readme):
@@ -485,6 +485,77 @@ class CompareCosts(ScriptTest):
         self.assertEqual(code, 1)
         self.assertIn("is a guess, so give a range", out)
         self.assertIn("has no source", out)
+
+
+class CompareSetups(ScriptTest):
+    script = "ai-approach/scripts/compare_setups.py"
+
+    def run_setups(self, setups, *args):
+        rows = [{"id": f"c{n}", "setup": name, "right": right, "cost": cost, "seconds": seconds, **({} if sure is None else {"sure": sure})}
+                for name, cases in setups.items() for n, (right, cost, seconds, sure) in enumerate(cases)]
+        return self.run_script(self.script, self.write("r.jsonl", rows), *args)
+
+    def test_a_cascade_adds_up_cost_time_and_silent_mistakes(self):
+        small = [(True, .001, 1, True)] * 6 + [(False, .001, 1, False)] * 3 + [(False, .001, 1, True)]
+        code, out = self.run_setups({"small": small, "large": [(True, .01, 3, None)] * 10}, "--cascade", "small,large")
+        self.assertEqual(code, 0, out)
+        self.assertIn("| small, then large | 9 of 10 | 60% to 98% | 4.00 | 1.0s | 4.0s |", out)
+        self.assertIn("3 of 10 cases go on to large", out)
+        self.assertIn("small was sure and wrong 1 times: c9", out)
+
+    def test_picks_the_cheapest_that_is_good_enough_and_drops_a_loser(self):
+        setups = {"rules": [(n < 80, 0, .1, None) for n in range(100)], "mid": [(n < 95, .002, 1, None) for n in range(100)], "big": [(n < 95, .02, 4, None) for n in range(100)]}
+        code, out = self.run_setups(setups, "--min-right", "0.9", "--max-p95", "5")
+        self.assertEqual(code, 0, out)
+        self.assertIn("Cheapest that meets your limits: mid", out)
+        self.assertIn("big is no better than mid on anything", out)
+        self.assertNotIn("better than rules, but", out)
+        code, out = self.run_setups(setups, "--min-right", "0.99")
+        self.assertEqual(code, 1)
+        self.assertIn("Nothing meets your limits", out)
+
+    def test_refuses_an_unfair_comparison(self):
+        code, out = self.run_setups({"a": [(True, 1, 1, None)] * 3, "b": [(True, 1, 1, None)] * 2})
+        self.assertEqual(code, 1)
+        self.assertIn("b: no result for c2", out)
+
+
+class ClassifyReport(ScriptTest):
+    script = "eval-driven-development/scripts/classify_report.py"
+    pairs = [("urgent", "urgent")] * 6 + [("urgent", "normal")] * 4 + [("normal", "urgent")] * 2 + [("normal", "normal")] * 88
+
+    def report(self, *args, pairs=None, **files):
+        make = lambda ps: [{"id": f"m{n}", "truth": t, "predicted": p, "score": .9 if p == "urgent" else .1} for n, (t, p) in enumerate(ps)]
+        extra = [x for k, v in files.items() for x in (f"--{k}", self.write(f"{k}.jsonl", make(v)))]
+        return self.run_script(self.script, self.write("r.jsonl", make(pairs or self.pairs)), *extra, *args)
+
+    def test_matches_the_example_in_the_reference_page(self):
+        code, out = self.report()
+        self.assertEqual(code, 0, out)
+        self.assertIn("| **urgent** | 4 | 6 |", out)
+        self.assertIn("| urgent | 10 | 75% | 60% | 31% to 83% | 67% |", out)
+        self.assertIn('Right overall: 94 of 100 (94%). Always saying "normal" gets 90 of 100 (90%)', out)
+
+    def test_high_accuracy_from_one_answer_is_called_out(self):
+        out = self.report(pairs=[(t, "normal") for t, _ in self.pairs])[1]
+        self.assertIn("no better overall than giving the same answer", out)
+        self.assertIn("| urgent | 10 | - | 0% |", out)
+
+    def test_compares_with_a_baseline_and_admits_luck(self):
+        out = self.report(baseline=[(t, "normal") for t, _ in self.pairs])[1]
+        self.assertIn("This one fixed 6 and broke 2", out)
+        self.assertIn("could be luck (29% of the time)", out)
+
+    def test_a_floor_can_block_a_release(self):
+        self.assertEqual(self.report("--need", "urgent:recall=0.6")[0], 0)
+        code, out = self.report("--need", "urgent:recall=0.9")
+        self.assertEqual(code, 1)
+        self.assertIn("NOT MET: urgent recall is 60%", out)
+
+    def test_no_answer_is_shown_and_counts_as_a_miss(self):
+        out = self.report(pairs=[("urgent", None), ("urgent", "urgent"), ("normal", "normal")])[1]
+        self.assertIn("(no answer)", out)
+        self.assertIn("| urgent | 2 | 100% | 50% |", out)
 
 
 class ScanSkill(ScriptTest):

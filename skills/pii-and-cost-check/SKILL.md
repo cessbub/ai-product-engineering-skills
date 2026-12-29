@@ -96,7 +96,7 @@ It prints the average, the most expensive document, calls per document and a mon
 - Retries with no limit, or a retry on an error that will never succeed
 - The whole document sent when one page is needed
 - A long fixed prompt sent each time without caching
-- A large model on a step a smaller model or plain code does as well. Check with evals before switching.
+- A large model on a step a smaller model or plain code does as well. Check with evals before switching. `ai-approach` compares setups, and works out whether sending easy cases to the smaller one pays off.
 - Agents with no limit on steps
 
 ### Put limits in

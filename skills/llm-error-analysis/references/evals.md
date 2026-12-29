@@ -71,6 +71,15 @@ A judge is another model that makes mistakes, so test it against labels a person
 
 The script prints two numbers: how many real failures the judge caught, and how many good outputs it left alone. Read both. If 90% of outputs are good, a judge that always says "pass" is right 90% of the time and catches nothing.
 
+Then test it for habits that have nothing to do with quality:
+
+- Order: if it compares two answers, swap them. A verdict that changes with the order doesn't count.
+- Length: pad a bad answer with polite filler. It should still fail.
+- Family: a judge may go easy on text from its own model. Try a judge from another provider on the same cases.
+- Steadiness: run it three times on the same cases. Verdicts that flip point to an unclear definition.
+
+Write down the judge's model and prompt version with the scores. A new judge gives new numbers, so score the old outputs again before comparing.
+
 When the judge is wrong, read those cases the same way you read the feature's outputs. The fix is usually a clearer definition or a better example. If the person's label turns out to be wrong, correct the label.
 
 How accurate is accurate enough depends on what a missed failure costs, so ask the owner of the feature to set that number.

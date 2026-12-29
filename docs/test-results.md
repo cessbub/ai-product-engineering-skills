@@ -52,6 +52,10 @@ These ran on the [example projects](../examples/README.md), with no comparison r
 
 The models in those projects are stand-ins, so none of this shows how accurate a real one would be.
 
+## Not tested yet: the three skills added in 0.11.0
+
+`ai-approach`, `eval-driven-development` and `ml-project` have never been run on a task, and have no test cases yet. The scripts in the first two have their own tests, and I checked their results against sums done by hand. The parts added to `rag-architecture` and `llm-error-analysis` came after those skills were tested.
+
 ## Not tested yet: the four skills added in 0.10.0
 
 `problem-framing`, `prioritize-work`, `business-case` and `product-metrics` have never been run on a task, and have no test cases yet. The scripts in `prioritize-work` and `business-case` have their own tests, and I checked their example results by hand.

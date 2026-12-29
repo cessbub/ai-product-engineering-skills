@@ -36,8 +36,8 @@
 <text x="272.0" y="277" font-size="14" font-weight="400" fill="#1f2328" text-anchor="start">change later, and sets up the repo.</text>
 <rect x="560.0" y="208" width="290.0" height="108" rx="8" fill="#ffffff" stroke="#d0d7de"/>
 <text x="572.0" y="234" font-size="15" font-weight="700" fill="#1f2328" text-anchor="start">AI engineer</text>
-<text x="572.0" y="258" font-size="14" font-weight="400" fill="#1f2328" text-anchor="start">Builds the AI part, then reads its</text>
-<text x="572.0" y="277" font-size="14" font-weight="400" fill="#1f2328" text-anchor="start">mistakes to find out why it fails.</text>
+<text x="572.0" y="258" font-size="14" font-weight="400" fill="#1f2328" text-anchor="start">Picks the simplest AI setup that</text>
+<text x="572.0" y="277" font-size="14" font-weight="400" fill="#1f2328" text-anchor="start">works, builds it and measures it.</text>
 <path d="M464.0 328V370" stroke="#8c959f" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
 <text x="476.0" y="355" font-size="14" font-weight="400" fill="#57606a" text-anchor="start">a version that works on real examples</text>
 <rect x="64" y="372" width="800" height="132" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>

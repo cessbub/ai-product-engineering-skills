@@ -85,7 +85,7 @@ Save the answers a person typed and what the extractor returned, then run:
 python3 <skill-folder>/scripts/score_fields.py truth.jsonl outputs.jsonl --match total=money,vendor=text --by supplier
 ```
 
-For each field it counts right, wrong, made up, missed and correctly empty. Then it lists the mistakes nobody would see, because the document wasn't sent to a person. Run `--help` for the file format.
+For each field it counts right, wrong, made up, missed and correctly empty. Then it lists the mistakes nobody would see, because the document wasn't sent to a person. If a client asks for precision and recall: precision is right out of everything it filled in (right, wrong and made up), and recall is right out of everything that was there to find (right, wrong and missed). Run `--help` for the file format.
 
 Give each field the match that fits: exact for IDs and dates, money for amounts, text for names. Test line items separately from the header, since a model can be good at one and poor at the other.
 

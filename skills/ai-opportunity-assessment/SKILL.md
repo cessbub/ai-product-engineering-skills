@@ -41,7 +41,7 @@ Go down this list and stop at the first one that works:
 
 A bought product that uses AI still sends data out and still makes mistakes, so mark it `"uses_ai": true` and check it like any other AI idea.
 
-AI earns its place when the input is messy and the rules can't be written down. If you can write the rule in a sentence, write the rule.
+AI earns its place when the input is messy and the rules can't be written down. If you can write the rule in a sentence, write the rule. Once an idea is chosen, `ai-approach` settles what kind of AI it needs.
 
 ## 4. Check that AI is ready to work here
 

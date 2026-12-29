@@ -80,13 +80,13 @@ It writes and structures. For how screens look, use a design skill, and give it 
 Makes the AI part right often enough, and honest when it isn't.
 
 - Part of the job: prototype fast with an LLM, then make it trustworthy with evals and error analysis
-- Skills: `document-extraction` or `rag-architecture`, then `llm-error-analysis`
-- Workflow: real examples, the simplest version, read the failures, fix one thing, compare
+- Skills: `ai-approach`, `eval-driven-development`, then `document-extraction` or `rag-architecture`, `ml-project` when a model is trained on your own data, and `llm-error-analysis`
+- Workflow: real examples, AI or plain code, tests and a baseline, the simplest version, read the failures, fix one thing, compare
 - Needs: 20 or more real examples with the right answers, and someone who can judge them
 - Leaves behind: the working feature, checks in code, evals that run with one command
 - Asks first: what does a wrong answer cost, and who would notice?
 - Good when: you can say how often it's wrong, on examples nobody tuned it on
-- Won't: tune a prompt before reading real outputs, or call a small gain an improvement without checking for luck
+- Won't: build an agent when fixed steps would do, tune a prompt before reading real outputs, or call a small gain an improvement without checking for luck
 - Hands over: evals and known failures to the independent reviewer
 
 ## Data engineer

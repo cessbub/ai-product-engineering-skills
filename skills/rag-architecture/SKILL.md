@@ -102,6 +102,16 @@ Fix the search first. Then test the answers, using only questions whose passages
 | No | Yes | The model answered from memory. Treat it as a failure. |
 | Yes | Yes | Keep it as a test |
 
+For the answers, ask three separate questions. Together they're known as the RAG triad:
+
+| Question | Name | Check it with | If it fails |
+|---|---|---|---|
+| Were the passages about the question? | Context relevance | The script above, or a judge for each passage | Search, splitting, or too many passages |
+| Is every claim in the answer supported by them? | Groundedness | Split the answer into claims, and look for each one. Code checks the quotes, a judge checks the rest. | The prompt, or the model filling gaps from memory |
+| Does the answer deal with what was asked? | Answer relevance | A judge that sees the question and the answer | The prompt, or a question that needed two passages |
+
+Keep the three scores apart, because each points to a different repair. The triad needs no right answers, so it also works on live questions. That's its limit too. An answer can be on topic and faithful to an out-of-date policy, and pass all three. Your questions with known answers catch that.
+
 If the project uses a stand-in for the model, test only the search and the rules around it, and say that answers are untested.
 
 Use `llm-error-analysis` for reading wrong answers. Change one thing at a time, and write down what you compared and what it cost.

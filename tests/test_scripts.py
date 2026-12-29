@@ -53,7 +53,7 @@ class SkillFiles(unittest.TestCase):
         names = [p.name for p in SKILLS.iterdir() if p.is_dir()]
         for name in names:
             self.assertIn(f"](skills/{name}/SKILL.md)", readme)
-        self.assertEqual(len(names), 32, "update the number of skills in README.md, CLAUDE.md and marketplace.json")
+        self.assertEqual(len(names), 33, "update the number of skills in README.md, CLAUDE.md and marketplace.json")
         version = json.loads((ROOT / ".claude-plugin/plugin.json").read_text())["version"]
         self.assertIn(f"\n## {version}", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"))
         for link in re.findall(r"\]\((?!https?:)([^)#]+)\)", readme):
@@ -79,7 +79,7 @@ class SkillFiles(unittest.TestCase):
             name = block.split("\n")[0]
             if "- Skills:" not in block:
                 continue
-            for part in ("Workflow", "Asks first", "Won't", "Hands over"):
+            for part in ("Part of the job", "Workflow", "Asks first", "Won't", "Hands over"):
                 self.assertIn(f"\n- {part}: ", block, name)
             skills = re.findall(r"`([\w-]+)`", re.search(r"- Skills: (.+)", block)[1])
             row = re.search(rf"^\| \*\*{re.escape(name)}\*\* \|.*$", readme, re.M)

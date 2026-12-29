@@ -17,6 +17,8 @@ You talk to Claude in plain words. Claude picks the skill that fits, does the wo
 
 ## Agent personas
 
+![How each agent helps build an AI product: decide, prototype, harden, an independent review, run and learn](../assets/agents-light.svg)
+
 Most [personas](../skills/product-engineering-workflow/references/personas.md) are the same Claude with different skills loaded, in the same conversation. Nothing to deploy or connect. That works because these roles need to hear from you as they go.
 
 The independent reviewer is different, and is a [separate agent](../agents/independent-reviewer.md). It starts with none of the conversation, so it hasn't heard why the shortcuts were fine. It isn't given the tools for editing files. It can still run commands, so it's told to work on a copy. That's an instruction and not a lock.

@@ -1,6 +1,6 @@
 # Skills catalog
 
-What each of the 32 skills does, what it needs, what it leaves behind, and what usually comes next. "Changes your code" means it edits or adds code as part of the job.
+What each of the 33 skills does, what it needs, what it leaves behind, and what usually comes next. "Changes your code" means it edits or adds code as part of the job.
 
 ## Product discovery
 
@@ -64,6 +64,7 @@ What each of the 32 skills does, what it needs, what it leaves behind, and what 
 | Skill | What it does | Start with | Leaves behind | Changes your code | Often next |
 |---|---|---|---|---|---|
 | [client-repo-setup](../skills/client-repo-setup/SKILL.md) | Writes a `CLAUDE.md` that matches the code, and sets safe permissions | A new or inherited repo | `CLAUDE.md`, `.claude/settings.json` | Only setup files | Any skill |
+| [clean-code](../skills/clean-code/SKILL.md) | Makes code easier to read and change, without changing what it does | Code that works and is hard to follow | The same behaviour in clearer code | Yes, or a review only | `review-changes` |
 | [review-changes](../skills/review-changes/SKILL.md) | Reads a change before it's merged and says what would break | A branch, a pull request or a diff | A verdict and ranked findings | No | `pull-request` |
 | [implementation-audit](../skills/implementation-audit/SKILL.md) | Compares what was built with what was asked for | A spec and the code | `audit.json`, `audit.md` | No | Fix the gaps, then audit again |
 | [teach-me-the-code](../skills/teach-me-the-code/SKILL.md) | Walks you through code and quizzes you on it | Code you own and can't explain | `learning-notes.md` | No, it tests a copy | Another session |
@@ -82,7 +83,7 @@ The [independent-reviewer](../agents/independent-reviewer.md) agent answers "are
 |---|---|
 | A new client | `ai-opportunity-assessment`, `client-call-to-tickets`, `client-repo-setup`, then a build skill |
 | A new feature | `prd-writer`, `user-stories`, `ship-a-feature`, then `uat-scenarios` |
-| One change | `review-changes`, `pull-request` |
+| One change | `clean-code`, `review-changes`, `pull-request` |
 | Deciding what to fix | `customer-feedback-analysis`, `prd-writer`, `user-stories` |
 | A feature that gives bad answers | `llm-error-analysis`, the skill that built it, then `llm-error-analysis` again to compare |
 | Something broke | `incident-response`, `kubernetes-ops` if it runs in a cluster, the fix, then `production-watch` for a better alert |

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0, December 29, 2026
+
+- The README opens with a diagram of how each agent helps build an AI product, and which part of the job it covers. The everyday phrases moved to [their own page](docs/what-to-say.md).
+- New skill: `clean-code`, for making code easier to read without changing what it does. It hasn't been tested on a real task yet.
+- Every persona says which part of an AI product engineer's job it covers.
+
 ## 0.8.0, December 29, 2026
 
 - Six new personas: software engineer, reliability engineer, data analyst, support engineer, product researcher and hardware engineer.

@@ -1,0 +1,63 @@
+# What to say
+
+Find your situation, and say the line next to it. Your own words work too. To ask for a role, say "act as my" and its name, such as "act as my data engineer".
+
+## Deciding what to build
+
+| When this happens | Say this | What you get |
+| --- | --- | --- |
+| Reviews and support tickets are piling up | "What are customers complaining about?" | The real problems, how many people have each, and what to do |
+| You need to know what else people could use | "How do we compare with our competitors?" | What to match, where you could win, what to leave alone |
+| A client asks what AI could do for them | "Where would AI help here?" | One pilot to start with, and what not to build |
+| A client call just ended | "Turn this call into tickets" | Tickets with quotes from the call, questions still open, a recap to send |
+| You have an idea and need to agree on it | "Turn these notes into a PRD" | Requirements anyone can check, and the questions still open |
+| It's time to build | "Break this PRD into user stories" | Stories with criteria, including the moments people forget |
+
+## Building it
+
+| When this happens | Say this | What you get |
+| --- | --- | --- |
+| You start or inherit a repo | "Set this repo up for Claude Code" | A `CLAUDE.md` that matches the code, and safe permissions |
+| You aren't sure how to build it | "How should we build this?" | A two-page design with real options and a test plan |
+| A story is ready to become real | "Build this feature end to end" | Nine steps from requirement to live, fewer for a small change |
+| Someone is typing numbers out of PDFs | "Pull these fields out of the invoices" | An extractor that shows its source and admits what it can't find |
+| People keep asking what's in the documents | "Build a chat over our policies" | Answers with sources, only from what each person may see |
+| People keep asking for numbers | "Let managers ask our database questions" | Agreed definitions, and answers tested against the right number |
+| Settings on a real device need tuning | "Tune this until it passes" | One measured change at a time, with a log and safe limits |
+
+## Checking and releasing it
+
+| When this happens | Say this | What you get |
+| --- | --- | --- |
+| You don't know what to test | "What should we test?" | The riskiest gaps first, and how to test the AI parts |
+| It works, and nobody can read it | "Clean up this code" | Easier code that does the same thing, one tested step at a time |
+| You want a second look before merging | "Review this diff before I merge" | What would break, for whom, and the smallest fix |
+| The work is done, and not merged | "Open a PR for this" | A clear description, and help until it can be merged |
+| Checks are still done by hand | "Set up CI" | Automatic tests and releases, with a way back |
+| You're about to install something, or go live | "Is this secure?" | How it could be misused, with proof |
+| Someone says it's finished | "Did we build what the spec says?" | Each requirement checked, with proof |
+| You want real people to try it first | "Write UAT scenarios" | Everyday situations to test, who to invite, and how to run it |
+| Real customer data is coming | "Where does their data go, and what will it cost?" | A map of the data, a fix list, cost and waiting time |
+| Launch is on Monday | "Are we production ready?" | Yes or no, and what's blocking it |
+
+## Running it
+
+| When this happens | Say this | What you get |
+| --- | --- | --- |
+| You'd like to hear about problems before customers do | "What should we alert on?" | A few alerts someone will act on |
+| It broke in production | "Users are getting wrong answers" | The harm stopped first, then the cause, the repair and what to change |
+| One customer is stuck | "Look into this ticket" | The cause, a reply to send, and a note for engineering |
+| Someone wants last week's numbers | "Show me last week's active users" | A checked number, one chart and a short report |
+| The AI gives bad answers | "Why does it keep getting this wrong?" | The causes, what to fix first, and tests so it stays fixed |
+| An import ran twice, or lost rows | "Can I rerun this safely?" | Where data gets lost or doubled, with proof |
+| A pod won't start | "Why is this pod crashing?" | The cause with evidence, and a command for you to approve |
+| Someone is about to change the servers | "Is this Terraform plan safe to apply?" | What would be deleted, opened up or wasted |
+
+## Keeping track
+
+| When this happens | Say this | What you get |
+| --- | --- | --- |
+| You open the project and forgot where you were | "Continue where we left off" | What's true, what changed since, and the next step done |
+| Nobody can find anything in the docs | "Set up our docs" | A small set of linked pages, and what's missing |
+| You have to present or debug it yourself | "Teach me this code and quiz me" | A walk through the code, and notes on what you can explain |
+| You're done for the day | "Wrap up for today" | A short progress file, so tomorrow starts here |

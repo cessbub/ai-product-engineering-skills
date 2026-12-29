@@ -1,6 +1,6 @@
 ---
 name: ai-assisted-coding
-description: Build software with Claude Code or another coding agent and stay responsible for the result, using a short spec, the right context, a plan, small batches, tests first, clear limits on what the agent may do alone, a separate review and a definition of done. Use this for "how should I work with Claude Code", "spec-driven development", "write a spec before coding", "context engineering", "plan, implement, verify", "Claude keeps going off track", "the change is too big to review", "did the AI cheat on the tests", "what's our definition of done", or "how do I trust AI code". For taking one feature through every step to live use ship-a-feature, and for writing CLAUDE.md use client-repo-setup.
+description: Use this when someone builds with Claude Code or another coding agent and wants to stay in control. Covers writing a spec first, giving context, keeping changes small enough to review, and a definition of done.
 ---
 
 # AI-assisted coding
@@ -8,6 +8,10 @@ description: Build software with Claude Code or another coding agent and stay re
 Let the agent do the typing. You keep the decisions, and your name is on the result.
 
 An agent writes code faster than anyone can read it. So the slow part moves: saying clearly what you want, and finding out if you got it. Most of this skill is about those two.
+
+## When to use this
+
+Use this for "how should I work with Claude Code", "spec-driven development", "write a spec before coding", "context engineering", "plan, implement, verify", "Claude keeps going off track", "the change is too big to review", "did the AI cheat on the tests", "what's our definition of done", or "how do I trust AI code". For taking one feature through every step to live use ship-a-feature, and for writing CLAUDE.md use client-repo-setup.
 
 ## 1. Choose how much of this you need
 

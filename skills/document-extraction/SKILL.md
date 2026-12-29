@@ -1,6 +1,6 @@
 ---
 name: document-extraction
-description: Build or fix a feature that pulls structured fields out of documents with an LLM, so that every value can be traced to the page and doubtful ones go to a person. Use this whenever someone wants to read invoices, payslips, bank statements, contracts, forms, medical letters, receipts or scanned PDFs into a database, spreadsheet or CRM, even if they only say "parse these PDFs" or "get the data out of these files". Also use it when an extractor invents values, can't say "not found", or has no way to flag uncertain results. For working out why existing outputs are wrong, start with llm-error-analysis.
+description: Use this to get data out of invoices, receipts, forms, contracts, scans or other PDFs into a database or spreadsheet, or when an extractor makes up values.
 ---
 
 # Document extraction
@@ -8,6 +8,10 @@ description: Build or fix a feature that pulls structured fields out of document
 Get fields out of documents in a way that shows its evidence and admits what it can't find.
 
 A model asked for ten fields returns ten fields, whether or not the document has them. The output looks equally confident either way, so the design has to do the doubting: let the model say "not found", make it quote the page, check the quote in code, and send what fails to a person.
+
+## When to use this
+
+Use this whenever someone wants to read invoices, payslips, bank statements, contracts, forms, medical letters, receipts or scanned PDFs into a database, spreadsheet or CRM, even if they only say "parse these PDFs" or "get the data out of these files". Also use it when an extractor invents values, can't say "not found", or has no way to flag uncertain results. For working out why existing outputs are wrong, start with llm-error-analysis.
 
 ## Before writing code
 

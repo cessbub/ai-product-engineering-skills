@@ -1,6 +1,6 @@
 ---
 name: eval-driven-development
-description: Build an AI feature by writing the tests first, measuring a simple baseline, and keeping only the changes that beat it, with the right measure for each kind of output, including precision, recall, F1, a confusion matrix, the RAG triad and LLM judges. Use this for "how do we know it works", "write evals before we build", "eval-driven development", "what's our baseline", "is this better than what we have now", "precision or recall", "confusion matrix", "our accuracy is 95%, is that good", "test this classifier", or "how do we measure this AI feature". When outputs already exist and are wrong, start with llm-error-analysis.
+description: Use this to find out if an AI feature or classifier is good enough. Covers writing evals first, a baseline, accuracy, precision, recall and a confusion matrix.
 ---
 
 # Eval-driven development
@@ -8,6 +8,10 @@ description: Build an AI feature by writing the tests first, measuring a simple 
 Decide what "good" means, measure the simplest thing that could work, and then earn every improvement.
 
 Without a test, a prompt gets changed until the demo looks right. With one, you know after each change whether things got better, worse, or only different.
+
+## When to use this
+
+Use this for "how do we know it works", "write evals before we build", "eval-driven development", "what's our baseline", "is this better than what we have now", "precision or recall", "confusion matrix", "our accuracy is 95%, is that good", "test this classifier", or "how do we measure this AI feature". When outputs already exist and are wrong, start with llm-error-analysis.
 
 ## 1. Agree what good means
 

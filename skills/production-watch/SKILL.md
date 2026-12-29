@@ -1,11 +1,15 @@
 ---
 name: production-watch
-description: Set up and read what tells you a live product is healthy, including errors, speed, traffic, AI cost and quality, with alerts someone will act on. Use this for "set up monitoring", "add Sentry", "what should we alert on", "make a Grafana dashboard", "RED metrics", "golden signals", "set an SLO", "SLA or SLO", "error budget", "write a PromQL query", "check production after the deploy", "is the app healthy", "go through our Sentry errors", or "we get too many alerts". Works with Sentry, Grafana, Prometheus or plain logs. When something is broken for users right now use incident-response.
+description: Use this to set up or improve monitoring and alerts for a live product, sort a pile of errors, check health after a release, or set an SLO. Covers Sentry, Grafana and Prometheus.
 ---
 
 # Production watch
 
 Find out that something is wrong before a customer tells you, and don't wake anyone for nothing.
+
+## When to use this
+
+Use this for "set up monitoring", "add Sentry", "what should we alert on", "make a Grafana dashboard", "RED metrics", "golden signals", "set an SLO", "SLA or SLO", "error budget", "write a PromQL query", "check production after the deploy", "is the app healthy", "go through our Sentry errors", or "we get too many alerts". Works with Sentry, Grafana, Prometheus or plain logs. When something is broken for users right now use incident-response.
 
 ## 1. Pick the job
 

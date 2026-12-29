@@ -1,6 +1,6 @@
 ---
 name: review-changes
-description: Review a change before it's merged, by reading the diff, checking it against what was asked, trying to break it and reporting only what matters, ranked by harm. Use this for "review my code", "review this PR or MR", "check this diff before I merge", "is this safe to merge", "review what Claude wrote", or before opening a pull request. Works on a branch, a pull request or uncommitted work, and doesn't change the code unless asked. For whether a whole feature meets its spec use implementation-audit, and for a deeper security look use security-check.
+description: Use this to review a diff, branch or pull request before it's merged, or to answer if a change is safe to merge.
 ---
 
 # Review changes
@@ -8,6 +8,10 @@ description: Review a change before it's merged, by reading the diff, checking i
 Find what would hurt people if this were merged, and say it so clearly that it gets fixed.
 
 A list of forty small remarks hides the one that matters. Report few things, be sure about them, and say what breaks.
+
+## When to use this
+
+Use this for "review my code", "review this PR or MR", "check this diff before I merge", "is this safe to merge", "review what Claude wrote", or before opening a pull request. Works on a branch, a pull request or uncommitted work, and doesn't change the code unless asked. For whether a whole feature meets its spec use implementation-audit, and for a deeper security look use security-check.
 
 ## 1. Know what it's meant to do
 

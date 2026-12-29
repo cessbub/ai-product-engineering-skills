@@ -1,6 +1,6 @@
 ---
 name: user-stories
-description: Write user stories with acceptance criteria that can be tested, covering the moments people forget, such as the first time, no results, no permission, a mistake, a slow connection, and an AI that's wrong or unsure. Use this for "write user stories", "break this PRD into stories", "add acceptance criteria", "Given When Then", "what edge cases are we missing", "is this story ready to build", or when a feature is described only as screens or tasks. Links each story to a requirement so nothing is lost. For the requirements themselves use prd-writer, and for tests real people run use uat-scenarios.
+description: Use this to turn a PRD, idea or feature into user stories, or to write acceptance criteria.
 ---
 
 # User stories
@@ -8,6 +8,10 @@ description: Write user stories with acceptance criteria that can be tested, cov
 Describe what a person needs to get done, small enough to build in a few days and clear enough that two people would agree when it's finished.
 
 A story isn't a task with "As a user" in front. If it says how the screen looks or which table changes, it has skipped the reason, and nobody can suggest something better.
+
+## When to use this
+
+Use this for "write user stories", "break this PRD into stories", "add acceptance criteria", "Given When Then", "what edge cases are we missing", "is this story ready to build", or when a feature is described only as screens or tasks. Links each story to a requirement so nothing is lost. For the requirements themselves use prd-writer, and for tests real people run use uat-scenarios.
 
 ## 1. Walk through the whole journey
 

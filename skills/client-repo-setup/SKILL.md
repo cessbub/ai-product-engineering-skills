@@ -1,6 +1,6 @@
 ---
 name: client-repo-setup
-description: Set up a repo so Claude Code and the next developer know the business rules, the architecture and the conventions without being told again each session. Writes or repairs the project's CLAUDE.md from what is really in the repo, sets sensible permissions, and checks for stale instructions. Use this when starting a new client or product repo, when someone says "write a CLAUDE.md", "set up Claude Code for this project", "Claude keeps forgetting our rules", "Claude ignores my CLAUDE.md", "onboard me to this repo", or when a CLAUDE.md has grown too long or out of date.
+description: Use this to write or repair a CLAUDE.md, set up a repo for Claude Code, or when Claude keeps forgetting or ignoring the project's rules.
 ---
 
 # Client repo setup
@@ -8,6 +8,10 @@ description: Set up a repo so Claude Code and the next developer know the busine
 Write down what someone would get wrong on their first day in this repo, and check that it's true.
 
 `CLAUDE.md` is loaded into every session, so each line costs attention. A line belongs there if leaving it out would cause a mistake. Anything Claude can see by opening the code doesn't need repeating.
+
+## When to use this
+
+Use this when starting a new client or product repo, when someone says "write a CLAUDE.md", "set up Claude Code for this project", "Claude keeps forgetting our rules", "Claude ignores my CLAUDE.md", "onboard me to this repo", or when a CLAUDE.md has grown too long or out of date.
 
 ## 1. Look before writing
 

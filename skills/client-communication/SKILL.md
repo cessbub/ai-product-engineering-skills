@@ -1,6 +1,6 @@
 ---
 name: client-communication
-description: Write or rehearse what you say to a client, executive or their engineers, by choosing the structure that fits, from BLUF, the Pyramid Principle, SCQA, MECE and STAR, and by handling hard messages such as bad news, a missed date or a no. Use this for "write a status update", "email the client", "explain this to their CEO", "how do I tell them we're late", "how do I say no to this request", "make this clearer for executives", "structure this recommendation", "prepare me for a client meeting", or "help me answer behavioral interview questions". For turning a call into tickets and a recap use client-call-to-tickets, and for roles, risks and decisions across a project use client-engagement.
+description: Use this to write or rehearse what to tell a client or executive, such as a status update, a delay, bad news, a no or a higher price. Also for STAR interview stories.
 ---
 
 # Client communication
@@ -8,6 +8,10 @@ description: Write or rehearse what you say to a client, executive or their engi
 Say what they need to know, in the order they need it, so they can act without asking you again.
 
 Clients can't see your code. They judge the work by what you tell them, and by whether what you said would happen did.
+
+## When to use this
+
+Use this for "write a status update", "email the client", "explain this to their CEO", "how do I tell them we're late", "how do I say no to this request", "make this clearer for executives", "structure this recommendation", "prepare me for a client meeting", or "help me answer behavioral interview questions". For turning a call into tickets and a recap use client-call-to-tickets, and for roles, risks and decisions across a project use client-engagement.
 
 ## 1. Work out who's reading
 

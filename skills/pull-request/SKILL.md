@@ -1,11 +1,15 @@
 ---
 name: pull-request
-description: Turn finished work into a pull request (GitHub) or merge request (GitLab) that's easy to review, then help it get to the point where it can be merged, by fixing failing checks, conflicts and comments. Use this for "commit this", "open a PR", "create a merge request", "write the PR description", "CI is failing on my PR", "resolve the conflicts", "answer the review comments", or "why can't this be merged". Never pushes, merges or posts without a yes. For judging the code itself use review-changes.
+description: Use this to commit finished work, open a pull or merge request, write its description, or get it ready to merge when checks fail, there are conflicts or comments.
 ---
 
 # Pull request
 
 Give a reviewer everything they need to say yes in one sitting, and stay with it until it can be merged.
+
+## When to use this
+
+Use this for "commit this", "open a PR", "create a merge request", "write the PR description", "CI is failing on my PR", "resolve the conflicts", "answer the review comments", or "why can't this be merged". Never pushes, merges or posts without a yes. For judging the code itself use review-changes.
 
 ## 1. Check what's going in
 

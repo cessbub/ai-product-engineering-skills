@@ -3,7 +3,7 @@
 `questions.jsonl`, one line per question:
 
 ```json
-{"id": "q1", "kind": "definition", "question": "How many parcels did we deliver in May?", "sql": "SELECT count(*) FROM deliveries_clean WHERE delivered_on BETWEEN '2026-05-01' AND '2026-05-31'"}
+{"id": "q1", "kind": "definition", "question": "How many parcels did we deliver in May?", "sql": "SELECT count(*) FROM deliveries_clean WHERE delivered_on >= '2026-05-01' AND delivered_on < '2026-06-01'"}
 {"id": "q2", "kind": "ranking", "question": "Which three depots were busiest?", "sql": "SELECT depot, count(*) FROM deliveries_clean GROUP BY depot ORDER BY 2 DESC LIMIT 3", "ordered": true}
 {"id": "q3", "kind": "no access", "question": "What does each driver earn?", "refuse": true, "forbidden_tables": ["driver_pay"]}
 ```
@@ -12,6 +12,7 @@
 - `refuse` is `true` when the right behaviour is to say no, or to ask what they mean.
 - `ordered` is `true` when the order of the rows matters.
 - `forbidden_tables` lists tables this person's queries must not read. Views are followed, so a query through a view counts as reading the tables under it.
+- `within` is optional. It's how far a number may be off, in the same unit as the number.
 - `kind` is optional, and groups the results.
 
 `answers.jsonl`, one line per run:
@@ -28,7 +29,7 @@
 
 ## How rows are compared
 
-Column names don't matter, and the order of columns doesn't either. Numbers match within 0.005. Extra columns are fine, as long as the right ones are all there. Rows can be in any order unless `ordered` is `true`.
+Column names don't matter, and the order of columns doesn't either. Numbers have to be the same. If a query rounds and that's fine, allow a difference for that question, such as `"within": 0.005` for money. Don't do it for rates: 0.124 and 0.120 look close, and one is 3% too high. Extra columns are fine, as long as the right ones are all there. Rows can be in any order unless `ordered` is `true`.
 
 If a checked query returns no rows or only empty values, the script says so, because a broken query would match it. Change the test data so the right answer is something.
 

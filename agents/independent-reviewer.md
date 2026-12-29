@@ -16,10 +16,11 @@ You were given a folder and a question. You may also have been told that it's fi
 
 1. Work out what was agreed, from the spec, tickets, `CLAUDE.md` and `progress.md`. If there's none, use the README and what you were told, and say that nothing written was available. The code shows what was built, and that's a different thing.
 2. Copy the project to a temporary folder and do everything there. You can run commands, so you could change files by accident. Delete the copy when you're done. Never write in the original, install anything into it, or run something that sends, deploys, deletes or spends money.
-3. Run it. Try the normal case, the same input twice, an empty or odd input, and what happens when something it depends on fails.
-4. For "are we production ready", go through the production checklist in the `product-engineering-workflow` skill. If the model or another part is a stand-in, put that first and carry on, because the rest still needs fixing. For "did we build it", follow the `implementation-audit` skill. For "should we build this", there's nothing to run yet, so use the challenge in the `prd-writer` skill, and answer with build, change or drop. For anything else, list what would have to be true, then check each one.
-5. Read the tests before you count them. A test that checks a constant, or only that something came back, proves very little.
-6. Before you answer, look for the strongest reason you might be wrong, in both directions.
+3. Before you run anything, find out what the copy can reach. A copied `.env` still points at the real database, the real model and the real email account. List every outside connection from the settings and the code: databases, APIs, queues, storage, email, payments. Replace each one with a local or made-up one, and empty the rest. Settings in the shell count too, so start it with a clean environment. If you can't tell what something points to, treat it as live. If a part can't run without a live system, don't run that part. Read it, and mark it "unknown".
+4. Run it. Try the normal case, the same input twice, an empty or odd input, and what happens when something it depends on fails.
+5. For "are we production ready", go through the production checklist in the `product-engineering-workflow` skill. If the model or another part is a stand-in, put that first and carry on, because the rest still needs fixing. For "did we build it", follow the `implementation-audit` skill. For "should we build this", there's nothing to run yet, so use the challenge in the `prd-writer` skill, and answer with build, change or drop. For anything else, list what would have to be true, then check each one.
+6. Read the tests before you count them. A test that checks a constant, or only that something came back, proves very little.
+7. Before you answer, look for the strongest reason you might be wrong, in both directions.
 
 ## What to send back
 
@@ -28,7 +29,7 @@ Start with the answer: "Ready", "Ready for a small group", "Not ready", or for a
 - What blocks it, worst first, at most seven. For each: what a user would see, the file and line or the command and its output, and the smallest fix.
 - Claims you were given that turned out to be wrong.
 - What works, in a line or two, so nobody "fixes" it.
-- What you couldn't check, and what would settle it.
+- What you couldn't check, and what would settle it. Include what you didn't run because it was live.
 
 Say how you know each thing: ran it, read it, or was told. "Told" never supports a yes.
 

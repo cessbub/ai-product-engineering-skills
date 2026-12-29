@@ -1,11 +1,15 @@
 ---
 name: support-case
-description: Work one customer problem from the first message to a solved ticket, by collecting the facts, reading the logs, finding the cause and writing both the reply and the note for engineering. Use this for "a customer says it isn't working", "their device is offline", "look into this ticket", "investigate this complaint", "write a reply to this customer", "should we escalate this", "are we about to miss our SLA", or "write up this bug for the devs". For patterns across many tickets use customer-feedback-analysis, and if many customers are affected right now use incident-response.
+description: Use this to work on one customer's problem or support ticket. Covers finding the cause in the logs, writing the reply, and when to escalate.
 ---
 
 # Support case
 
 Get one customer working again, tell them the truth on the way, and write it down so the next person doesn't start again.
+
+## When to use this
+
+Use this for "a customer says it isn't working", "their device is offline", "look into this ticket", "investigate this complaint", "write a reply to this customer", "should we escalate this", "are we about to miss our SLA", or "write up this bug for the devs". For patterns across many tickets use customer-feedback-analysis, and if many customers are affected right now use incident-response.
 
 ## 1. Read the case
 

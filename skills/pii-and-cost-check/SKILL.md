@@ -1,6 +1,6 @@
 ---
 name: pii-and-cost-check
-description: Before an AI feature handles real data, map where personal data goes and work out what each run costs. Use this when someone is about to go live, connect real customer documents, answer a client's security or compliance questions, or explain a cloud or LLM bill. Triggers include "is this safe for real data", "what do we log", "do we store personal data", "where does the client's data go", "how much will this cost per month", "why is our AI bill so high", "GDPR", "data privacy act", "HIPAA", and "can we send this to the model". Gives engineering findings, not legal advice. For a wider security review of auth, injection and dependencies, use a dedicated security skill as well.
+description: Use this before an AI feature handles real people's data. Covers what personal data is stored, logged or sent where, GDPR questions, and what each AI run costs.
 ---
 
 # Personal data and cost check
@@ -8,6 +8,10 @@ description: Before an AI feature handles real data, map where personal data goe
 Answer two questions a client will ask before trusting you with real data: where does it go, and what will it cost?
 
 They belong together because one habit causes both problems. Sending the whole document to the model, logging the whole prompt and rerunning everything each hour is a leak and a bill.
+
+## When to use this
+
+Use this when someone is about to go live, connect real customer documents, answer a client's security or compliance questions, or explain a cloud or LLM bill. Triggers include "is this safe for real data", "what do we log", "do we store personal data", "where does the client's data go", "how much will this cost per month", "why is our AI bill so high", "GDPR", "data privacy act", "HIPAA", and "can we send this to the model". Gives engineering findings, not legal advice. For a wider security review of auth, injection and dependencies, use a dedicated security skill as well.
 
 ## Part 1: follow the personal data
 

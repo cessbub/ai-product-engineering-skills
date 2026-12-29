@@ -1,6 +1,6 @@
 ---
 name: client-call-to-tickets
-description: Turn a messy client call into tickets a developer can start on, plus the open questions, client to-dos, decisions and assumptions behind them, each backed by a quote from the call. Use this whenever someone has a call or meeting transcript, recording notes, or a rambling message from a client or stakeholder and wants to know what to build or do next, even if they never say "ticket". Triggers include "turn this call into tickets", "what did the client ask for", "action items from this meeting", "break this transcript into tasks", "scope this from my notes", "what do we still need to ask them", and pasting a transcript with no instructions. Also drafts the recap to send the client. Not for writing stories from a finished PRD (use user-stories) or sorting a pile of feature requests from many people (use customer-feedback-analysis).
+description: Use this when someone has a call transcript, meeting notes or a rambling client message and needs tickets, action items, open questions or a recap.
 ---
 
 # Client call to tickets
@@ -8,6 +8,10 @@ description: Turn a messy client call into tickets a developer can start on, plu
 Turn a long call into work someone can start, without making up anything the client didn't say.
 
 Clients think out loud. They ask for a thing, change their mind twenty minutes later, disagree with each other, and mention the most important constraint in passing. A summary that treats every sentence equally sends the team off to build the wrong thing. The job is to work out what was decided, what was only an idea, and what nobody answered.
+
+## When to use this
+
+Use this whenever someone has a call or meeting transcript, recording notes, or a rambling message from a client or stakeholder and wants to know what to build or do next, even if they never say "ticket". Triggers include "turn this call into tickets", "what did the client ask for", "action items from this meeting", "break this transcript into tasks", "scope this from my notes", "what do we still need to ask them", and pasting a transcript with no instructions. Also drafts the recap to send the client. Not for writing stories from a finished PRD (use user-stories) or sorting a pile of feature requests from many people (use customer-feedback-analysis).
 
 ## What you need
 

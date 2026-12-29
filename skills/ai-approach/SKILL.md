@@ -1,6 +1,6 @@
 ---
 name: ai-approach
-description: Choose how a feature should use AI, if at all, by settling AI vs. plain code, prompting vs. RAG vs. fine-tuning, agent vs. workflow, where a person decides, and which model gives enough quality for the cost and speed, including routing easy cases to a cheaper model. Use this for "should this be AI or just code", "do we need an agent", "should we fine-tune", "RAG or fine-tuning", "which model should we use", "it's too slow or too expensive", "can we use a smaller model", "model cascading", or "where do we need a human in the loop". For which business problem deserves AI use ai-opportunity-assessment, and for the design of the whole system use technical-design.
+description: Use this when choosing how a feature should use AI, or if it needs AI at all. Covers AI vs plain code, prompt vs RAG vs fine-tuning, agent vs workflow, which model, and making it cheaper or faster.
 ---
 
 # AI approach
@@ -8,6 +8,10 @@ description: Choose how a feature should use AI, if at all, by settling AI vs. p
 Choose the least powerful thing that does the job well enough. It'll be cheaper, faster and easier to fix.
 
 Each step up, from code to a prompt to an agent, adds ways to fail that are harder to see. Take a step only when examples show that the one below isn't enough.
+
+## When to use this
+
+Use this for "should this be AI or just code", "do we need an agent", "should we fine-tune", "RAG or fine-tuning", "which model should we use", "it's too slow or too expensive", "can we use a smaller model", "model cascading", or "where do we need a human in the loop". For which business problem deserves AI use ai-opportunity-assessment, and for the design of the whole system use technical-design.
 
 ## 1. Look at one task and real examples
 

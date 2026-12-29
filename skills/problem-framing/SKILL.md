@@ -1,6 +1,6 @@
 ---
 name: problem-framing
-description: Find out whether you're solving the right problem before anyone builds, by picking the one or two thinking tools that fit, from Jobs to Be Done, 5 Whys, First Principles, Double Diamond, Opportunity Solution Tree, Assumption Mapping, and Desirability, Feasibility and Viability. Use this for "are we solving the right problem", "why does this keep happening", "what's the root cause", "what are customers really trying to do", "challenge this idea", "is this worth pursuing", "what should we test first", or when someone arrives with a solution such as "we need a chatbot". For what to do first use prioritize-work, for money use business-case, and for where AI fits use ai-opportunity-assessment.
+description: Use this when someone asks for a solution and the real problem isn't clear, or a problem keeps coming back and nobody knows why. Covers 5 Whys, Jobs to Be Done and first principles.
 ---
 
 # Problem framing
@@ -8,6 +8,10 @@ description: Find out whether you're solving the right problem before anyone bui
 Get to one sentence that everyone agrees is the problem, with proof, before talking about what to build.
 
 People bring solutions because they're easier to say than problems. A good answer to the wrong question still fails, and it usually fails after the money is spent.
+
+## When to use this
+
+Use this for "are we solving the right problem", "why does this keep happening", "what's the root cause", "what are customers really trying to do", "challenge this idea", "is this worth pursuing", "what should we test first", or when someone arrives with a solution such as "we need a chatbot". For what to do first use prioritize-work, for money use business-case, and for where AI fits use ai-opportunity-assessment.
 
 ## 1. Write down what was said
 

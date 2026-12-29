@@ -1,6 +1,6 @@
 ---
 name: technical-design
-description: Decide how to build something before building it, as a short design a person can approve and an engineer or AI agent can follow. Covers the options, the data, what happens when things fail, where AI belongs and where plain code does, what gets tested at which level, and how to release it and take it back. Use this for "how should we build this", "design the architecture", "write a technical design", "system design interview", "draw a C4 diagram", "write an ADR", "design the database schema", "design the API", "is this a 12-factor app", "which database or service should we use", "plan the tests", "review this design", or when a story is ready and the approach isn't. For what to build use prd-writer. For designing a document search, an extractor or a data bot in detail, use rag-architecture, document-extraction or data-question-assistant.
+description: Use this to decide how to build something before coding. Covers architecture, choosing a database or service, data models, APIs, system design, C4 diagrams and ADRs.
 ---
 
 # Technical design
@@ -8,6 +8,10 @@ description: Decide how to build something before building it, as a short design
 Make the decisions that are expensive to change, before the code makes them for you.
 
 An AI agent will happily build the first design that comes to mind, and it will look finished. The cost shows up later: two records of the same thing, a permission check in the wrong place, no way back. An hour here is for those decisions. Everything else can be decided while building.
+
+## When to use this
+
+Use this for "how should we build this", "design the architecture", "write a technical design", "system design interview", "draw a C4 diagram", "write an ADR", "design the database schema", "design the API", "is this a 12-factor app", "which database or service should we use", "plan the tests", "review this design", or when a story is ready and the approach isn't. For what to build use prd-writer. For designing a document search, an extractor or a data bot in detail, use rag-architecture, document-extraction or data-question-assistant.
 
 ## 1. Check that it needs one
 

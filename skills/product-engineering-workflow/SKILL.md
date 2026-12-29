@@ -1,11 +1,15 @@
 ---
 name: product-engineering-workflow
-description: Take an AI product from a client conversation to something running safely, by working out which stage the project is at and which skill to use next. Use this when someone starts a new AI build, asks "what should I do next on this project", "how do I take this from idea to production", "are we production ready", "can we go live", "continue where we left off", "hand this over", "what's out of date" or "wrap up for today", or picks up a half-finished project and needs to see what was skipped. Also use it when someone says "act as my" followed by a role, such as discovery lead, product researcher, product designer, tech lead, software engineer, AI engineer, data engineer, data analyst, reliability engineer or SRE, support engineer, hardware engineer, security and privacy checker or project lead. If the request clearly fits one of the other skills in this pack, use that one directly.
+description: Use this to pick up a project where it was left, find its next step, save progress at the end of a day, hand work over, or decide if it's ready to go live. Also when asked to act as a role, such as product designer or data engineer.
 ---
 
 # Product engineering workflow
 
 Find the stage the project is at, check the gate before it, and do the next piece of work. Most AI projects go wrong by skipping a stage, such as building before anyone agreed what a wrong answer costs.
+
+## When to use this
+
+Use this when someone starts a new AI build, asks "what should I do next on this project", "how do I take this from idea to production", "are we production ready", "can we go live", "continue where we left off", "hand this over", "what's out of date" or "wrap up for today", or picks up a half-finished project and needs to see what was skipped. Also use it when someone says "act as my" followed by a role, such as discovery lead, product researcher, product designer, tech lead, software engineer, AI engineer, data engineer, data analyst, reliability engineer or SRE, support engineer, hardware engineer, security and privacy checker or project lead. If the request clearly fits one of the other skills in this pack, use that one directly.
 
 ## The stages
 

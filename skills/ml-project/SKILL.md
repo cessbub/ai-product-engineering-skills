@@ -1,6 +1,6 @@
 ---
 name: ml-project
-description: Plan, check or rescue a machine learning project where a model is trained on your own data, such as predicting churn, demand, fraud or prices, using CRISP-DM for the order of work and the bias-variance trade-off to find out why it isn't good enough. Use this for "predict which customers will leave", "forecast demand", "train a model on our data", "is it overfitting", "great in testing and bad in production", "do we need more data", "learning curve", "CRISP-DM", or "review this notebook". For features built on an existing language model use ai-approach, and for scoring labels use eval-driven-development.
+description: Use this when a model is trained on your own data, such as predicting churn, demand, fraud or prices. Also for overfitting, or a model that's great in testing and bad in production.
 ---
 
 # ML project
@@ -8,6 +8,10 @@ description: Plan, check or rescue a machine learning project where a model is t
 Get a prediction someone will act on, that works on data the model has never seen.
 
 Most of these projects fail outside the model. The prediction arrives too late to use, the training data contained the answer, or nobody changed what they do.
+
+## When to use this
+
+Use this for "predict which customers will leave", "forecast demand", "train a model on our data", "is it overfitting", "great in testing and bad in production", "do we need more data", "learning curve", "CRISP-DM", or "review this notebook". For features built on an existing language model use ai-approach, and for scoring labels use eval-driven-development.
 
 ## 1. Check that you need to train something
 

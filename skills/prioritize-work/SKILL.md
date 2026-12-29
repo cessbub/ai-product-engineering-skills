@@ -1,6 +1,6 @@
 ---
 name: prioritize-work
-description: Decide what to do first and what to leave out, using an Impact vs. Effort matrix for a quick sort, RICE for a scored backlog, or MoSCoW to fit a first version into a fixed date. Use this for "what should we build first", "prioritize this backlog", "RICE score these", "impact effort matrix", "cut the scope", "what goes in the MVP", "must have or nice to have", "everything is a priority", or "we have too many ideas". For whether an idea solves a real problem use problem-framing, and for what it costs and pays back use business-case.
+description: Use this when there are too many ideas or too little time. Covers what to do first, what goes in the first version or MVP, and what to cut, with RICE, MoSCoW or impact vs effort.
 ---
 
 # Prioritize work
@@ -8,6 +8,10 @@ description: Decide what to do first and what to leave out, using an Impact vs. 
 End with a short list to do, a longer list not to do, and a reason for each that people can argue with.
 
 A score doesn't decide anything. It shows where people disagree and which guess matters most. That's where the useful conversation is.
+
+## When to use this
+
+Use this for "what should we build first", "prioritize this backlog", "RICE score these", "impact effort matrix", "cut the scope", "what goes in the MVP", "must have or nice to have", "everything is a priority", or "we have too many ideas". For whether an idea solves a real problem use problem-framing, and for what it costs and pays back use business-case.
 
 ## 1. Pick the method
 

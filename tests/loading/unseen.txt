@@ -1,0 +1,49 @@
+# Written before the descriptions were changed, and never tuned on.
+ai-approach|the summaries cost us 900 a month. would a cheaper model be good enough?
+ai-assisted-coding|every change the agent makes is 1500 lines and i can't review it. what should i change?
+ai-opportunity-assessment|our boss says we must "do something with AI". where would it be worth it?
+business-case|the board wants to know when this automation pays for itself
+ci-pipeline|our gitlab pipeline takes 40 minutes, make it faster
+clean-code|this function is 300 lines long, can you refactor it
+client-call-to-tickets|i took messy notes while talking to the customer, make a task list for the devs out of them
+client-communication|how do i explain to their CEO why the project costs more now?
+client-engagement|we're waiting three weeks for a decision and nobody at the client owns it
+client-repo-setup|write a CLAUDE.md for this repo
+customer-feedback-analysis|look at these support tickets and tell me what we should fix first
+data-question-assistant|build something so sales can ask "how many orders last month" in slack and get the right number from our database
+debugging|TypeError: cannot read properties of undefined, only for some users. find out why
+docs-system|which of our requirements don't have a test yet?
+document-extraction|read these scanned delivery notes and put the numbers in our database
+eval-driven-development|the vendor says their model is 95% accurate, should we be impressed?
+hardware-tuning|flash the board and keep adjusting the gain until the sensor reading is stable
+implementation-audit|did we really build everything we promised in the contract?
+incident-response|the site is down since 10 minutes
+infrastructure-review|why is our aws bill so high? here are the terraform files
+kubernetes-ops|CrashLoopBackOff on the worker deployment
+llm-error-analysis|the chatbot's answers are bad and changing the prompt doesn't help
+market-analysis|write me a competitor comparison for our note-taking app
+metric-report|signups dropped in march. why?
+ml-project|my model scores 99% in the notebook and it's useless in production
+pii-and-cost-check|the client's security team asks what personal data we log
+pipeline-review|some orders from the shopify sync never arrive in our database
+prd-writer|review this spec and tell me what's missing
+prioritize-work|what should be in the first version? we launch in six weeks
+problem-framing|people keep missing their appointments and we don't know why. where do we begin?
+product-engineering-workflow|that's it for today, save where we are
+product-metrics|what would be a good north star metric for a language learning app?
+production-watch|we get 200 sentry alerts a day and ignore them all
+pull-request|the checks on my pull request are failing, get it ready to merge
+rag-architecture|our docs assistant quotes the old travel policy
+review-changes|is this diff safe to merge?
+security-check|could one customer open another customer's invoices in our app?
+ship-a-feature|start working on this ticket and see it through until it's live
+support-case|a user writes that his export is empty. find out what happened and draft a reply
+teach-me-the-code|quiz me on this codebase
+technical-design|should we use postgres or dynamodb for this, and how do we model the data?
+testing-strategy|our tests are slow and fail randomly. what should we even be testing?
+uat-scenarios|prepare a test session with teachers who've never seen the app
+user-stories|write acceptance criteria for the login feature
+none|translate "good morning" to spanish
+none|what does the ls -la command do
+product-engineering-workflow|be my product designer for this project
+product-engineering-workflow|what should i do next on this project?

@@ -1,6 +1,6 @@
 ---
 name: docs-system
-description: Set up and look after a project's documentation as one connected system, where requirements lead to stories, stories lead to tests, every page has a reader and an owner, and a script finds the gaps. Use this for "set up our docs", "organise the documentation", "build a documentation structure", "which requirements have no test", "traceability matrix", "are our docs up to date", "nobody can find anything", "write a user guide", or before handing a project to someone else. Also separates what a person decided from what AI filled in. For one PRD use prd-writer, and for CLAUDE.md use client-repo-setup.
+description: Use this to set up or organise a project's documentation, find out which requirements have no test, or check if docs are up to date.
 ---
 
 # Docs system
@@ -8,6 +8,10 @@ description: Set up and look after a project's documentation as one connected sy
 Give a project a small set of pages that people trust, connected so you can see what's missing.
 
 Documentation rarely fails because there isn't enough. People stop trusting it after one wrong page, and then they ask a colleague. AI makes this easier to get wrong, because it writes ten good-looking pages that nobody checked. So have fewer pages, give each one a job, and make gaps visible.
+
+## When to use this
+
+Use this for "set up our docs", "organise the documentation", "build a documentation structure", "which requirements have no test", "traceability matrix", "are our docs up to date", "nobody can find anything", "write a user guide", or before handing a project to someone else. Also separates what a person decided from what AI filled in. For one PRD use prd-writer, and for CLAUDE.md use client-repo-setup.
 
 ## 1. See what exists
 

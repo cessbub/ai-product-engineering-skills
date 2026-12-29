@@ -1,6 +1,6 @@
 ---
 name: kubernetes-ops
-description: Look at, troubleshoot and carefully change what's running in a Kubernetes cluster with kubectl, Helm or Argo CD, always naming the cluster and asking before any change. Use this for "why is this pod crashing", "CrashLoopBackOff", "ImagePullBackOff", "OOMKilled", "check the pods", "scale this service", "restart the deployment", "roll back in Kubernetes", "Argo CD is out of sync", or "is the rollout done". For the files that define infrastructure use infrastructure-review, and when users are affected right now start with incident-response.
+description: Use this when a pod, deployment or rollout in Kubernetes crashes, restarts, won't start or has to be scaled or rolled back. Covers kubectl, Helm and Argo CD.
 ---
 
 # Kubernetes operations
@@ -8,6 +8,10 @@ description: Look at, troubleshoot and carefully change what's running in a Kube
 Find out why something isn't running, and change as little as possible to fix it.
 
 The most common serious mistake is the right command on the wrong cluster. Most of the care here is about that.
+
+## When to use this
+
+Use this for "why is this pod crashing", "CrashLoopBackOff", "ImagePullBackOff", "OOMKilled", "check the pods", "scale this service", "restart the deployment", "roll back in Kubernetes", "Argo CD is out of sync", or "is the rollout done". For the files that define infrastructure use infrastructure-review, and when users are affected right now start with incident-response.
 
 ## 1. Know where you are
 

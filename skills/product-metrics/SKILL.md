@@ -1,6 +1,6 @@
 ---
 name: product-metrics
-description: Choose the few numbers that show whether a product is really helping people, using a North Star metric, AARRR (acquisition, activation, retention, referral, revenue) or HEART (happiness, engagement, adoption, retention, task success), with a definition, a starting value and a warning number for each. Use this for "what should we measure", "pick a north star metric", "set up our funnel", "where do people drop off", "how do we know the launch worked", "measure the user experience", "define activation", or "success metrics for this feature". For getting an actual number from data use metric-report, and for alerts on a live system use production-watch.
+description: Use this to choose what to measure for a product or launch. Covers a North Star metric, funnels, activation, retention, AARRR and HEART.
 ---
 
 # Product metrics
@@ -8,6 +8,10 @@ description: Choose the few numbers that show whether a product is really helpin
 Choose a few numbers that would make you change your mind.
 
 A dashboard with forty charts feels like knowledge. If no number on it would change what you do on Monday, it isn't measuring anything useful.
+
+## When to use this
+
+Use this for "what should we measure", "pick a north star metric", "set up our funnel", "where do people drop off", "how do we know the launch worked", "measure the user experience", "define activation", or "success metrics for this feature". For getting an actual number from data use metric-report, and for alerts on a live system use production-watch.
 
 ## 1. Start from the decision
 

@@ -1,6 +1,6 @@
 ---
 name: market-analysis
-description: Compare a product with what people could use in its place, from sources anyone can open, and say what to build, copy or leave alone. Use this for "who are our competitors", "competitive analysis", "how do we compare with X", "what do people say about our competitors", "is there a market for this", "what are the trends in this space", "analyse their reviews", or before writing a PRD for something others already sell. For what your own customers say use customer-feedback-analysis, and for whether AI fits a process use ai-opportunity-assessment.
+description: Use this to compare a product with competitors or alternatives, find out who else sells something, or look at trends in a market.
 ---
 
 # Market analysis
@@ -8,6 +8,10 @@ description: Compare a product with what people could use in its place, from sou
 Find out what people use today, where it lets them down, and whether you could do better at something they care about.
 
 A table of features with ticks doesn't help anyone decide. A decision does.
+
+## When to use this
+
+Use this for "who are our competitors", "competitive analysis", "how do we compare with X", "what do people say about our competitors", "is there a market for this", "what are the trends in this space", "analyse their reviews", or before writing a PRD for something others already sell. For what your own customers say use customer-feedback-analysis, and for whether AI fits a process use ai-opportunity-assessment.
 
 ## 1. Start from the decision
 

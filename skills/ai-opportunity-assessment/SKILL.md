@@ -1,6 +1,6 @@
 ---
 name: ai-opportunity-assessment
-description: Work out where AI would really help a business, where plain software or a process change would do better, and which one pilot to start with. Use this when a client or team asks "where should we use AI", "what can we automate", "give us an AI strategy", "is this a good use case for AI", "should we build a chatbot", or when someone has interview notes, a process description or a list of AI ideas and needs to choose. Scores each idea on time saved, readiness and the cost of mistakes, using numbers with sources. Not for writing up a project already chosen (use prd-writer or business-case) or for turning one call into tickets (use client-call-to-tickets).
+description: Use this when a business asks where AI would help, what to automate, or for an AI strategy. Works from interview notes or a list of ideas, and picks one pilot.
 ---
 
 # AI opportunity assessment
@@ -8,6 +8,10 @@ description: Work out where AI would really help a business, where plain softwar
 Find the work that costs a business the most, then decide what fixes it. Sometimes the answer is AI. Often it's a form, a rule, or stopping a task nobody needs.
 
 Clients tend to arrive with a solution, such as a chatbot or an agent. Start from the work instead, because an impressive demo on a task that takes ten minutes a week changes nothing.
+
+## When to use this
+
+Use this when a client or team asks "where should we use AI", "what can we automate", "give us an AI strategy", "is this a good use case for AI", "should we build a chatbot", or when someone has interview notes, a process description or a list of AI ideas and needs to choose. Scores each idea on time saved, readiness and the cost of mistakes, using numbers with sources. Not for writing up a project already chosen (use prd-writer or business-case) or for turning one call into tickets (use client-call-to-tickets).
 
 ## 1. Learn how the work happens now
 

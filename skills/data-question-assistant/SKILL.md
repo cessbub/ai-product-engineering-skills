@@ -1,6 +1,6 @@
 ---
 name: data-question-assistant
-description: Design, build or check a system that answers questions about a database in plain language (text to SQL, "chat with our data", an analytics bot in Slack or Teams, a financial or operations data agent), so that it returns the right number, only to people allowed to see it, and shows how it got there. Use this when someone wants non-technical staff to query data, says "the bot gives a different revenue than finance", "it wrote a query that ran and was wrong", "can we let it touch the production database", or wants to test generated SQL. Also use it to decide whether a dashboard or a few saved queries would do. For questions answered from written documents, use rag-architecture.
+description: Use this to build something that lets people ask a database questions in plain language and get the right number, such as a text-to-SQL or data chatbot.
 ---
 
 # Data question assistant
@@ -8,6 +8,10 @@ description: Design, build or check a system that answers questions about a data
 Turn a plain question into the right number, with its meaning and its query in view.
 
 A wrong query usually still runs. It returns a clean-looking number that leaves out refunds, counts a customer twice or uses the wrong month, and somebody puts it in a board pack. The danger is a confident answer that nobody checks.
+
+## When to use this
+
+Use this when someone wants non-technical staff to query data, says "the bot gives a different revenue than finance", "it wrote a query that ran and was wrong", "can we let it touch the production database", or wants to test generated SQL. Also use it to decide whether a dashboard or a few saved queries would do. For questions answered from written documents, use rag-architecture.
 
 ## 1. Pick the simplest thing that answers the questions
 

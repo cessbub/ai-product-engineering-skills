@@ -139,7 +139,8 @@ def build(data):
         if r["time"] and r["money"][1] <= 0 < r["all"][1]:
             notes.append(f"{r['name']} only pays off if the saved time becomes money. Ask what people will do with it.")
     by_low = sorted(rows, key=lambda r: -r["money"][0])
-    if len(by_low) > 1 and by_low[0]["money"][0] > by_low[1]["money"][1]:
+    # Against every other option, because one with a poor worst case can still have the best best case.
+    if len(by_low) > 1 and by_low[0]["money"][0] > max(r["money"][1] for r in by_low[1:]):
         notes.append(f"On money alone, {by_low[0]['name']} comes out ahead even at its worst.")
     else:
         notes.append("On money alone, no option clearly wins, because the ranges overlap.")

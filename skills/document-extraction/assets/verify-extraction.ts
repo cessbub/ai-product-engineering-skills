@@ -35,7 +35,9 @@ export function cleanText(text: string): { text: string; removed: number } {
   // Control characters, zero-width and direction marks, and invisible tag characters.
   const hidden = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u206f\ufeff]|[\u{e0000}-\u{e007f}]/gu;
   const lines = text.replace(/\r\n?/g, "\n");
-  const clean = lines.replace(hidden, "");
+  // Variation selectors are normal after an emoji or a Chinese character. Elsewhere they can carry a hidden message.
+  const selectors = /(?<![\p{Script=Han}\p{Extended_Pictographic}])[\ufe00-\ufe0f\u{e0100}-\u{e01ef}]/gu;
+  const clean = lines.replace(hidden, "").replace(selectors, "");
   return { text: clean, removed: [...lines].length - [...clean].length };
 }
 
@@ -123,6 +125,18 @@ function labelAt(source: string, at: number): string {
 
 const trimToken = (t: string) => t.replace(/^(?:[,'/_-]|\.(?!\d))+|[.,'/_-]+$/g, "");
 
+/** Another number later on the same line with no label of its own, as in "Total 100.00 20.00 120.00". */
+function crowdedBy(source: string, at: number): string | null {
+  const lineEnd = source.indexOf("\n", at);
+  const rest = source.slice(at, lineEnd < 0 ? undefined : lineEnd);
+  for (const m of [...rest.matchAll(TOKEN)].slice(1)) {
+    const next = rest.slice(m.index + m[0].length);
+    // "2 items" says what it counts. A number alone doesn't.
+    if (labelAt(source, at + m.index) === "" && !/^\s?\p{L}/u.test(next)) return trimToken(m[0]);
+  }
+  return null;
+}
+
 /** Every value on the page that has one of these labels. */
 function labelled(source: string, labels: string[]): string[] {
   const wanted = new Set(labels.map(labelKey));
@@ -202,13 +216,17 @@ function checkField(field: Field, rule: FieldRule, source: string): string[] {
   if (rule.labels) {
     const wanted = new Set(rule.labels.map(labelKey));
     const prefixed = typeof value === "string" && rule.labels.some((l) => new RegExp(`^${escape(l)}[-_]?\\d`, "i").test(value));
-    if (!prefixed && !starts.some((s) => wanted.has(labelAt(source, s)))) {
+    const beside = starts.filter((s) => wanted.has(labelAt(source, s)));
+    if (!prefixed && !beside.length) {
       reasons.push(`no label beside it (looked for ${rule.labels.join(", ")})`);
     } else if (!rule.repeats) {
       const same = (t: string) =>
         typeof value === "number" ? Math.abs((readMoney(t) ?? NaN) - Math.abs(value)) < 0.005 : value.toLowerCase().includes(t.toLowerCase());
       const other = labelled(source, rule.labels).find((t) => !same(t));
       if (other) reasons.push(`the page also shows ${other} with that label`);
+      const money = typeof value === "number" || /^[^\p{L}]*\d[\d.,']*[.,]\d{2}[^\p{L}\d]*$/u.test(value);
+      const crowd = money ? beside.map((s) => crowdedBy(source, s)).find((t) => t !== null && !same(t)) : null;
+      if (crowd) reasons.push(`${crowd} is on the same line with no label, so it isn't clear which amount this is`);
     }
   }
   return reasons;

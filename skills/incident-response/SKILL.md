@@ -1,6 +1,6 @@
 ---
 name: incident-response
-description: Handle a live problem calmly, from "it's broken in production" to working again and not happening twice. Covers stopping the harm, finding the cause with evidence, repairing data, telling people and learning from it, with the causes special to AI features such as a changed model, a changed prompt, odd new inputs, a provider outage or a runaway bill. Use this for "production is down", "users are getting wrong answers", "it was working yesterday", "the AI suddenly got worse", "we leaked someone's data", "the bill exploded", "write the incident report", "root cause analysis", "RCA" or "write a postmortem". For bugs nobody is hurt by yet, use debugging. For checking before launch use product-engineering-workflow.
+description: Use this when something live is broken or harming people right now, such as an outage, wrong answers, double charges, a leak or a huge bill. Also for root cause analysis and postmortems.
 ---
 
 # Incident response
@@ -8,6 +8,10 @@ description: Handle a live problem calmly, from "it's broken in production" to w
 Stop the harm first, understand it second, fix it properly third.
 
 Under pressure people change three things at once, and then nobody knows what helped or what broke. Go one step at a time, write down each thing with its time, and keep the evidence.
+
+## When to use this
+
+Use this for "production is down", "users are getting wrong answers", "it was working yesterday", "the AI suddenly got worse", "we leaked someone's data", "the bill exploded", "write the incident report", "root cause analysis", "RCA" or "write a postmortem". For bugs nobody is hurt by yet, use debugging. For checking before launch use product-engineering-workflow.
 
 ## Ground rules
 

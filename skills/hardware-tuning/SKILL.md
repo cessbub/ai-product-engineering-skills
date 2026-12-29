@@ -1,6 +1,6 @@
 ---
 name: hardware-tuning
-description: Tune firmware on a real device in a careful loop, which is change one setting, flash, measure, compare and repeat until it passes, with a log and safe limits. Use this for "tune these parameters", "flash the firmware and test it", "get the sensor readings stable", "reduce the power use of this board", "calibrate the motor", "the PID keeps overshooting", or any ESP32, STM32, Arduino or Raspberry Pi work where results come from an instrument or serial output. For building firmware automatically on every change use ci-pipeline.
+description: Use this to tune firmware or settings on a real device in a loop of flash, measure and adjust. Covers ESP32, STM32, Arduino, sensors, motors and PID.
 ---
 
 # Hardware tuning
@@ -8,6 +8,10 @@ description: Tune firmware on a real device in a careful loop, which is change o
 Reach a measured target on a real device without damaging it or fooling yourself.
 
 Software forgives a careless loop. Hardware can overheat, wear out or hurt someone, and it gives a slightly different answer every time you ask.
+
+## When to use this
+
+Use this for "tune these parameters", "flash the firmware and test it", "get the sensor readings stable", "reduce the power use of this board", "calibrate the motor", "the PID keeps overshooting", or any ESP32, STM32, Arduino or Raspberry Pi work where results come from an instrument or serial output. For building firmware automatically on every change use ci-pipeline.
 
 ## 1. Agree what passing means
 

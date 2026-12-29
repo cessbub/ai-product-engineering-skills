@@ -1,6 +1,6 @@
 ---
 name: business-case
-description: Work out whether something is worth paying for and how to get it, by comparing build vs. buy vs. changing how people work vs. doing nothing, with a cost-benefit analysis in ranges and a payback time. Use this for "should we build or buy", "is this worth it", "cost-benefit analysis", "make the business case", "what's the ROI of this AI project", "justify this investment", "how long until it pays for itself", or "should we use an existing tool". For finding where AI could help use ai-opportunity-assessment, and for measuring what each AI call costs use pii-and-cost-check.
+description: Use this to decide if something is worth paying for. Covers build vs buy, cost-benefit, ROI, and when a project pays for itself.
 ---
 
 # Business case
@@ -8,6 +8,10 @@ description: Work out whether something is worth paying for and how to get it, b
 Help someone decide where to spend money, with numbers they'd recognise as theirs.
 
 A business case written to win approval gets approved, and then gets blamed. Write one that could also say no.
+
+## When to use this
+
+Use this for "should we build or buy", "is this worth it", "cost-benefit analysis", "make the business case", "what's the ROI of this AI project", "justify this investment", "how long until it pays for itself", or "should we use an existing tool". For finding where AI could help use ai-opportunity-assessment, and for measuring what each AI call costs use pii-and-cost-check.
 
 ## 1. Set the question
 

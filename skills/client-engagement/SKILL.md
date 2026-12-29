@@ -1,6 +1,6 @@
 ---
 name: client-engagement
-description: Run a client project as the person who owns it, with clear roles, named decision makers, a log of risks and open issues, a check on what could go wrong, and a calm way to act when things are unclear, using RACI, DACI, a RAID log, a pre-mortem, the OODA loop and a post-mortem. Use this for "set up this client project", "who's responsible for what", "who decides this", "nobody is making a decision", "make a RAID log", "what are the risks", "run a pre-mortem", "what could go wrong with this project", "I don't have enough information to decide", "project retrospective", or "how do I run this engagement alone". For wording a message use client-communication, and for something broken in production use incident-response.
+description: Use this to run a client project. Covers who does what, who decides (RACI, DACI), stuck decisions, a RAID log, risks, a pre-mortem and a retrospective.
 ---
 
 # Client engagement
@@ -8,6 +8,10 @@ description: Run a client project as the person who owns it, with clear roles, n
 Be the person who always knows what was promised, who decides, and what could go wrong next.
 
 Projects with clients seldom fail over code. They fail because two people each thought the other was doing it, a decision waited three weeks, or everyone knew about a risk and nobody said it.
+
+## When to use this
+
+Use this for "set up this client project", "who's responsible for what", "who decides this", "nobody is making a decision", "make a RAID log", "what are the risks", "run a pre-mortem", "what could go wrong with this project", "I don't have enough information to decide", "project retrospective", or "how do I run this engagement alone". For wording a message use client-communication, and for something broken in production use incident-response.
 
 ## 1. Start: agree on one page
 

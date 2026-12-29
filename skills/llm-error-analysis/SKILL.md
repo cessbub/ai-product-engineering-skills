@@ -1,6 +1,6 @@
 ---
 name: llm-error-analysis
-description: Read real outputs from an LLM feature, label what went wrong, group the failures by cause, decide what to fix first, and turn the failures into eval cases that stop them coming back. Use this whenever someone has AI outputs, logs, traces or complaints and wants to know why the results are bad, even if they never say "error analysis". Triggers include "why does the AI keep getting this wrong", "the extractor is unreliable", "look through these outputs", "what should we fix first", "build evals from these failures", "did the new prompt make it better", "is our LLM judge any good", and any request to improve a prompt when real outputs exist to read first. Covers document extraction, classification, RAG, summarising, chatbots and agents. Not for writing an eval plan before anything has run (use eval-driven-development) or for debugging ordinary code with no model in it.
+description: Use this when an AI feature, chatbot or extractor already gives wrong or bad answers and someone wants to know why, what to fix first, or if an LLM judge can be trusted.
 ---
 
 # LLM error analysis
@@ -8,6 +8,10 @@ description: Read real outputs from an LLM feature, label what went wrong, group
 Find out why an LLM feature fails by reading what it produced, then leave behind evals that catch the same failures next time.
 
 People skip the reading. They tweak the prompt after one complaint, or pick metrics like "helpfulness" before knowing how the thing breaks. Both waste time, because real data often fails in ways nobody guessed. Read first, name the failures from what you saw, count them, then fix.
+
+## When to use this
+
+Use this whenever someone has AI outputs, logs, traces or complaints and wants to know why the results are bad, even if they never say "error analysis". Triggers include "why does the AI keep getting this wrong", "the extractor is unreliable", "look through these outputs", "what should we fix first", "build evals from these failures", "did the new prompt make it better", "is our LLM judge any good", and any request to improve a prompt when real outputs exist to read first. Covers document extraction, classification, RAG, summarising, chatbots and agents. Not for writing an eval plan before anything has run (use eval-driven-development) or for debugging ordinary code with no model in it.
 
 ## What you need
 

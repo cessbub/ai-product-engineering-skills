@@ -1,0 +1,50 @@
+# Everyday requests and the skill that should load. "none" means no skill should.
+# The first set was used while writing the descriptions.
+ai-approach|we need to sort incoming emails into 5 folders. does this need an agent, or a prompt, or just rules?
+ai-assisted-coding|i keep losing control when claude code writes features for me. how should i work with it on this repo?
+ai-opportunity-assessment|a logistics company asked us where AI could save them time. here are my interview notes
+business-case|our client can pay 400 a month for a scheduling tool or have us make one. which makes more sense financially?
+ci-pipeline|we run tests by hand before every release. can you automate that with github actions?
+clean-code|this file works but it's a mess, tidy it up without breaking anything
+client-call-to-tickets|here's the transcript from this morning's client call, what do we need to do next?
+client-communication|we're going to miss friday's deadline. help me write the message to the client
+client-engagement|i'm starting a project with a new client on monday and nobody knows who approves what. help me set it up
+client-repo-setup|claude forgets our coding rules every session, can you fix that for this project
+customer-feedback-analysis|i exported 300 app reviews. what are people unhappy about?
+data-question-assistant|our managers want to type questions and get numbers from our postgres database
+debugging|this test passes on my laptop and fails in CI, i have no idea why
+docs-system|our documentation is all over the place, help me organise it
+document-extraction|we get 200 supplier invoices a week as PDFs and someone types the totals into excel
+eval-driven-development|i'm about to build a classifier for urgent messages. how will i know if it's any good?
+hardware-tuning|my esp32 heater overshoots by 8 degrees, help me get the PID settings right
+implementation-audit|the developer says the project is finished. check it against the requirements doc
+incident-response|customers are being charged twice right now, help
+infrastructure-review|here's our terraform plan output, anything dangerous before i apply it?
+kubernetes-ops|the api pod keeps restarting in staging, can you look
+llm-error-analysis|our invoice bot gets dates wrong about a third of the time. here are 40 outputs
+market-analysis|who else sells booking software for small clinics and are we any different?
+metric-report|how many people used the app last week compared to the week before? i need a chart for monday
+ml-project|we have two years of customer data and want to predict who will cancel
+pii-and-cost-check|we're about to connect real patient letters. what gets stored and sent where?
+pipeline-review|our nightly import crashed halfway. if i start it again will we get duplicates?
+prd-writer|i have an idea for a feature, can you write up the requirements properly
+prioritize-work|we have 25 ideas and two developers. what goes first?
+problem-framing|the ceo wants a chatbot. i'm not convinced that's what we need
+product-engineering-workflow|i haven't touched this project in two weeks, where was i?
+product-metrics|we launched a new onboarding flow. which numbers should we track to know it helps?
+production-watch|we only find out the site is broken when a customer emails. how do we get alerted?
+pull-request|i'm done with this branch, open a PR with a good description
+rag-architecture|staff keep asking HR the same questions. let them ask our policy documents instead
+review-changes|can you look over my changes before i merge them
+security-check|i found a claude skill on github, is it safe to install?
+ship-a-feature|take this story all the way to production: members can cancel a booking
+support-case|a customer says her device has been offline since tuesday, ticket attached. can you look into it?
+teach-me-the-code|i built this app with AI and have to explain it in an interview. help me understand it
+technical-design|we're adding payments to our next.js app. how should it be designed?
+testing-strategy|this project has no tests at all. where do we start?
+uat-scenarios|next week five real users will try the app. what should i have them do?
+user-stories|turn this PRD into stories the developers can pick up
+none|what's the capital of peru
+none|rename the variable x to total in this line: x = a + b
+product-engineering-workflow|act as my data engineer
+product-engineering-workflow|the client wants to go live on friday. are we ready?

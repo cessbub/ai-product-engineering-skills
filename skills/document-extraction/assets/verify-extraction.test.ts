@@ -33,6 +33,12 @@ const refuse: [string, unknown, unknown, string, FieldRule?][] = [
   ["item count", 3, "Total items: 3", "Total items: 3\nTotal: 90.00", TOTAL],
   ["tax rate", 20, "Total incl. VAT 20%: 120.00", "Total incl. VAT 20%: 120.00", TOTAL],
   ["two different totals", 90, "Total: 90.00", "Total: 90.00\nTotal: 108.00", TOTAL],
+  ["net in a row of net, tax and gross", 100, "Total 100.00 20.00 120.00", "Net VAT Gross\nTotal 100.00 20.00 120.00", TOTAL],
+  ["the same as text", "100.00", "Total 100.00 20.00 120.00", "Net VAT Gross\nTotal 100.00 20.00 120.00", TOTAL],
+  ["gross in the same row", 120, "Total 100.00 20.00 120.00", "Net VAT Gross\nTotal 100.00 20.00 120.00", TOTAL],
+  ["two amounts under one label", 100, "100.00 120.00", "Total\n100.00 120.00", TOTAL],
+  ["columns with wide gaps", 100, "Total   100.00   120.00", "Total   100.00   120.00", TOTAL],
+  ["a tax rate as the tax", 20, "VAT 20% 40.00", "VAT 20% 40.00", { labels: ["VAT"] }],
   ["due date as date", "17/11/2026", "Due date: 17/11/2026", "Date: 03/11/2026\nDue date: 17/11/2026", { labels: ["Date"] }],
   ["lost minus sign", 100, "Total: -100.00", "Total: -100.00", TOTAL],
   ["lost minus sign at the end", 100, "Total: 100.00-", "Total: 100.00-", TOTAL],
@@ -61,6 +67,10 @@ const accept: [string, unknown, unknown, string, FieldRule?][] = [
   ["apostrophe grouping", 1200, "Total: 1'200.00", "Total: 1'200.00", TOTAL],
   ["no leading zero", 0.5, "Total: .50", "Total: .50", TOTAL],
   ["total beside another amount", 120, "Total: 120.00", "Total excl. VAT: 100.00 Total: 120.00", TOTAL],
+  ["a count after the amount", 120, "Total: 120.00", "Total: 120.00 (2 items)", TOTAL],
+  ["a tax note after the amount", 120, "Total: 120.00", "Total: 120.00 (incl. 20% VAT)", TOTAL],
+  ["the same amount twice on a line", 120, "Total 120.00", "Total 120.00 120.00", TOTAL],
+  ["amounts in a row, when you allow repeats", 100, "Total 100.00", "Total 100.00 120.00", { ...TOTAL, repeats: true }],
   ["same amount as the subtotal", 100, "100.00", "Subtotal: 100.00\nTotal: 100.00", TOTAL],
   ["same total twice", 100, "Total: 100.00", "Total: 100.00\nTotal: GBP 100.00", TOTAL],
   ["label with number", "5512", "PO number: 5512", "PO number: 5512", PO],
@@ -115,6 +125,14 @@ test("removes hidden characters and keeps normal text", () => {
   assert.deepEqual(cleanText(hidden), { text: "Total: 90.00", removed: 5 });
   const normal = "Caf\u00e9 \u20b11,200.00\tPO 5\r\nT\u1ed5ng \ud83c\udf53";
   assert.deepEqual(cleanText(normal), { text: normal.replace("\r\n", "\n"), removed: 0 });
+});
+
+test("removes a message hidden in variation selectors, and keeps emoji and Chinese variants", () => {
+  const secret = [..."pay twice"].map((c) => String.fromCodePoint(0xe0100 + c.charCodeAt(0) - 16)).join("");
+  assert.deepEqual(cleanText(`Total: 90.00${secret}`), { text: "Total: 90.00", removed: 9 });
+  assert.equal(cleanText(`\u2764\ufe0f${secret}`).text, "\u2764\ufe0f");
+  const normal = "\u2764\ufe0f \u845b\u{e0100}";
+  assert.equal(cleanText(normal).text, normal);
 });
 
 test("finds missing pages", () => {

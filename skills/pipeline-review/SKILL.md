@@ -1,6 +1,6 @@
 ---
 name: pipeline-review
-description: Review or design a data pipeline so that data arrives once, complete and correct, even when a step crashes halfway. Use this for any job that imports, syncs, transforms or loads data, including ETL, cron jobs, webhooks, queues, CSV imports, document intake, and workflows in Inngest, Dagster, Airflow, Prefect, Temporal or plain scripts. Triggers include "review this pipeline", "we have duplicate records", "some rows are missing", "the sync broke overnight", "can I rerun this safely", "how do I backfill", "the numbers don't match the source", and "is this import ready for production". Not for SQL tuning alone or for judging model outputs (use llm-error-analysis).
+description: Use this when an import, sync or scheduled job might lose, repeat or corrupt data, when records go missing, or to know if it's safe to run again.
 ---
 
 # Pipeline review
@@ -8,6 +8,10 @@ description: Review or design a data pipeline so that data arrives once, complet
 Find where a pipeline can lose, repeat or corrupt data without anyone noticing.
 
 A pipeline that crashes is the easy case, because someone gets paged. The expensive ones finish with a green tick and wrong numbers. So for each step, ask what happens if it stops halfway, runs twice, or gets data it didn't expect.
+
+## When to use this
+
+Use this for any job that imports, syncs, transforms or loads data, including ETL, cron jobs, webhooks, queues, CSV imports, document intake, and workflows in Inngest, Dagster, Airflow, Prefect, Temporal or plain scripts. Triggers include "review this pipeline", "we have duplicate records", "some rows are missing", "the sync broke overnight", "can I rerun this safely", "how do I backfill", "the numbers don't match the source", and "is this import ready for production". Not for SQL tuning alone or for judging model outputs (use llm-error-analysis).
 
 ## 1. Draw the path
 

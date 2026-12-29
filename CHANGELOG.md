@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.16.0, December 29, 2026
+
+Seven fixes after an independent review.
+
+- Skill descriptions are about a quarter of their old length, and the right skill loads more often in real sessions: 71 of 96 requests, up from 51. The longer guidance moved into each skill. `tests/loading/run.py` repeats the test.
+- The `independent-reviewer` finds out what a copied project can still reach, and replaces it, before running anything.
+- The cost comparison names a winner only if it beats every other option.
+- The database answer checker no longer accepts a rate that's slightly off. A question can allow rounding with `within`.
+- The invoice checker sends a line with several amounts to a person.
+- The skill scanner finds text hidden in variation selectors and more risky commands, and never calls a skill clean when it skipped a folder.
+- The GitLab example deploys only after the tests pass.
+
 ## 0.15.0, December 29, 2026
 
 - A handoff protocol: what each role hands over, when it's ready, and when to send it back.

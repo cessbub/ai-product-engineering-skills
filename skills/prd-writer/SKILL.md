@@ -1,6 +1,6 @@
 ---
 name: prd-writer
-description: Write, rewrite or review a PRD (product requirements document) that a designer, an engineer and an AI agent can all build from, with every requirement checkable and traced to where it came from. Use this for "write a PRD", "turn this idea into requirements", "spec this feature", "review my PRD", "what's missing from this spec", "challenge this PRD", "should we build this at all", or when building is about to start from a chat, a call or a one-line idea. Covers the extra decisions AI features need, such as what a wrong answer costs and what happens when the model doesn't know. For tickets from one call use client-call-to-tickets, and for stories from an agreed PRD use user-stories.
+description: Use this to write up an idea as a PRD, spec or requirements, review one for what's missing, or challenge whether it should be built at all.
 ---
 
 # PRD writer
@@ -8,6 +8,10 @@ description: Write, rewrite or review a PRD (product requirements document) that
 Write down what's being built, for whom and how anyone will know it worked, in a document people will finish reading.
 
 A PRD goes wrong in two ways. It says things nobody decided, because an AI filled the gaps nicely. Or it buries the five decisions that matter under twenty paragraphs that don't. So keep it short, show where each requirement came from, and leave a visible hole where nobody has decided yet.
+
+## When to use this
+
+Use this for "write a PRD", "turn this idea into requirements", "spec this feature", "review my PRD", "what's missing from this spec", "challenge this PRD", "should we build this at all", or when building is about to start from a chat, a call or a one-line idea. Covers the extra decisions AI features need, such as what a wrong answer costs and what happens when the model doesn't know. For tickets from one call use client-call-to-tickets, and for stories from an agreed PRD use user-stories.
 
 ## Pick the job
 

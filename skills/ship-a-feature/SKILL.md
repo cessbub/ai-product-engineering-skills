@@ -1,11 +1,15 @@
 ---
 name: ship-a-feature
-description: Take one feature all the way from requirement to live, in nine steps with a check between each, choosing how much process the change really needs. Use this for "build this feature end to end", "take this story to production", "what are the steps to ship this", "run the full development workflow", "start working on this ticket", or when work keeps stalling between done and live. Picks up at whatever step the feature has reached. For which part of a whole project comes next use product-engineering-workflow, and for one step alone use that step's skill.
+description: Use this to take one ticket, story or feature all the way from requirement to live, with a check between each step.
 ---
 
 # Ship a feature
 
 Move one feature from "agreed" to "people are using it", without skipping the step that would have caught the problem.
+
+## When to use this
+
+Use this for "build this feature end to end", "take this story to production", "what are the steps to ship this", "run the full development workflow", "start working on this ticket", or when work keeps stalling between done and live. Picks up at whatever step the feature has reached. For which part of a whole project comes next use product-engineering-workflow, and for one step alone use that step's skill.
 
 ## 1. Choose the size
 

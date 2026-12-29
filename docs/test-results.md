@@ -86,7 +86,26 @@ Eighteen software engineering frameworks went into eight skills that were alread
 
 What was checked: the two new scripts have their own tests, including one that stops an AI from marking a user test as passed. Plain Claude did finish the feedback and incident cases, and met all 22 checks, so those two skills have a high bar to beat.
 
+## Does the right skill load in a real session?
+
+Not always. I asked real Claude Code sessions 48 everyday requests, twice, using the small Haiku model. I wrote the requests before changing the descriptions, and never tuned on them.
+
+| Descriptions | First run | Second run | Together |
+|---|---|---|---|
+| Old, about 640 characters each | 28 of 48 | 23 of 48 | 51 of 96 |
+| Short, about 160 characters each | 39 of 48 | 32 of 48 | 71 of 96 |
+| Both, with room for only 8,000 characters | Old 11, new 6 | not run | |
+
+- When a skill was missed, Claude nearly always answered without one. In all 96 tries, it never loaded the wrong skill from this pack.
+- An even shorter version did worse than the old one, 25 against 38 of 48 on another set. Shorter isn't better by itself. Saying "use this when" helped.
+- With little room, both do badly. The README says how to allow more.
+- The folders were empty, so "review this diff" had nothing to review. A real project may do better or worse.
+
+You can repeat it with `python3 tests/loading/run.py`.
+
 ## Do the everyday phrases work?
+
+These older tests gave Claude every description in full and asked which skill fits. That's easier than a real session, so trust the table above more.
 
 A smaller model saw only the skill descriptions and 20 phrases: the 14 in the README, one more for the workflow skill, and 5 that need no skill, such as "fix the typo in the footer". It picked the right skill for all 15 and none for the other 5.
 

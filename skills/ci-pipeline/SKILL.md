@@ -1,11 +1,15 @@
 ---
 name: ci-pipeline
-description: Set up, repair or speed up the automatic checks and releases for a repo in GitHub Actions or GitLab CI, so every change is tested the same way and a release can be taken back. Use this for "set up CI", "write a GitHub Actions workflow", "review our .gitlab-ci.yml", "the pipeline is slow", "CI passes but production broke", "automate deployment", "add preview deployments", "DORA metrics", "how fast do we ship", or "run our evals in CI". Covers firmware builds too. For one failing check on a pull request use pull-request.
+description: Use this to set up, speed up or fix automatic tests and releases in GitHub Actions or GitLab CI, or to measure delivery with DORA metrics.
 ---
 
 # CI pipeline
 
 Make the computer refuse bad changes, quickly and for a clear reason.
+
+## When to use this
+
+Use this for "set up CI", "write a GitHub Actions workflow", "review our .gitlab-ci.yml", "the pipeline is slow", "CI passes but production broke", "automate deployment", "add preview deployments", "DORA metrics", "how fast do we ship", or "run our evals in CI". Covers firmware builds too. For one failing check on a pull request use pull-request.
 
 ## 1. See what it has to do
 

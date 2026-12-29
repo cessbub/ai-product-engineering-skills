@@ -1,6 +1,6 @@
 ---
 name: metric-report
-description: Answer a business question with a number someone can trust, by finding the right table, writing and checking the SQL, drawing one clear chart and writing a short report. Use this for "last week's active users", "show me the DAU trend", "why did signups drop", "pull the numbers for Monday", "which table has orders", "make a chart of revenue by month", "check this query", or a weekly metrics report. For building a feature where other people ask the database questions use data-question-assistant, and for data that's lost or doubled on the way in use pipeline-review.
+description: Use this to answer a business question with a number from data, such as active users last week or why signups dropped, with checked SQL, one chart and a short report.
 ---
 
 # Metric report
@@ -8,6 +8,10 @@ description: Answer a business question with a number someone can trust, by find
 Go from "how are we doing?" to one number, one chart and what to do about it.
 
 A wrong number looks exactly like a right one. Most of the work is making sure it counts what the person thinks it counts.
+
+## When to use this
+
+Use this for "last week's active users", "show me the DAU trend", "why did signups drop", "pull the numbers for Monday", "which table has orders", "make a chart of revenue by month", "check this query", or a weekly metrics report. For building a feature where other people ask the database questions use data-question-assistant, and for data that's lost or doubled on the way in use pipeline-review.
 
 ## 1. Agree on the question
 

@@ -1,6 +1,6 @@
 ---
 name: implementation-audit
-description: Compare what was built with what was asked for, one requirement at a time, with proof from the code and from running it. Use this when someone asks "did we build what the PRD says", "is this ticket really done", "what's missing before the demo", "check this against the spec", "the client says this isn't what they asked for", "Claude says it's finished, is it", or takes over a project and needs to know what works. Reads PRDs, tickets, tickets.json, contracts, emails or acceptance criteria, and finds things that are missing, different, half-connected or built without being asked for. Not for judging code style or finding general bugs (use a code review) or for go-live readiness (use product-engineering-workflow).
+description: Use this to check if what was built matches what was asked for in a PRD, ticket, contract or requirements document, or if work called finished really is.
 ---
 
 # Implementation audit
@@ -8,6 +8,10 @@ description: Compare what was built with what was asked for, one requirement at 
 Go through every requirement and show whether the product does it. Code that exists isn't the same as a feature that works.
 
 The usual traps are a function nobody calls, a setting nobody reads, a test that checks the wrong thing, and a README that says "done". Someone who has worked on the project reads past these. So take nothing as done until you've seen it happen.
+
+## When to use this
+
+Use this when someone asks "did we build what the PRD says", "is this ticket really done", "what's missing before the demo", "check this against the spec", "the client says this isn't what they asked for", "Claude says it's finished, is it", or takes over a project and needs to know what works. Reads PRDs, tickets, tickets.json, contracts, emails or acceptance criteria, and finds things that are missing, different, half-connected or built without being asked for. Not for judging code style or finding general bugs (use a code review) or for go-live readiness (use product-engineering-workflow).
 
 ## 1. Find out what was agreed
 

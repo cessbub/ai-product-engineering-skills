@@ -1,6 +1,6 @@
 ---
 name: security-check
-description: Check an app, a change or a downloaded skill, plugin or MCP server for ways it could be misused, including access control, leaked secrets, unsafe input, prompt injection and risky packages, with proof for each finding. Use this for "security review", "is this secure", "scan for secrets", "did we leak an API key", "can someone see other people's data", "is this skill safe to install", "check for prompt injection", "least privilege", "defense in depth", "what can this key do", or before going live with logins, payments or personal data. For where personal data goes use pii-and-cost-check, and for infrastructure files use infrastructure-review.
+description: Use this to find out if an app, a change, or a skill, plugin or MCP server from someone else is safe. Covers who can see whose data, leaked keys and prompt injection.
 ---
 
 # Security check
@@ -8,6 +8,10 @@ description: Check an app, a change or a downloaded skill, plugin or MCP server 
 Find how someone could get what they shouldn't, prove it safely, and give the smallest fix.
 
 Only test systems the user owns or has permission to test. Work on local copies with made-up accounts. Don't try attacks on production or on someone else's service.
+
+## When to use this
+
+Use this for "security review", "is this secure", "scan for secrets", "did we leak an API key", "can someone see other people's data", "is this skill safe to install", "check for prompt injection", "least privilege", "defense in depth", "what can this key do", or before going live with logins, payments or personal data. For where personal data goes use pii-and-cost-check, and for infrastructure files use infrastructure-review.
 
 ## 1. Draw the target
 

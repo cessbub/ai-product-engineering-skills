@@ -40,32 +40,38 @@ workflow:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
 
+stages: [test, deploy]
+
 default:
   image: node:24
   interruptible: true
-  timeout: 10 minutes
   cache:
     key:
       files: [package-lock.json]
     paths: [.npm/]
 
 test:
+  stage: test
+  timeout: 10 minutes
   script:
     - npm ci --cache .npm --prefer-offline
     - npm run lint
     - npm test
 
 deploy:
+  stage: deploy
+  timeout: 10 minutes
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
       when: manual
   environment: production
   interruptible: false
+  resource_group: production
   script:
     - ./scripts/deploy.sh
 ```
 
-Prefer `rules` to `only` and `except`. The deploy job turns `interruptible` off, so a new push can't cancel a release halfway. Use `extends` or `include` when two jobs share more than a few lines.
+Keep the two stages. A job with no `stage` goes into `test`, so without them the deploy button works while the tests are still running, or after they failed. `resource_group` lets one deploy run at a time. Prefer `rules` to `only` and `except`. The deploy job turns `interruptible` off, so a new push can't cancel a release halfway. Use `extends` or `include` when two jobs share more than a few lines.
 
 ## Firmware
 

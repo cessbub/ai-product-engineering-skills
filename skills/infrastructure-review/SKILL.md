@@ -1,11 +1,15 @@
 ---
 name: infrastructure-review
-description: Review the files that define servers, databases, networks and access before they're applied, such as Terraform, OpenTofu, CloudFormation, Helm charts, Kubernetes manifests, Dockerfiles or Docker Compose, for data loss, open access, cost and upkeep. Use this for "review my Terraform", "is this plan safe to apply", "audit our infrastructure", "why is our cloud bill so high", "check this Dockerfile", or "review this Helm chart". Reads and reports, and never applies. For what's running in a cluster now use kubernetes-ops, and for application code use security-check.
+description: Use this to review Terraform, CloudFormation, Helm or Docker files before they're applied, check a plan for data loss, or find out why a cloud bill is high.
 ---
 
 # Infrastructure review
 
 Find what would lose data, open a door or waste money, before it's applied.
+
+## When to use this
+
+Use this for "review my Terraform", "is this plan safe to apply", "audit our infrastructure", "why is our cloud bill so high", "check this Dockerfile", or "review this Helm chart". Reads and reports, and never applies. For what's running in a cluster now use kubernetes-ops, and for application code use security-check.
 
 ## 1. Set the scope
 

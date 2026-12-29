@@ -1,6 +1,6 @@
 ---
 name: clean-code
-description: Make code easier to read and safer to change without changing what it does, one small tested step at a time, covering names, functions, duplication, comments, error handling and classes. Use this for "clean up this code", "refactor this", "make this readable", "this function is too long", "is this clean code", "does this follow SOLID", "KISS, DRY or YAGNI", "separation of concerns", "Claude's code is messy", or after a prototype works and before others build on it. For finding bugs in a change use review-changes, and for understanding code you own use teach-me-the-code.
+description: Use this to refactor, tidy or simplify code without changing what it does, when a function is too long or messy, or when someone asks about SOLID, KISS, DRY or YAGNI.
 ---
 
 # Clean code
@@ -8,6 +8,10 @@ description: Make code easier to read and safer to change without changing what 
 Leave code that the next person can change without fear, and that does exactly what it did before.
 
 Code gets read far more often than it gets written. What matters is how quickly someone can find the right place, understand it and change it. Short functions and tidy names help with that. They aren't the goal.
+
+## When to use this
+
+Use this for "clean up this code", "refactor this", "make this readable", "this function is too long", "is this clean code", "does this follow SOLID", "KISS, DRY or YAGNI", "separation of concerns", "Claude's code is messy", or after a prototype works and before others build on it. For finding bugs in a change use review-changes, and for understanding code you own use teach-me-the-code.
 
 ## 1. Choose the job
 

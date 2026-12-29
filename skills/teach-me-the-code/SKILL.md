@@ -1,6 +1,6 @@
 ---
 name: teach-me-the-code
-description: Help someone truly understand code they own, inherited or built with AI, by tracing it together, explaining the decisions, and testing what they can explain back. Use this for "teach me this codebase", "explain how this works, I built it with Claude", "quiz me on my project", "help me prepare to talk about this in an interview", "I need to be able to debug this myself", "walk me through this repo", or before someone takes over, presents or goes on call for a system. Works one step at a time and checks understanding instead of handing over a long document. For a quick answer about one function, just answer it.
+description: Use this when someone wants to understand, be quizzed on, or be able to explain code they own, such as an app built with AI, before an interview, demo or handover.
 ---
 
 # Teach me the code
@@ -8,6 +8,10 @@ description: Help someone truly understand code they own, inherited or built wit
 By the end, the person can explain how it works, why it was built this way, and what breaks, without you.
 
 Reading a clear explanation feels like learning, and mostly it isn't. People find out what they know when they have to predict or explain something. So explain a little, then make them do some of the work.
+
+## When to use this
+
+Use this for "teach me this codebase", "explain how this works, I built it with Claude", "quiz me on my project", "help me prepare to talk about this in an interview", "I need to be able to debug this myself", "walk me through this repo", or before someone takes over, presents or goes on call for a system. Works one step at a time and checks understanding instead of handing over a long document. For a quick answer about one function, just answer it.
 
 ## 1. Set the goal
 

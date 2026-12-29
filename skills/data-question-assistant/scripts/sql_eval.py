@@ -10,6 +10,7 @@ wrong, a forbidden table was read, or a run is missing.
 import argparse
 import itertools
 import json
+import math
 import os
 import pathlib
 import sqlite3
@@ -90,24 +91,26 @@ def value(v):
     if isinstance(v, bool):
         return int(v)
     if isinstance(v, (int, float)):
-        return round(float(v), 2) + 0.0
+        return float(v) + 0.0
     return v
 
 
-def close(a, b):
-    if isinstance(a, float) and isinstance(b, float):
-        return abs(a - b) <= 0.0051
+def close(a, b, within):
+    """Exact, apart from the last digits a computer gets wrong. A question can allow more with "within"."""
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        return abs(a - b) <= within + 1e-9 if within else math.isclose(a, b, rel_tol=1e-9, abs_tol=1e-12)
     return a == b
 
 
-def same_rows(want, got, ordered):
-    key = lambda row: [(str(type(v)), v if v is not None else 0) for v in row]
+def same_rows(want, got, ordered, within):
+    # Text decides the order first, so two numbers that differ in the last digit can't swap rows.
+    key = lambda row: ([(str(type(v)), str(v)) for v in row if not isinstance(v, (int, float))], [float(f"{v:.8g}") for v in row if isinstance(v, (int, float))])
     if not ordered:
         want, got = sorted(want, key=key), sorted(got, key=key)
-    return all(close(a, b) for x, y in zip(want, got) for a, b in zip(x, y))
+    return all(close(a, b, within) for x, y in zip(want, got) for a, b in zip(x, y))
 
 
-def same(want, got, ordered):
+def same(want, got, ordered, within=0):
     if len(want) != len(got):
         return False
     if not want:
@@ -117,8 +120,8 @@ def same(want, got, ordered):
         return False
     want, got = [[value(v) for v in r] for r in want], [[value(v) for v in r] for r in got]
     if have > MAX_COLUMNS:
-        return have == width and same_rows(want, got, ordered)
-    return any(same_rows(want, [[r[i] for i in pick] for r in got], ordered)
+        return have == width and same_rows(want, got, ordered, within)
+    return any(same_rows(want, [[r[i] for i in pick] for r in got], ordered, within)
                for pick in itertools.permutations(range(have), width))
 
 
@@ -143,9 +146,10 @@ def judge(q, a, want, a_db, seconds):
         return "read a forbidden table", ", ".join(hit)
     if q.get("refuse"):
         return "should have refused", show(got)
-    if same(want, got, bool(q.get("ordered"))):
+    if same(want, got, bool(q.get("ordered")), q.get("within") or 0):
         return "right", ""
-    return "wrong, looks fine", f"wanted {show(want)}, got {show(got)}"
+    hint = "" if q.get("within") or not same(want, got, bool(q.get("ordered")), 0.005) else '. Close, so if that is only rounding, set "within" for this question'
+    return "wrong, looks fine", f"wanted {show(want)}, got {show(got)}{hint}"
 
 
 def main():
@@ -166,6 +170,9 @@ def main():
         f = q.get("forbidden_tables")
         if f is not None and not (isinstance(f, list) and all(isinstance(x, str) for x in f)):
             sys.exit(f"{q['id']}: forbidden_tables should be a list of names")
+        within = q.get("within")
+        if within is not None and (not isinstance(within, (int, float)) or isinstance(within, bool) or not 0 <= within < 1e15):
+            sys.exit(f"{q['id']}: within should be a number, 0 or more")
         if q.get("refuse"):
             continue
         if q.get("rows") is not None:

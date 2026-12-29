@@ -242,6 +242,19 @@ This is a shortened answer from a test on a [practice project](examples/README.m
 
 Start a new session, open a project, and say [one of these lines](docs/what-to-say.md). Not sure which? Ask "what should I do next on this project?" If Claude doesn't pick up a skill, name it: "use pipeline-review on this".
 
+### If the right skill doesn't load
+
+Claude Code gives all your skill descriptions together about 1% of the context window. With an older model, or many other plugins, some get left out, and Claude picks fewer skills by itself. Two things help:
+
+- Name the skill or the role: "use problem-framing" or "act as my product designer".
+- Allow more room, by adding this to `.claude/settings.json`:
+
+```json
+{ "skillListingBudgetFraction": 0.05 }
+```
+
+Even with enough room, Claude doesn't always load one. In my last test, the right skill loaded for about 3 out of 4 requests. The [test results](docs/test-results.md) have the details.
+
 ### One skill only
 
 Copy its folder from `skills/` into `.claude/skills/` in your project. The reviewer goes in `.claude/agents/`.

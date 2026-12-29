@@ -1,6 +1,6 @@
 ---
 name: debugging
-description: Find out why something is broken by collecting evidence and testing one explanation at a time, then fix the cause and add a test so it can't come back. Use this for "debug this", "why is this failing", "fix this bug", "this test fails sometimes", "it works on my machine", "it worked yesterday", "I've been stuck on this for hours", "why is this page slow", "is this an N+1 query", "rubber duck this with me", "you keep trying the same thing", or any error, crash or wrong result with an unknown cause. If people are being harmed in a live product right now start with incident-response, and for wrong answers from an AI model use llm-error-analysis.
+description: Use this for any error, crash, bug, failing or flaky test, or slow page or query whose cause isn't known yet. Also when someone is stuck or wants a rubber duck.
 ---
 
 # Debugging
@@ -8,6 +8,10 @@ description: Find out why something is broken by collecting evidence and testing
 Find the cause before you change anything.
 
 Guessing feels quick. Each guess leaves a change behind, and after five of them there are two bugs and nobody knows which edit did what. If you can't say why a fix works, you haven't found it.
+
+## When to use this
+
+Use this for "debug this", "why is this failing", "fix this bug", "this test fails sometimes", "it works on my machine", "it worked yesterday", "I've been stuck on this for hours", "why is this page slow", "is this an N+1 query", "rubber duck this with me", "you keep trying the same thing", or any error, crash or wrong result with an unknown cause. If people are being harmed in a live product right now start with incident-response, and for wrong answers from an AI model use llm-error-analysis.
 
 ## 1. See it happen
 

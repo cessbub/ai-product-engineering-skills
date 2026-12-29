@@ -1,6 +1,6 @@
 ---
 name: uat-scenarios
-description: Plan and write user acceptance tests from the user's side, as real people doing real things in real situations, and then record what happened. Use this for "write UAT scenarios", "UAT test cases", "what should we test with users before launch", "user acceptance testing", "test this from the customer's point of view", "what situations haven't we tested", "plan a pilot test", or before a client signs off. Finds missing situations, writes tasks without giving away the answer, and handles AI features that answer differently each time. For automated checks of AI outputs use llm-error-analysis, and for checking code against a spec use implementation-audit.
+description: Use this to plan a session where real users try the product. Covers what they should do, who to invite, a script, and situations nobody has thought of.
 ---
 
 # UAT scenarios
@@ -8,6 +8,10 @@ description: Plan and write user acceptance tests from the user's side, as real 
 Find out whether the people it was made for can do what they came to do, in the situation they'll really be in.
 
 Other tests ask "does it work?" This one asks "does it work for Amira, at 7am, with a crying toddler and 4% battery?" A feature can pass every automated test and fail here in the first minute.
+
+## When to use this
+
+Use this for "write UAT scenarios", "UAT test cases", "what should we test with users before launch", "user acceptance testing", "test this from the customer's point of view", "what situations haven't we tested", "plan a pilot test", or before a client signs off. Finds missing situations, writes tasks without giving away the answer, and handles AI features that answer differently each time. For automated checks of AI outputs use llm-error-analysis, and for checking code against a spec use implementation-audit.
 
 ## 1. Know who and what
 

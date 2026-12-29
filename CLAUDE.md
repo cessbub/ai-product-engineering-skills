@@ -41,7 +41,8 @@ claude plugin validate .
 - Write for someone who has never done the task. Give the reason for a rule, because it helps with cases the rule didn't cover.
 - Keep `SKILL.md` under 200 lines. Move detail to `references/`.
 - A skill that builds or reviews something says what it takes to run in production: failures, alerts, limits, going back a version, and who looks after it.
-- Start a description with what the skill does, then the words people really type. No colon followed by a space inside it, since that breaks the YAML.
+- Start a description with "Use this" and the situation someone is in, in under 250 characters. All descriptions share a small budget, so the examples and the "use the other skill" notes go under "When to use this" inside the skill. No colon followed by a space, since that breaks the YAML.
+- After changing descriptions, run `python3 tests/loading/run.py`. It asks real sessions which skill loads. It costs a few cents, so it isn't in CI.
 - Don't write prices, limits or model names from memory. Tell the reader to look them up.
 - Examples in a skill must not match its test case, or the test gives away the answer.
 - Say what was tested and what wasn't. Results go in `docs/test-results.md`, including the unflattering ones.

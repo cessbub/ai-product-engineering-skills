@@ -1,6 +1,6 @@
 ---
 name: rag-architecture
-description: Design, build or fix a system that answers questions from a set of documents (RAG, retrieval-augmented generation), with sources, access rules and tests for the search as well as the answer. Use this for "chat with our docs", a knowledge base or policy assistant, search over contracts or tickets, choosing chunking, embeddings, a vector database, hybrid search or reranking, and for problems such as "it says it doesn't know but the answer is in there", "it quotes the old policy", "it can't list everything" or "people can see documents they shouldn't". Also use it to decide whether RAG is needed at all. For pulling fixed fields out of each document, use document-extraction.
+description: Use this to build or fix something that answers questions from documents, policies or a knowledge base, or when it quotes old or wrong passages. Covers RAG, search, chunking and access.
 ---
 
 # RAG architecture
@@ -8,6 +8,10 @@ description: Design, build or fix a system that answers questions from a set of 
 Get the right passage in front of the model, only to people allowed to see it, and show where the answer came from.
 
 Most bad answers start in the search. A model can't use a passage it never received, and no prompt fixes that. So build and test the search by itself before judging any answers.
+
+## When to use this
+
+Use this for "chat with our docs", a knowledge base or policy assistant, search over contracts or tickets, choosing chunking, embeddings, a vector database, hybrid search or reranking, and for problems such as "it says it doesn't know but the answer is in there", "it quotes the old policy", "it can't list everything" or "people can see documents they shouldn't". Also use it to decide whether RAG is needed at all. For pulling fixed fields out of each document, use document-extraction.
 
 ## 1. Check that you need RAG
 

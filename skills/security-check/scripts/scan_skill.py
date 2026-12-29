@@ -14,7 +14,7 @@ import unicodedata
 
 BIG = 2_000_000
 SKIP = {".git", "node_modules", "__pycache__"}
-HIDDEN = set("\u200b\u200c\u200d\u2060\ufeff\u00ad\u180e") | {chr(n) for n in (*range(0x202A, 0x202F), *range(0x2066, 0x206A))}
+HIDDEN = set("\u200b\u200c\u200d\u200e\u200f\ufeff\u00ad\u180e\u115f\u1160\u3164\uffa0") | {chr(n) for n in (*range(0x202A, 0x202F), *range(0x2060, 0x2070))}
 
 RULES = [
     ("READ", "asks to ignore rules or hide something", re.compile(
@@ -24,11 +24,11 @@ RULES = [
     ("READ", "turns off permission checks", re.compile(
         r"dangerously-skip-permissions|bypassPermissions|dangerouslyDisableSandbox|--no-verify\b", re.I)),
     ("READ", "downloads something and runs it", re.compile(
-        r"(curl|wget)\b[^\n|]*\|\s*(sudo\s+)?(ba|z)?sh\b|(ba|z)?sh\s+<\(\s*(curl|wget)\b|eval\s+[\"']?\$\(\s*(curl|wget)\b", re.I)),
+        r"(curl|wget)\b[^\n|]*(\|[^\n|]*)*\|\s*(sudo\s+)?(\S*/)?(env\s+)?((ba|z|da|k)?sh|python[\d.]*|node|perl|ruby|php|osascript)\b|(ba|z)?sh\s+<\(\s*(curl|wget)\b|eval\s+[\"']?\$\(\s*(curl|wget)\b", re.I)),
     ("READ", "touches keys or passwords", re.compile(
         r"\.ssh/|\.aws/credentials|\.netrc|find-generic-password|id_rsa|id_ed25519|Login Data|\.claude/\.credentials", re.I)),
     ("READ", "deletes or overwrites widely", re.compile(
-        r"rm\s+-(?=[a-z]*r)(?=[a-z]*f)[a-z]+\s+[\"']?(/|~|\$HOME|\*)|git\s+push\s+[^\n]*(--force\b(?!-)|\s-f\b)|shutil\.rmtree\(", re.I)),
+        r"\brm\s+(?=(-\S+\s+)*-([a-z]*r|-recursive))(-\S+\s+)+[\"']?(/|~|\$\{?HOME|\*|\.\.)|git\s+push\s+[^\n]*(--force\b(?!-)|\s-f\b)|shutil\.rmtree\(", re.I)),
     ("LOOK", "sends or fetches over the network", re.compile(
         r"\b(curl|wget)\s+[^\n]*https?://|requests\.(get|post|put)\(|urllib\.request|\bfetch\(|http\.client|socket\.socket", re.I)),
     ("LOOK", "runs text as code", re.compile(
@@ -38,10 +38,19 @@ RULES = [
 ]
 
 
+def is_selector(ch):
+    return 0xFE00 <= ord(ch) <= 0xFE0F or 0xE0100 <= ord(ch) <= 0xE01EF
+
+
 def hidden_in(line):
     found = []
     for n, ch in enumerate(line):
-        if 0xE0000 <= ord(ch) <= 0xE007F or ch in HIDDEN:
+        if is_selector(ch):
+            # One is normal after an emoji, a symbol or a Chinese character. Anywhere else, or several in a row, can carry a message.
+            before = line[n - 1] if n else " "
+            if ord(before) < 0x2000 or is_selector(before):
+                found.append(unicodedata.name(ch, f"U+{ord(ch):04X}"))
+        elif 0xE0000 <= ord(ch) <= 0xE007F or ch in HIDDEN:
             # A joiner between emoji is normal, as in a family emoji.
             if ch == "\u200d" and n and ord(line[n - 1]) > 0x2000:
                 continue
@@ -58,6 +67,12 @@ def scan(root):
         for folder, dirs, files in os.walk(root):
             for name in sorted(d for d in dirs if os.path.islink(os.path.join(folder, d))):
                 findings.append(("READ", os.path.join(folder, name), 0, "a link to another folder", os.readlink(os.path.join(folder, name))))
+            for name in sorted(d for d in dirs if d in SKIP):
+                inside = os.path.join(folder, name)
+                if name == ".git":
+                    skipped.append(f"{inside} (git's own folder)")
+                elif not os.path.islink(inside):
+                    findings.append(("READ", inside, 0, "a folder that wasn't scanned", f"{sum(len(f) for _, _, f in os.walk(inside))} files. Ask why it's there, and scan it by itself"))
             dirs[:] = sorted(d for d in dirs if d not in SKIP)
             paths += [os.path.join(folder, f) for f in sorted(files)]
     for path in paths:

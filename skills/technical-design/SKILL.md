@@ -1,6 +1,6 @@
 ---
 name: technical-design
-description: Decide how to build something before building it, as a short design a person can approve and an engineer or AI agent can follow. Covers the options, the data, what happens when things fail, where AI belongs and where plain code does, what gets tested at which level, and how to release it and take it back. Use this for "how should we build this", "design the architecture", "write a technical design", "ADR", "which database or service should we use", "plan the tests", "review this design", or when a story is ready and the approach isn't. For what to build use prd-writer. For designing a document search, an extractor or a data bot in detail, use rag-architecture, document-extraction or data-question-assistant.
+description: Decide how to build something before building it, as a short design a person can approve and an engineer or AI agent can follow. Covers the options, the data, what happens when things fail, where AI belongs and where plain code does, what gets tested at which level, and how to release it and take it back. Use this for "how should we build this", "design the architecture", "write a technical design", "system design interview", "draw a C4 diagram", "write an ADR", "is this a 12-factor app", "which database or service should we use", "plan the tests", "review this design", or when a story is ready and the approach isn't. For what to build use prd-writer. For designing a document search, an extractor or a data bot in detail, use rag-architecture, document-extraction or data-question-assistant.
 ---
 
 # Technical design
@@ -12,6 +12,8 @@ An AI agent will happily build the first design that comes to mind, and it will 
 ## 1. Check that it needs one
 
 Write a design when it stores new data, crosses a boundary (another service, a payment, a model, someone else's system), touches permissions or personal data, or would be hard to undo. For anything smaller, say "no design needed" and build it.
+
+If the user wants to talk a design through, such as for a whiteboard session or an interview, follow `references/system-design.md`. It has the order, rough sums and what people forget.
 
 ## 2. Collect what's fixed
 
@@ -61,11 +63,11 @@ When a choice depends on something nobody knows, plan the smallest test that wou
 
 Use `assets/technical-design.template.md`, and keep it to about two pages. It covers:
 
-- The path of one real request from start to finish, with a diagram if it has more than three parts
+- The path of one real request from start to finish, with a diagram if it has more than three parts. `references/diagrams.md` shows how to draw it with the C4 model.
 - The data: what's stored, what makes each record unique, who may see it, how long it's kept
 - What happens when each outside part fails
 - What's tested, and where
-- How it's released, watched and taken back
+- How it's released, watched and taken back. `references/cloud-ready.md` checks an app against the twelve factors.
 - What it costs
 
 Check facts about a service, such as limits, prices and regions, in its current documentation, and link to it.
@@ -89,7 +91,9 @@ Say which requirement each covers. If something can only be checked by hand, wri
 
 Ask: what would make this fail in the first week? What's the hardest thing to change later? What have we made more complicated than it needs to be? If you designed it in this conversation, a fresh agent or a colleague should ask these, with the design and the stories only.
 
-Then get a yes from whoever owns the system before building. Record each big choice in `docs/product/decisions.md`, or where the project keeps them.
+Then get a yes from whoever owns the system before building. Record each big choice where the project keeps them. A line or two in `docs/product/decisions.md` is enough for most.
+
+For a choice that's hard to undo and that someone will question in a year, write an architecture decision record from `assets/adr.template.md`. Keep one file for each, numbered, in `docs/decisions/`, and commit it with the code. Write down what gets harder as well as what gets easier. Once accepted, don't rewrite it. If the choice changes, add a new one that replaces it, because the old reasons are what people will look for.
 
 ## What to tell the user
 

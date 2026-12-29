@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.12.0, December 29, 2026
+
+- Eighteen software engineering frameworks, from SOLID to SLOs, added to skills that were already here. No new skills, so nothing extra to choose from. The new parts haven't been tested on real tasks yet.
+- `technical-design` has pages on talking through a system design, C4 diagrams and the twelve factors, and a template for decision records.
+- `clean-code` explains SOLID, KISS, DRY, YAGNI and separation of concerns, and says when to ignore each one.
+- `production-watch` sets reliability targets, with a script for the error budget. `ci-pipeline` measures delivery with the five DORA measures, also with a script.
+- `security-check` looks at layers and least privilege, `testing-strategy` covers the testing pyramid and TDD, and `incident-response` has a page on root cause analysis.
+
 ## 0.11.0, December 29, 2026
 
 - Three new skills for AI engineering: `ai-approach`, `eval-driven-development` and `ml-project`. With the skills already here, they cover 16 frameworks, from agent vs. workflow to CRISP-DM. They haven't been tested on real tasks yet.

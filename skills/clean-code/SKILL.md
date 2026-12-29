@@ -1,6 +1,6 @@
 ---
 name: clean-code
-description: Make code easier to read and safer to change without changing what it does, one small tested step at a time, covering names, functions, duplication, comments, error handling and classes. Use this for "clean up this code", "refactor this", "make this readable", "this function is too long", "is this clean code", "what does single responsibility mean here", "Claude's code is messy", or after a prototype works and before others build on it. For finding bugs in a change use review-changes, and for understanding code you own use teach-me-the-code.
+description: Make code easier to read and safer to change without changing what it does, one small tested step at a time, covering names, functions, duplication, comments, error handling and classes. Use this for "clean up this code", "refactor this", "make this readable", "this function is too long", "is this clean code", "does this follow SOLID", "KISS, DRY or YAGNI", "separation of concerns", "Claude's code is messy", or after a prototype works and before others build on it. For finding bugs in a change use review-changes, and for understanding code you own use teach-me-the-code.
 ---
 
 # Clean code
@@ -51,7 +51,7 @@ Take them in this order. The top ones confuse people most.
 | Another company's library used all over | Wrap it in one place, in your own words | It's used once |
 | A comment that repeats the code, or old code commented out | Delete it. Git remembers. | The comment gives a reason, a warning or a link |
 
-`references/examples.md` shows some of these before and after, in TypeScript and Python.
+`references/examples.md` shows some of these before and after, in TypeScript and Python. `references/principles.md` explains SOLID, KISS, DRY, YAGNI and separation of concerns, with the signs that you've lost each one and when to leave it alone. Read it when the user names one.
 
 ## 5. Change it in small steps
 

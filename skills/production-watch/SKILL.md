@@ -1,6 +1,6 @@
 ---
 name: production-watch
-description: Set up and read what tells you a live product is healthy, including errors, speed, traffic, AI cost and quality, with alerts someone will act on. Use this for "set up monitoring", "add Sentry", "what should we alert on", "make a Grafana dashboard", "write a PromQL query", "check production after the deploy", "is the app healthy", "go through our Sentry errors", or "we get too many alerts". Works with Sentry, Grafana, Prometheus or plain logs. When something is broken for users right now use incident-response.
+description: Set up and read what tells you a live product is healthy, including errors, speed, traffic, AI cost and quality, with alerts someone will act on. Use this for "set up monitoring", "add Sentry", "what should we alert on", "make a Grafana dashboard", "RED metrics", "golden signals", "set an SLO", "SLA or SLO", "error budget", "write a PromQL query", "check production after the deploy", "is the app healthy", "go through our Sentry errors", or "we get too many alerts". Works with Sentry, Grafana, Prometheus or plain logs. When something is broken for users right now use incident-response.
 ---
 
 # Production watch
@@ -16,6 +16,7 @@ Find out that something is wrong before a customer tells you, and don't wake any
 | Something was just released | 4 |
 | A pile of errors to sort | 5 |
 | A question about a number | 6 |
+| How reliable it should be, or what to promise | 7 |
 
 Look for what already exists: the error tracker, dashboards, logs, and what the host shows for free. Use the connected tool if there is one. If you have no access, write the exact query or clicks for the user, and wait for the result. Never describe a graph you haven't seen.
 
@@ -31,6 +32,19 @@ Start from what a user would notice, then work inwards.
 | Load and limits | Queue length, database connections, disk, supplier limits | These break suddenly |
 | Scheduled jobs | A signal when each one finishes | A job that never starts reports nothing |
 | AI features | Cost per use, refusals, wrong format, thumbs down, a scored sample | A bad answer looks like a success to the server |
+
+Two well-known lists cover the same ground, and it helps to know both names:
+
+| RED method, for each service | Four golden signals |
+|---|---|
+| Rate: requests a second | Traffic |
+| Errors: how many fail | Errors |
+| Duration: how long they take | Latency |
+| | Saturation: how full it is |
+
+Start with RED for anything that answers requests. Add saturation for whatever fills up: connections, memory, a queue, or your request limit at the model provider. Measure how long failures take separately, because errors that fail fast make the average look better.
+
+Neither list notices an AI feature that's quick, error-free and wrong. That's why the last row above is there.
 
 Record the release version, the environment and one request ID with every error and log line. Add the model and prompt version for AI calls. Without those you can't tell what changed.
 
@@ -72,6 +86,10 @@ Say the question in words, then the measure, the filter and the time range. Look
 `references/queries.md` has starting points for Prometheus and the usual mistakes.
 
 When a result is empty, find out whether it means "none" or "not measured".
+
+## 7. Set a reliability target
+
+Read `references/reliability-targets.md` when someone asks for an SLO, an SLA or an error budget. In short: measure what users feel (SLI), agree on a level that's good enough (SLO), and promise clients something a little lower (SLA). A script shows how much failure you have left to spend and when it runs out.
 
 ## What to tell the user
 

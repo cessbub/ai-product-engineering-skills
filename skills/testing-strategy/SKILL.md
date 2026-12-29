@@ -1,6 +1,6 @@
 ---
 name: testing-strategy
-description: Decide what to test, at which level and with what, then write the tests that matter first, including stand-ins for services you don't control and how normal tests and AI evals fit together. Use this for "what should we test", "write a test plan", "our tests are slow or flaky", "how do I test something that calls an LLM", "set up mocks", "we have no tests", "is our coverage good enough", or before building something risky. For tests with real people use uat-scenarios, and for scoring AI outputs use llm-error-analysis.
+description: Decide what to test, at which level and with what, then write the tests that matter first, including stand-ins for services you don't control and how normal tests and AI evals fit together. Use this for "what should we test", "write a test plan", "testing pyramid", "do this with TDD", "our tests are slow or flaky", "how do I test something that calls an LLM", "set up mocks", "we have no tests", "is our coverage good enough", or before building something risky. For tests with real people use uat-scenarios, and for scoring AI outputs use llm-error-analysis.
 ---
 
 # Testing strategy
@@ -28,6 +28,10 @@ Run the suite. Note how long it takes, what fails and what's skipped. Then check
 | Evals | Anything a model wrote or decided | Scored over many cases, with a line it mustn't drop below |
 | UAT | Whether real people can do it | Before launch, run by people |
 
+This is the testing pyramid: many quick tests at the bottom, few slow ones at the top. The shape follows from cost. When it's upside down, with nearly everything tested through the browser, the suite is slow, fails at random and can't say what broke.
+
+The shape isn't a target. An app that mostly moves data between a form and a database needs more integration tests than unit tests. Evals sit beside the pyramid, because they give a score and not a pass.
+
 Put each criterion at the lowest level that can prove it. If a browser test finds a rule bug, add a unit test for the rule.
 
 ## 4. Test features that use a model
@@ -51,9 +55,17 @@ Those are normal tests, and they're quick and free. Whether the real model answe
 
 One command should start everything a new person needs, and tell them when it's ready.
 
-## 6. Write them
+## 6. Write them, test first
 
-For each criterion: write the test, watch it fail for the right reason, make it pass, then tidy. A test that has never failed might not be able to.
+Test-driven development is a short loop, repeated every few minutes:
+
+1. Red: write one small test for the next thing it should do. Run it and see it fail, for the reason you expect. A test that has never failed might not be able to.
+2. Green: write the least code that makes it pass. Ugly is fine here.
+3. Tidy: clean up the code and the test while everything stays green. `clean-code` helps.
+
+It suits rules, sums, bugs and anything with clear answers. It doesn't suit finding out what you want: explore first, throw that code away, then start again with a test. For a feature that uses a model, the same idea is called eval-driven development, and has its own skill, `eval-driven-development`.
+
+When an AI writes the code, agree on the tests first and don't let it change them to get to green. If a test is wrong, that's a separate decision.
 
 Name it after what's true: "a member can't change someone else's booking". When it fails, the name should be enough.
 

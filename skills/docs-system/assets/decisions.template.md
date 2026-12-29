@@ -1,6 +1,6 @@
 # Decisions
 
-Newest first. Don't edit an old decision. Add a new one that replaces it.
+Newest first. Don't edit an old decision. Add a new one that replaces it. A technical choice that's hard to undo gets its own numbered record in `docs/decisions/`.
 
 ## [YYYY-MM-DD]: [What was decided]
 

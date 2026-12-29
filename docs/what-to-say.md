@@ -22,6 +22,7 @@ Find your situation, and say the line next to it. Your own words work too. To as
 | --- | --- | --- |
 | You start or inherit a repo | "Set this repo up for Claude Code" | A `CLAUDE.md` that matches the code, and safe permissions |
 | You aren't sure how to build it | "How should we build this?" | A two-page design with real options and a test plan |
+| You have to explain a system on a whiteboard | "Talk me through a system design" | Eight steps in order, rough sums, and what people forget |
 | A story is ready to become real | "Build this feature end to end" | Nine steps from requirement to live, fewer for a small change |
 | You aren't sure it needs AI, or an agent | "Should this be AI or just code?" | The simplest setup that works, and what would change that |
 | You're about to write the first prompt | "How will we know it works?" | Test cases, a baseline to beat, and the right measure |
@@ -36,6 +37,7 @@ Find your situation, and say the line next to it. Your own words work too. To as
 | When this happens | Say this | What you get |
 | --- | --- | --- |
 | You don't know what to test | "What should we test?" | The riskiest gaps first, and how to test the AI parts |
+| Someone keeps saying SOLID or DRY | "Does this follow SOLID?" | What each principle means for your code, and when to ignore it |
 | It works, and nobody can read it | "Clean up this code" | Easier code that does the same thing, one tested step at a time |
 | Someone says it's 95% accurate | "Is that accuracy any good?" | What it misses, what it gets mixed up, and what a constant answer would score |
 | You want a second look before merging | "Review this diff before I merge" | What would break, for whom, and the smallest fix |
@@ -52,7 +54,10 @@ Find your situation, and say the line next to it. Your own words work too. To as
 | When this happens | Say this | What you get |
 | --- | --- | --- |
 | You'd like to hear about problems before customers do | "What should we alert on?" | A few alerts someone will act on |
+| A client asks how reliable it'll be | "Set an SLO for this" | What to measure, a level to aim for, and how much failure is left |
 | It broke in production | "Users are getting wrong answers" | The harm stopped first, then the cause, the repair and what to change |
+| It's fixed, and could happen again | "Do a root cause analysis" | What set it off, why it could do harm, and why nobody noticed |
+| Releases feel slow | "How fast do we ship?" | The five DORA measures, and the slowest step |
 | One customer is stuck | "Look into this ticket" | The cause, a reply to send, and a note for engineering |
 | Nobody agrees on what success looks like | "What should we measure?" | A few numbers, each with a definition and a warning number |
 | Someone wants last week's numbers | "Show me last week's active users" | A checked number, one chart and a short report |

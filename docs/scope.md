@@ -99,3 +99,25 @@ Several skills use well-known frameworks for product and AI work. The explanatio
 | LLM-as-a-judge | Its habits, such as preferring longer answers, are studied by Zheng and others in [a 2023 paper](https://arxiv.org/abs/2306.05685). Newer models may behave differently, so the skill tests for them. | `llm-error-analysis` |
 | Bias-variance trade-off | A classic idea in statistics, explained for neural networks by Geman, Bienenstock and Doursat in [1992](https://mlanthology.org/neco/1992/geman1992neco-neural) | `ml-project` |
 | CRISP-DM | [A group of companies](https://en.wikipedia.org/wiki/Cross-industry_standard_process_for_data_mining) in the late 1990s | `ml-project` |
+
+### Software engineering
+
+| Framework | From | Here |
+|---|---|---|
+| System design framework | Common practice, with many versions | `technical-design` |
+| C4 model | [Simon Brown](https://c4model.com/) | `technical-design` |
+| 12-Factor App | [Heroku](https://12factor.net/), first presented by Adam Wiggins | `technical-design` |
+| Architecture decision records | Michael Nygard, in 2011. [Martin Fowler's page](https://www.martinfowler.com/bliki/ArchitectureDecisionRecord.html) is a good summary. | `technical-design` |
+| SOLID | Robert C. Martin collected the principles, and Michael Feathers made the name | `clean-code` |
+| DRY | Andy Hunt and Dave Thomas, in *The Pragmatic Programmer* | `clean-code` |
+| YAGNI | Extreme Programming | `clean-code` |
+| KISS | Usually credited to Kelly Johnson, an aircraft engineer at Lockheed | `clean-code` |
+| Separation of concerns | Edsger Dijkstra, in 1974 | `clean-code` |
+| Testing pyramid, test-driven development | [Mike Cohn](https://www.martinfowler.com/bliki/TestPyramid.html) for the pyramid. TDD is usually credited to Kent Beck. | `testing-strategy` |
+| RED method | [Tom Wilkie](https://grafana.com/blog/2018/08/02/the-red-method-how-to-instrument-your-services/) | `production-watch` |
+| Four golden signals | Google's book on site reliability engineering | `production-watch` |
+| SLI, SLO, SLA | Common practice in operations | `production-watch` |
+| Defense in depth | An old military idea, common in security | `security-check` |
+| Principle of least privilege | Jerome Saltzer and Michael Schroeder, in 1975 | `security-check` |
+| DORA metrics | [The DORA research programme](https://dora.dev/guides/dora-metrics/) | `ci-pipeline` |
+| Root cause analysis | Common practice in safety and engineering | `incident-response`, and 5 Whys in `problem-framing` |

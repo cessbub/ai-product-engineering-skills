@@ -558,6 +558,63 @@ class ClassifyReport(ScriptTest):
         self.assertIn("| urgent | 2 | 100% | 50% |", out)
 
 
+class ErrorBudget(ScriptTest):
+    script = "production-watch/scripts/error_budget.py"
+
+    def budget(self, days, *args):
+        rows = [{"day": f"2026-03-{n:02d}", "good": total - bad, "total": total} for n, (bad, total) in days.items()]
+        return self.run_script(self.script, self.write("d.jsonl", rows), *(args or ("--target", "99")))
+
+    def test_works_out_what_is_left_and_when_it_ends(self):
+        code, out = self.budget({n: (2, 100) for n in range(1, 11)}, "--target", "99", "--days", "30")
+        self.assertEqual(code, 0, out)
+        self.assertIn("about 30 failures, or 7 hours 12 minutes", out)
+        self.assertIn("Used: 20 (67%), after 10 of 30 days", out)
+        self.assertIn("Speed: 2.0 times", out)
+        self.assertIn("runs out around 2026-03-15", out)
+
+    def test_a_spent_budget_fails(self):
+        code, out = self.budget({n: (4, 100) for n in range(1, 11)})
+        self.assertEqual(code, 1)
+        self.assertIn("The budget is used up", out)
+
+    def test_ignores_days_before_the_period_and_reports_gaps(self):
+        out = self.budget({1: (90, 100), 20: (0, 1000), 22: (1, 1000)}, "--target", "99", "--days", "7")[1]
+        self.assertIn("2026-03-20 to 2026-03-22: 1,999 of 2,000", out)
+        self.assertIn("1 days have no data", out)
+
+    def test_a_day_with_no_requests_is_fine_and_none_at_all_is_not(self):
+        self.assertEqual(self.budget({1: (0, 0), 2: (0, 500)})[0], 0)
+        self.assertIn("no requests at all", self.budget({1: (0, 0)})[1])
+
+
+class DeliveryMetrics(ScriptTest):
+    script = "ci-pipeline/scripts/delivery_metrics.py"
+
+    def measure(self, *rows):
+        base = {"first_commit": "2026-03-02T10:00:00Z", "deployed": "2026-03-02T12:00:00Z", "failed": False, "unplanned": False}
+        return self.run_script(self.script, self.write("r.jsonl", [{"id": f"r{n}", **base, **r} for n, r in enumerate(rows, 1)]))
+
+    def test_all_five_measures(self):
+        code, out = self.measure({}, {"deployed": "2026-03-02T16:00:00Z", "failed": True, "restored": "2026-03-02T16:30:00Z"},
+                                 {"deployed": "2026-03-02T17:00:00+01:00", "unplanned": True}, {"deployed": "2026-03-15T10:00:00Z"})
+        self.assertEqual(code, 0, out)
+        for line in ("| Change lead time | 6.0 hours (longest 13.0 days) |", "| Deployment frequency | 2.0 a week |", "recovery time | 30 minutes |",
+                     "| Change fail rate | 1 of 4 (25%) |", "| Deployment rework rate | 1 of 4 (25%) |"):
+            self.assertIn(line, out)
+
+    def test_a_release_that_never_recovered_is_named(self):
+        out = self.measure({"failed": True})[1]
+        self.assertIn("no failed release has recovered", out)
+        self.assertIn("Failed, with no recovery time: r1", out)
+
+    def test_refuses_times_that_cannot_be_right(self):
+        code, out = self.measure({"deployed": "2026-03-01T12:00:00Z"}, {"deployed": "2026-03-02T12:00:00"})
+        self.assertEqual(code, 1)
+        self.assertIn("r1: released before its first commit", out)
+        self.assertIn("r2: deployed needs a date, a time and a zone", out)
+
+
 class ScanSkill(ScriptTest):
     script = "security-check/scripts/scan_skill.py"
 

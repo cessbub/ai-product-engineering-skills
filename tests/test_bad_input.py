@@ -58,6 +58,8 @@ def scripts():
     options = examples("business-case/references/format.md")[0]
     setups = examples("ai-approach/references/format.md")[0]
     labelled = examples("eval-driven-development/references/classification.md")[0]
+    days = examples("production-watch/references/reliability-targets.md")[0]
+    releases = examples("ci-pipeline/references/delivery-metrics.md")[0]
     feedback, tags = examples("customer-feedback-analysis/references/format.md")
     labels = [
         {"id": "a", "sample": "random", "verdict": "fail", "note": "n", "type": "t", "cause": "model", "severity": "low", "judge": "fail"},
@@ -74,6 +76,8 @@ def scripts():
     return {
         "client-call-to-tickets/scripts/check_tickets.py": [ticket, "a call"],
         "ai-opportunity-assessment/scripts/assess.py": [ideas],
+        "ci-pipeline/scripts/delivery_metrics.py": [releases],
+        "production-watch/scripts/error_budget.py": [days, ("--target", "99.5")],
         "ai-approach/scripts/compare_setups.py": [setups],
         "eval-driven-development/scripts/classify_report.py": [labelled],
         "prioritize-work/scripts/rank.py": [backlog],
@@ -91,10 +95,13 @@ def scripts():
 
 def run(script, files, seed):
     rng = random.Random(f"{script} {seed}")
-    target = rng.choice([i for i, f in enumerate(files) if not isinstance(f, str)])
+    target = rng.choice([i for i, f in enumerate(files) if not isinstance(f, (str, tuple))])
     with tempfile.TemporaryDirectory() as folder:
         args = []
         for i, data in enumerate(files):
+            if isinstance(data, tuple):  # options, passed on as they are
+                args += data
+                continue
             data = damage(data, rng) if i == target else data
             if isinstance(data, list):
                 data = "".join(json.dumps(row) + "\n" for row in data)

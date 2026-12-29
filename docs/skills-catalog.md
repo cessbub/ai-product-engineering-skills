@@ -47,12 +47,12 @@ What each of the 40 skills does, what it needs, what it leaves behind, and what 
 
 | Skill | What it does | Start with | Leaves behind | Changes your code | Often next |
 |---|---|---|---|---|---|
-| [technical-design](../skills/technical-design/SKILL.md) | Decides how to build something, before the code decides for you | Stories that are ready to build | A two-page design, with options and a test plan | No | A build skill |
+| [technical-design](../skills/technical-design/SKILL.md) | Decides how to build something, before the code decides for you. Also system design talks, C4 diagrams and decision records. | Stories that are ready to build | A two-page design, with options and a test plan | No | A build skill |
 | [ship-a-feature](../skills/ship-a-feature/SKILL.md) | Takes one feature through nine steps, from requirement to live | A story or ticket | A live feature, with tests | Yes | `production-watch` |
-| [testing-strategy](../skills/testing-strategy/SKILL.md) | Decides what to test, at which level, and with which stand-ins | Stories, or code with few tests | A test plan, and the tests that matter first | Yes, tests | `ci-pipeline` |
+| [testing-strategy](../skills/testing-strategy/SKILL.md) | Decides what to test, at which level, and with which stand-ins. Covers the testing pyramid and TDD. | Stories, or code with few tests | A test plan, and the tests that matter first | Yes, tests | `ci-pipeline` |
 | [pull-request](../skills/pull-request/SKILL.md) | Commits, writes the description, and gets it ready to merge | Finished work on a branch | A pull or merge request that can be merged | Yes, to fix checks | `ci-pipeline` |
-| [ci-pipeline](../skills/ci-pipeline/SKILL.md) | Sets up automatic checks and releases in GitHub Actions or GitLab | Commands that work on your computer | A pipeline, and a way back | Yes, pipeline files | `production-watch` |
-| [security-check](../skills/security-check/SKILL.md) | Finds how an app, a change or a downloaded skill could be misused | Code you own, or a skill to install | Findings with proof and fixes | No | `pii-and-cost-check` |
+| [ci-pipeline](../skills/ci-pipeline/SKILL.md) | Sets up automatic checks and releases in GitHub Actions or GitLab, and measures delivery with DORA | Commands that work on your computer | A pipeline, and a way back | Yes, pipeline files | `production-watch` |
+| [security-check](../skills/security-check/SKILL.md) | Finds how an app, a change or a downloaded skill could be misused. Checks the layers and who has access. | Code you own, or a skill to install | Findings with proof and fixes | No | `pii-and-cost-check` |
 | [pii-and-cost-check](../skills/pii-and-cost-check/SKILL.md) | Maps where personal data goes, and measures cost and waiting time | A feature about to see real data | A data map, a fix list, `prices.json` | No | `product-engineering-workflow` |
 | [hardware-tuning](../skills/hardware-tuning/SKILL.md) | Tunes firmware on a real device, one measured change at a time | A board, its datasheet and an instrument | A tuning log and tested settings | Yes | `ci-pipeline` |
 
@@ -60,8 +60,8 @@ What each of the 40 skills does, what it needs, what it leaves behind, and what 
 
 | Skill | What it does | Start with | Leaves behind | Changes your code | Often next |
 |---|---|---|---|---|---|
-| [production-watch](../skills/production-watch/SKILL.md) | Sets up and reads errors, speed, cost and alerts | A live product, or one about to be | Alerts with an owner, a health report | Yes, for tracking | `incident-response` |
-| [incident-response](../skills/incident-response/SKILL.md) | Stops the harm, finds the cause, repairs the data and learns from it | Something live that's broken | `incident.md`, and the evidence | Only after your yes | `llm-error-analysis` or `pipeline-review` |
+| [production-watch](../skills/production-watch/SKILL.md) | Sets up and reads errors, speed, cost and alerts. Sets reliability targets and an error budget. | A live product, or one about to be | Alerts with an owner, a health report | Yes, for tracking | `incident-response` |
+| [incident-response](../skills/incident-response/SKILL.md) | Stops the harm, finds the cause, repairs the data and learns from it, with a root cause analysis | Something live that's broken | `incident.md`, and the evidence | Only after your yes | `llm-error-analysis` or `pipeline-review` |
 | [support-case](../skills/support-case/SKILL.md) | Works one customer problem from first message to solved | A ticket, and logs | A reply, a diagnosis, a note for engineering | No | `customer-feedback-analysis` |
 | [kubernetes-ops](../skills/kubernetes-ops/SKILL.md) | Finds out why something in a cluster isn't running | Access to the cluster | The cause with evidence, a command to approve | No, and asks before changing the cluster | `production-watch` |
 | [infrastructure-review](../skills/infrastructure-review/SKILL.md) | Checks Terraform, Helm and Docker files before they're applied | A plan, or the files | Findings, worst first | No | `ci-pipeline` |
@@ -71,7 +71,7 @@ What each of the 40 skills does, what it needs, what it leaves behind, and what 
 | Skill | What it does | Start with | Leaves behind | Changes your code | Often next |
 |---|---|---|---|---|---|
 | [client-repo-setup](../skills/client-repo-setup/SKILL.md) | Writes a `CLAUDE.md` that matches the code, and sets safe permissions | A new or inherited repo | `CLAUDE.md`, `.claude/settings.json` | Only setup files | Any skill |
-| [clean-code](../skills/clean-code/SKILL.md) | Makes code easier to read and change, without changing what it does | Code that works and is hard to follow | The same behaviour in clearer code | Yes, or a review only | `review-changes` |
+| [clean-code](../skills/clean-code/SKILL.md) | Makes code easier to read and change, without changing what it does. Explains SOLID, KISS, DRY and YAGNI. | Code that works and is hard to follow | The same behaviour in clearer code | Yes, or a review only | `review-changes` |
 | [review-changes](../skills/review-changes/SKILL.md) | Reads a change before it's merged and says what would break | A branch, a pull request or a diff | A verdict and ranked findings | No | `pull-request` |
 | [implementation-audit](../skills/implementation-audit/SKILL.md) | Compares what was built with what was asked for | A spec and the code | `audit.json`, `audit.md` | No | Fix the gaps, then audit again |
 | [teach-me-the-code](../skills/teach-me-the-code/SKILL.md) | Walks you through code and quizzes you on it | Code you own and can't explain | `learning-notes.md` | No, it tests a copy | Another session |

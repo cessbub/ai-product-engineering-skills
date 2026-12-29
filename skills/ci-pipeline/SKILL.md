@@ -1,6 +1,6 @@
 ---
 name: ci-pipeline
-description: Set up, repair or speed up the automatic checks and releases for a repo in GitHub Actions or GitLab CI, so every change is tested the same way and a release can be taken back. Use this for "set up CI", "write a GitHub Actions workflow", "review our .gitlab-ci.yml", "the pipeline is slow", "CI passes but production broke", "automate deployment", "add preview deployments", or "run our evals in CI". Covers firmware builds too. For one failing check on a pull request use pull-request.
+description: Set up, repair or speed up the automatic checks and releases for a repo in GitHub Actions or GitLab CI, so every change is tested the same way and a release can be taken back. Use this for "set up CI", "write a GitHub Actions workflow", "review our .gitlab-ci.yml", "the pipeline is slow", "CI passes but production broke", "automate deployment", "add preview deployments", "DORA metrics", "how fast do we ship", or "run our evals in CI". Covers firmware builds too. For one failing check on a pull request use pull-request.
 ---
 
 # CI pipeline
@@ -54,6 +54,10 @@ After a release, check it from outside the way a user would. If the check fails,
 ## 6. Repair a slow or unreliable one
 
 Measure before changing anything: which job takes longest, how often each fails, and how often a rerun passes. Fix the biggest one. The usual causes are installing everything for every job, no cache, tests in a row that could run side by side, and a few tests that fail at random.
+
+## 7. See if delivery is getting better
+
+When someone asks how fast or how safely the team ships, read `references/delivery-metrics.md`. It explains the five DORA measures, and a script works them out from a list of releases. Use them to find the slowest step, and never to grade people.
 
 ## What to tell the user
 

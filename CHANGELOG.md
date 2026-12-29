@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.18.2, December 29, 2026
+
+- The README shows how the skills follow the tasks in a real job post for an engineer who builds AI products.
+- A link to the word list, which was removed, is gone.
+
 ## 0.18.1, December 29, 2026
 
 - The README is rewritten in simpler words, talks to you, and explains the terms it uses.

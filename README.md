@@ -10,7 +10,7 @@ Claude Code is an AI that can write and run code on your computer. This library 
 
 A **skill** is a guide Claude reads before it does a job for you, like a recipe. You get 44 of them. You also get a reviewer: a second Claude that didn't build your product and only checks it.
 
-You say what you need in normal words. Claude looks for the guide that fits, follows the steps, and leaves you with something you can use, such as a plan, a set of tests or a list of what to fix before launch. New word? There's a [list of words](#words-youll-see) further down.
+You say what you need in normal words. Claude looks for the guide that fits, follows the steps, and leaves you with something you can use, such as a plan, a set of tests or a list of what to fix before launch.
 
 ---
 
@@ -99,6 +99,28 @@ Say you've made a small app that reads invoices (bills) with a pretend AI and sa
 > Monday could be a side-by-side run, with finance still paying the current way.
 
 The first problem happened when a bill was corrected. The app saved the old amount and the new one, so you could end up paying both.
+
+---
+
+## Follows the real job of an AI product engineer
+
+I started with a real job post for an engineer who builds AI products for clients. I took the tasks it listed, put them in the order you'd do them on a project, and made skills for them.
+
+| On the job, you | Type these, in order |
+| --- | --- |
+| **1. Listen to your client** and turn a long call into a clear to-do list | `/client-call-to-tickets` |
+| **2. Question what they asked for**, in case the real problem is something else | `/problem-framing` |
+| **3. Choose what to build first**, and write it down so everyone agrees | `/prioritize-work`, `/prd-writer` |
+| **4. Make a quick version with AI**, and measure how often it's right | `/ai-approach`, `/eval-driven-development` |
+| **5. Get the data right**, so nothing goes missing or gets saved twice | `/pipeline-review` |
+| **6. Make it safe**, protect private data and keep the bill low | `/security-check`, `/pii-and-cost-check` |
+| **7. Put it live**, once you have proof that it's ready | `/product-engineering-workflow are we ready to launch?` |
+| **8. See how people really use it**, and fix what the AI gets wrong | `/product-metrics`, `/llm-error-analysis` |
+| **9. Tell your client how it's going**, in words they understand | `/client-communication` |
+
+You'll do step 9 all the way through. On a real project you'll also jump back a lot, because what you learn in step 8 often changes what you build next.
+
+No client? Start at step 2 with your own idea.
 
 ---
 

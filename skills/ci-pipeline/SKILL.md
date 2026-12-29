@@ -53,11 +53,11 @@ Decide how you'd go back before you automate going forward. Database changes go 
 
 After a release, check it from outside the way a user would. If the check fails, go back first and investigate second.
 
-`references/examples.md` has starting points for GitHub Actions, GitLab CI and firmware.
+`references/examples.md` has starting points for checks in GitHub Actions, GitLab CI and firmware. `references/github-release.md` has a full release for GitHub: one build that moves from a test place to production after a yes, a way back, and evals that block a merge only when they matter.
 
 ## 6. Repair a slow or unreliable one
 
-Measure before changing anything: which job takes longest, how often each fails, and how often a rerun passes. Fix the biggest one. The usual causes are installing everything for every job, no cache, tests in a row that could run side by side, and a few tests that fail at random.
+Measure before changing anything, over the last 50 runs: which job takes longest, how often each fails, and how often a rerun passes with no change. More than about 1 in 50 of those is worth fixing first. Fix the biggest one. The usual causes are installing everything for every job, no cache, tests in a row that could run side by side, and a few tests that fail at random.
 
 ## 7. See if delivery is getting better
 

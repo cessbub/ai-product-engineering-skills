@@ -10,7 +10,7 @@ Paths are suggestions. Keep the project's own structure if it has one, and write
 |---|---|---|---|
 | `problem-framing` | The problem in one sentence, with proof | `docs/product/problem.md` | It has no solution in it, and says what's still a guess |
 | `customer-feedback-analysis` | Problems, counted by person | `docs/research/`, with `feedback-tags.jsonl` | Every quote is real, and the script passes |
-| `market-analysis` | A comparison and a recommendation | `docs/research/` | Every fact has a link and a date |
+| `market-analysis` | A comparison, a recommendation and an evidence log | `docs/research/` | Every fact has a link and a date |
 | `ai-opportunity-assessment` | One pilot, and what not to build | `assessment.md`, `opportunities.json` | Every number has a source |
 | `business-case` | One page with a recommendation | `docs/product/business-case.md`, `options.json` | "Do nothing" was compared too |
 | `prioritize-work` | A ranked list with reasons | `docs/product/priorities.md`, `items.json` | It says what's left out |
@@ -31,7 +31,7 @@ Paths are suggestions. Keep the project's own structure if it has one, and write
 | `eval-driven-development` | Test cases, a baseline, a score | `evals/` | It beats the baseline on cases nobody tuned on |
 | `document-extraction` | The extractor and its checks | Code, `truth.jsonl` | Each field is scored by itself |
 | `rag-architecture` | The search, the answers and their tests | Code, `questions.jsonl` | Search and answers have separate scores |
-| `ml-project` | A trained model and an honest test | Code, a results page | It beats the baseline on unseen data |
+| `ml-project` | A trained model and an honest test | Code, `docs/reports/` | It beats the baseline on unseen data |
 | `data-question-assistant` | Agreed definitions, tested answers | Code, `questions.jsonl` | Owners agreed to the definitions |
 | `ship-a-feature` | A live feature | Code, `progress.md` | Someone checked it from outside |
 | `hardware-tuning` | A tuning log and final settings | `docs/tuning/` | It passed from cold |
@@ -60,7 +60,7 @@ Paths are suggestions. Keep the project's own structure if it has one, and write
 | `product-metrics` | What to measure, with today's values | `docs/product/metrics.md` | Each number has a warning number |
 | `metric-report` | A number, a chart and the query | `docs/reports/` | It was compared with a trusted number |
 | `llm-error-analysis` | Labels, causes and new eval cases | `error-analysis/` | Known failures fail the new evals |
-| `client-engagement` | Roles, decisions and risks | `docs/raid.md`, `docs/decisions/` | Each open line has one owner and a date |
+| `client-engagement` | The agreement, roles, changes and risks | `docs/agreement.md`, `docs/changes/`, `docs/raid.md` | Each open line has one owner and a date |
 | `product-engineering-workflow` | Where things stand, and the go-live review | `progress.md`, `production-review.md` | There's one next step, and proof for what's done |
 
 ## They change something in place

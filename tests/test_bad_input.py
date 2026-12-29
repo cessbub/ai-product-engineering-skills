@@ -52,8 +52,8 @@ def scripts():
     asked, _ = examples("data-question-assistant/references/format.md")
     asked = [{"id": q["id"], "rows": [[1, "a"]]} if "sql" in q else q for q in asked]
     answered = [{"id": "q1", "rows": [[1, "a"]]}, {"id": "q2", "error": "timeout"}, {"id": "q3", "refused": True}]
-    truth = [{"id": "a", "supplier": "s", "fields": {"total": 5, "po": None}}]
-    read = [{"id": "a", "status": "ok", "fields": {"total": {"value": 5, "quote": "5"}, "po": None}}]
+    truth = [{"id": "a", "supplier": "s", "fields": {"total": 5, "po": None, "items": [{"description": "x", "amount": 5}]}}]
+    read = [{"id": "a", "status": "ok", "fields": {"total": {"value": 5, "quote": "5"}, "po": None, "items": [{"description": "x", "amount": 5}]}}]
     backlog = examples("prioritize-work/references/format.md")[0]
     options = examples("business-case/references/format.md")[0]
     setups = examples("ai-approach/references/format.md")[0]
@@ -84,7 +84,7 @@ def scripts():
         "business-case/scripts/compare_costs.py": [options],
         "customer-feedback-analysis/scripts/count_themes.py": [feedback, tags],
         "data-question-assistant/scripts/sql_eval.py": [asked, answered],
-        "document-extraction/scripts/score_fields.py": [truth, read],
+        "document-extraction/scripts/score_fields.py": [truth, read, ("--rows", "items=description")],
         "implementation-audit/scripts/check_audit.py": [audit],
         "rag-architecture/scripts/retrieval_eval.py": [questions, results],
         "llm-error-analysis/scripts/tally.py": [labels],

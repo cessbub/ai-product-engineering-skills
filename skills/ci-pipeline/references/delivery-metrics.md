@@ -23,8 +23,10 @@ One line for each release to production:
 ```
 
 ```bash
-python3 <skill-folder>/scripts/delivery_metrics.py releases.jsonl
+python3 <skill-folder>/scripts/delivery_metrics.py releases.jsonl --from 2026-03-01 --to 2026-03-31
 ```
+
+Give the whole period. Without it, the script counts from the first release to the last, and a quiet month looks busier than it was.
 
 Get the times from the CI service and git. Mark `failed` and `unplanned` from the incident notes, and ask the team where those are missing.
 

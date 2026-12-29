@@ -147,7 +147,7 @@ def main():
             known += 1
             f, l, o = check_raid(heading.lower(), columns, rows, today)
             fix, look, live = fix + f, look + l, live + o
-        elif rows:
+        elif rows and columns[0]:  # a table with no first heading is a key, such as what high and low mean
             kept = {c.lower() for c in columns} & {"owner", "status", "next step", "what's wrong"}
             (unknown if kept else look).append(f"The table under \"{heading or 'no heading'}\" wasn't checked ({len(rows)} rows). Use the heading Risks, Assumptions, Issues or Dependencies, or start the first column with Work.")
     if not known:

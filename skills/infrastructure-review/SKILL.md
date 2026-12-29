@@ -19,6 +19,8 @@ Read only. Don't run `apply`, `destroy`, `import` or any `state` command. A stat
 
 ## 2. Read the plan first
 
+This part uses Terraform. For CloudFormation, Helm, Kubernetes files, Compose or a Dockerfile, read `references/previews.md` for the matching command and what to look for.
+
 If there's a change waiting, the plan matters more than the files:
 
 ```bash
@@ -54,6 +56,8 @@ Run the tools the project already has, such as `terraform validate`, `tflint` or
 
 ## 4. Look at the cost
 
+If the question is why a bill went up, follow the steps in `references/previews.md`. They start from the bill and not from a list of usual suspects.
+
 Only use a bill, a cost export or the provider's current price page. Don't quote prices from memory.
 
 The usual waste is test environments running all night, disks and addresses attached to nothing, logs kept forever, machines far bigger than their use, and traffic between regions. For each, say what it costs, where that number comes from, and what could go wrong if it's removed. Check that something is really unused over a month before you call it waste.
@@ -62,11 +66,19 @@ The usual waste is test environments running all night, disks and addresses atta
 
 | Level | Meaning |
 |---|---|
+| Now | It's already open, leaking or without a backup. Don't wait for the next change. |
 | Stop | Applying this loses data or opens something private |
 | Fix soon | One mistake or one failure away from that |
 | Improve | Costs money or slows people down |
 
-For each finding: the file and line, what could happen, the smallest fix, and whether the fix itself causes downtime or a replacement. That last one gets missed most. Turning on encryption can recreate a database.
+Then give a verdict:
+
+- Not safe: anything at "Now" or "Stop", or something that's destroyed or replaced and nobody can say why.
+- Safe once these are fixed: only "Fix soon" findings, each with its fix.
+- Safe: you read the whole preview, and everything destroyed or replaced was meant to be.
+- Can't say: you didn't see a preview. Reading the files alone never makes it "safe".
+
+`references/previews.md` has one finding filled in. For each finding: the file and line, what could happen, the smallest fix, and whether the fix itself causes downtime or a replacement. That last one gets missed most. Turning on encryption can recreate a database.
 
 If a real secret is in the files or the history, it has to be replaced. Deleting the line isn't enough.
 

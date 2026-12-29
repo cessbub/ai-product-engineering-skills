@@ -103,6 +103,31 @@ test("reports a field the model left out, or an output that isn't fields", () =>
   assert.equal(verify({ f: "5512" } as never, "5512").status, "review");
 });
 
+const PAGE = "Item Qty Price Amount\nOak shelf 2 40.00 80.00\nBracket 4 3.00 12.00\nBracket 4 3.00 12.00\nSubtotal 104.00";
+const ITEMS = { rows: { amount: "amount", quantity: "qty", price: "price", total: 104 } };
+const shelf = { description: "Oak shelf", qty: 2, price: 40, amount: 80, quote: "Oak shelf 2 40.00 80.00" };
+const bracket = { description: "Bracket", qty: 4, price: 3, amount: "12.00", quote: "Bracket 4 3.00 12.00" };
+const lines = (items: unknown, rule: FieldRule = ITEMS) => verify({ items } as never, PAGE, { items: rule }).issues.map((i) => i.reason);
+
+test("checks the lines of a table, and what they add up to", () => {
+  assert.deepEqual(lines([shelf, bracket, bracket]), []);
+  assert.deepEqual(lines([shelf, bracket]), ["the lines add up to 92.00, and not 104.00"]);
+  assert.match(lines([shelf, bracket, bracket, bracket])[0], /line 4: another line already uses/);
+  assert.match(lines([{ ...shelf, amount: 800 }, bracket, bracket])[0], /line 1: its amount is not in its quote/);
+  assert.match(lines([{ ...shelf, qty: 3 }, bracket, bracket])[0], /3 times 40 isn't 80/);
+  assert.match(lines([shelf, bracket, bracket, { amount: 9999, quote: "Invented 9999" }])[0], /line 4: its quote is not in the document/);
+  assert.match(lines([{ amount: 104, quote: "Subtotal 104.00" }])[0], /looks like a total/);
+  assert.deepEqual(lines([]), ["the lines add up to 0.00, and not 104.00"]);
+  assert.match(lines([shelf, null, 5]).join(), /line 2: has no quote.*line 3: has no quote/);
+  assert.deepEqual(lines([shelf, bracket, bracket], { rows: { ...ITEMS.rows, total: null } }), ["there's no total to compare the lines with"]);
+});
+
+test("never lets a list or an odd shape through unchecked", () => {
+  assert.match(verify({ items: [{ amount: 9999, quote: "nope" }] } as never, PAGE).issues[0].reason, /lines weren't checked/);
+  assert.match(lines({ value: 5, quote: "5" })[0], /should be a list/);
+  assert.match(verify({ total: { val: "FAKE" } } as never, PAGE).issues[0].reason, /has no value, not even null/);
+});
+
 test("reads amounts, and refuses unclear ones", () => {
   const cases: [string, number | null][] = [
     ["1,200.50", 1200.5], ["1.200,50", 1200.5], ["1,234,567", 1234567], ["480", 480], ["(45.50)", -45.5],

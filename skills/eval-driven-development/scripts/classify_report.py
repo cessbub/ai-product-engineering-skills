@@ -6,6 +6,8 @@
   classify_report.py results.jsonl --positive urgent
   classify_report.py results.jsonl --need urgent:recall=0.95
 
+Repeat an id to record another run. Add "added": true to a case you added on purpose.
+
 Exits 1 if the file has a problem, a --need isn't met, or it rests on too few cases.
 """
 import argparse
@@ -43,11 +45,23 @@ def load(path):
             score = r.get("score")
             if score is not None and (not isinstance(score, (int, float)) or isinstance(score, bool) or not 0 <= score <= 1):
                 bad.append(f"line {n}: score should be from 0 to 1")
+            if r.get("added") not in (None, True, False):
+                bad.append(f"line {n}: added should be true or false")
             if len(bad) > before:
                 continue
-            if r["id"] in rows:
-                bad.append(f"line {n}: {r['id']} is there twice")
-            rows[r["id"]] = {"truth": r["truth"].strip(), "said": r["predicted"].strip() if r["predicted"] else NONE, "score": score}
+            truth, said = r["truth"].strip(), r["predicted"].strip() if r["predicted"] else NONE
+            old = rows.get(r["id"])
+            if old is None:
+                rows[r["id"]] = {"truth": truth, "said": said, "scores": [score], "added": r.get("added") is True, "runs": [said]}
+                continue
+            # The same id again is another run. The case keeps its least good answer.
+            if old["truth"] != truth:
+                bad.append(f"line {n}: {r['id']} has another truth than before")
+            old["runs"].append(said)
+            old["scores"].append(score)
+            old["added"] = old["added"] or r.get("added") is True
+            if old["said"] == old["truth"]:
+                old["said"] = said
     if not rows and not bad:
         bad.append("the file is empty")
     return rows, [f"{path}, {b}" for b in bad]
@@ -60,9 +74,12 @@ def likely(k, n, z=1.96):
 
 
 def scores(rows, label):
-    hit = sum(r["truth"] == label == r["said"] for r in rows)
-    said, real = sum(r["said"] == label for r in rows), sum(r["truth"] == label for r in rows)
-    precision, recall = hit / said if said else None, hit / real if real else None
+    # Cases added on purpose would make precision look better or worse than in real use, so only recall counts them.
+    natural = [r for r in rows if not r["added"]]
+    hit, real = sum(r["truth"] == label == r["said"] for r in rows), sum(r["truth"] == label for r in rows)
+    # A false alarm in any run counts, even when another run gave a different wrong answer.
+    said, good = sum(label in r["runs"] for r in natural), sum(r["truth"] == label in r["runs"] for r in natural)
+    precision, recall = good / said if said else None, hit / real if real else None
     both = (precision or 0) + (recall or 0)
     f1 = None if real == 0 else 0.0 if not both else 2 * (precision or 0) * recall / both
     return {"hit": hit, "said": said, "real": real, "precision": precision, "recall": recall, "f1": f1}
@@ -93,14 +110,26 @@ def parse_need(text, labels):
     return label, measure, value
 
 
-def cutoffs(rows, label):
+def cutoffs(rows, label, tops):
     print(f"\nCut-offs for {label}:\n\n| Say {label} from | Found | Missed | False alarms | Precision | Recall |\n|---|---|---|---|---|---|")
-    for step in range(1, 10):
-        cut = step / 10
-        found = sum(r["score"] >= cut and r["truth"] == label for r in rows)
-        alarms = sum(r["score"] >= cut and r["truth"] != label for r in rows)
-        real = sum(r["truth"] == label for r in rows)
-        print(f"| {cut:.1f} | {found} | {real - found} | {alarms} | {percent(found / (found + alarms) if found + alarms else None)} | {percent(found / real)} |")
+    # With several runs, take the least good score: the lowest for a real one, the highest for the others.
+    worst = [(min(r["scores"]) if r["truth"] == label else max(r["scores"]), r["truth"], r["added"]) for r in rows]
+    natural = sorted((s for s, _, added in worst if not added), reverse=True)
+    real = sum(t == label for _, t, _ in worst)
+    cuts = [(step / 10, f"{step / 10:.1f}") for step in range(1, 10)]
+    if max(s for s, _, _ in worst) < 0.5:
+        # Rare things get low scores, so tenths would show nothing. Use the scores that are there.
+        there = sorted({s for s, _, _ in worst})
+        cuts = [(c, f"{c:.3g}") for c in there[:: max(1, len(there) // 9)]]
+    for n in tops:
+        if natural:
+            c = natural[min(n, len(natural)) - 1]
+            cuts.append((c, f"{c:.3g}, the top {sum(s >= c for s in natural)}"))
+    for cut, name in cuts:
+        found = sum(s >= cut and t == label for s, t, _ in worst)
+        hits = sum(s >= cut and t == label and not added for s, t, added in worst)
+        alarms = sum(s >= cut and t != label and not added for s, t, added in worst)
+        print(f"| {name} | {found} | {real - found} | {alarms} | {percent(hits / (hits + alarms) if hits + alarms else None)} | {percent(found / real)} |")
     print("\nChoose one on cases you may look at, then confirm it on the test set.")
 
 
@@ -109,6 +138,7 @@ def main():
     p.add_argument("results")
     p.add_argument("--baseline", help="results of a simpler way on the same cases")
     p.add_argument("--positive", help="show cut-offs for this label, using each line's score")
+    p.add_argument("--top", action="append", type=int, default=[], help="with --positive, also show the N highest scores, such as the 50 people you can call")
     p.add_argument("--need", action="append", default=[], help="label:measure=value, such as urgent:recall=0.95")
     p.add_argument("--allow-few", action="store_true", help=f"let --need pass with fewer than {ENOUGH} cases of a label")
     a = p.parse_args()
@@ -129,15 +159,19 @@ def main():
             bad.append("the baseline needs the same ids as the results")
         elif any(base[i]["truth"] != cases[i]["truth"] for i in cases):
             bad.append("the baseline has a different truth for some ids")
+    if any(x < 1 for x in a.top) or (a.top and not a.positive):
+        bad.append("--top needs a number of 1 or more, and --positive")
     if a.positive and not bad:
         if a.positive not in labels:
             bad.append(f"--positive {a.positive}: no case has that label")
-        elif any(r["score"] is None for r in rows):
+        elif any(s is None for r in rows for s in r["scores"]):
             bad.append("--positive needs a score on every line")
     if bad:
         print("Fix these first:\n" + "\n".join(f"  {b}" for b in bad[:30]))
         return 1
-    n, k = len(rows), right(rows)
+    natural = [r for r in rows if not r["added"]]
+    n, k = len(natural), right(natural)
+    common = collections.Counter(r["truth"] for r in natural)
     columns = labels + sorted({r["said"] for r in rows} - set(labels) - {NONE}) + ([NONE] if any(r["said"] == NONE for r in rows) else [])
     pairs = collections.Counter((r["truth"], r["said"]) for r in rows)
     print("Rows are the truth. Columns are what it said.\n")
@@ -149,9 +183,19 @@ def main():
     for x, s in table.items():
         print(f"| {x} | {s['real']} | {percent(s['precision'])} | {percent(s['recall'])} | {likely(s['hit'], s['real'])} | {percent(s['f1'])} |")
     print(f"\nAverage F1 over labels: {sum(s['f1'] for s in table.values()) / len(table):.0%}")
-    print(f"Right overall: {k} of {n} ({k / n:.0%}). Always saying \"{labels[0]}\" gets {count[labels[0]]} of {n} ({count[labels[0]] / n:.0%}).")
     notes = []
-    if k <= count[labels[0]]:
+    top, most = common.most_common(1)[0] if natural else ("", 0)
+    if natural:
+        print(f"Right overall: {k} of {n} ({k / n:.0%}). Always saying \"{top}\" gets {most} of {n} ({most / n:.0%}).")
+    if len(natural) < len(rows):
+        notes.append(f"{len(rows) - len(natural)} cases were added on purpose. They count for recall, and not for precision or right overall.")
+    changed = [i for i, r in cases.items() if len(set(r["runs"])) > 1]
+    if any(len(r["runs"]) > 1 for r in rows):
+        few_runs = sum(len(r["runs"]) == 1 for r in rows)
+        notes.append(f"{len(changed)} of {len(rows)} cases changed between runs{': ' + ', '.join(changed[:8]) if changed else ''}. A case counts as right only if every run was.")
+        if few_runs:
+            notes.append(f"{few_runs} cases have only one run, so they had fewer chances to fail.")
+    if natural and k <= most:
         notes.append("It's no better overall than giving the same answer every time. Check the rare labels before you decide it's useless.")
     wrong = [(c, t, s) for (t, s), c in pairs.items() if t != s]
     if wrong:
@@ -163,11 +207,20 @@ def main():
     few = [x for x in labels if count[x] < ENOUGH]
     if few:
         notes.append(f"Fewer than {ENOUGH} cases for {', '.join(few)}, so those scores are rough.")
+    total = len(rows)
     if a.baseline:
-        better = sum(cases[i]["said"] == cases[i]["truth"] != base[i]["said"] for i in cases)
-        worse = sum(base[i]["said"] == base[i]["truth"] != cases[i]["said"] for i in cases)
+        fixed = [i for i in cases if cases[i]["said"] == cases[i]["truth"] != base[i]["said"]]
+        broke = [i for i in cases if base[i]["said"] == base[i]["truth"] != cases[i]["said"]]
+        for i in base:
+            base[i]["added"] = cases[i]["added"]
+        # The verdict rests on the natural mix. Added cases can't make up for getting worse on ordinary ones.
+        better, worse = (sum(not cases[i]["added"] for i in x) for x in (fixed, broke))
         chance = luck(better, worse)
-        print(f"\nThe baseline got {right(base.values())} of {n}. This one fixed {better} and broke {worse}.")
+        print(f"\nThe baseline got {right(r for r in base.values() if not r['added'])} of {n}. This one fixed {better} and broke {worse}.")
+        if len(natural) < total:
+            print(f"Of the {total - len(natural)} added cases, it fixed {len(fixed) - better} and broke {len(broke) - worse}.")
+        if broke:
+            notes.append(f"Worked before and doesn't now: {', '.join(broke[:12])}{' and more' if len(broke) > 12 else ''}. Read these before you keep the change.")
         print("| Label | Recall before | Recall now | Precision before | Precision now |\n|---|---|---|---|---|")
         for x in labels:
             old = scores(list(base.values()), x)
@@ -179,7 +232,7 @@ def main():
         else:
             notes.append(f"It beats the baseline, and that's unlikely to be luck ({chance:.1%}).")
     if a.positive:
-        cutoffs(rows, a.positive)
+        cutoffs(rows, a.positive, a.top)
     failed = False
     for text, (label, measure, value) in needs:
         got = table[label][measure] or 0

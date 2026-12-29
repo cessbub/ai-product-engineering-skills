@@ -94,8 +94,8 @@ If each result has a score, `--positive urgent` shows what happens at different 
 1. Read the failures, with `llm-error-analysis`. Choose the kind that costs most.
 2. Add cases for it.
 3. Change one thing.
-4. Run everything again, about three times if the model's answers vary.
-5. Keep the change only if it beats the current best on the cases, and breaks nothing that worked. Otherwise undo it.
+4. Run everything again, three times if the model's answers vary. Put all the runs in one file with the same ids. A case is right only if every run is.
+5. Keep the change only if it beats the current best on the cases. The script lists every case that worked before and doesn't now. Read those, and don't accept one that matters. Otherwise undo it.
 6. Write a line in the log: what changed, the scores, what it costs now, kept or not.
 
 Stop when it's over the line, or when three changes in a row don't help. Then the problem is probably the data, the definition or the design. Look at `ai-approach`.

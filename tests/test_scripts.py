@@ -205,6 +205,43 @@ class ScoreFields(ScriptTest):
         ]
         return self.run_script(self.script, self.write("t.jsonl", truth), self.write("o.jsonl", outputs), *args)
 
+    def lines(self, got, *args):
+        want = [{"description": "Oak shelf", "quantity": 2, "amount": 80}, {"description": "Bracket", "quantity": 4, "amount": 12}, {"description": "Bracket", "quantity": 1, "amount": 3}]
+        truth = self.write("t.jsonl", [{"id": "d1", "fields": {"total": 95, "items": want}}])
+        return self.run_script(self.script, truth, self.write("o.jsonl", [{"id": "d1", "status": "ok", "fields": {"total": 95, "items": got}}]), "--rows", "items=description", "--match", "items.amount=money", *args)
+
+    def test_scores_the_rows_of_a_table(self):
+        good = [{"description": "BRACKET", "quantity": 1, "amount": "3.00"}, {"description": "Oak shelf", "quantity": 2, "amount": {"value": 80, "quote": "80.00"}}, {"description": "Bracket", "quantity": 4, "amount": 12}]
+        code, out = self.lines(good)
+        self.assertEqual(code, 0, out)
+        self.assertIn("| items (rows) | 3 | 0 | 0 | 0 | 0 |", out)
+        code, out = self.lines([{"description": "Oak shelf", "quantity": 2, "amount": 8}, {"description": "Bracket", "quantity": 4, "amount": 12}, {"description": "Carried forward", "amount": 20}])
+        self.assertEqual(code, 1)
+        for part in ("| items (rows) | 2 | 0 | 0 | 1 | 1 |", "| items.amount | 1 | 0 | 1 | 0 | 0 |", "d1 items.amount: wrong, wanted 80, got 8", "d1 items (rows): missed, wanted 'Bracket'", "made up, wanted None, got 'Carried forward'"):
+            self.assertIn(part, out)
+
+    def test_a_decimal_comma_and_invented_fields_are_noticed(self):
+        truth = self.write("t.jsonl", [{"id": "a", "fields": {"total": "12,50", "po": "7"}}, {"id": "b", "fields": {"total": "1.200,50"}}])
+        got = self.write("o.jsonl", [{"id": "a", "status": "ok", "fields": {"total": "1250", "po": "7", "note": "x"}}, {"id": "b", "status": "ok", "fields": {"total": 1200.5, "po": "FAKE"}}, {"id": "z", "fields": {}}])
+        code, out = self.run_script(self.script, truth, got, "--match", "total=money")
+        self.assertEqual(code, 1)
+        for part in ("| total | 1 | 0 | 1 | 0 | 0 |", "b po: made up", "your answers never mention them: note", "there's no answer for: z"):
+            self.assertIn(part, out)
+
+    def test_an_invented_column_is_noticed(self):
+        out = self.lines([{"description": "Oak shelf", "quantity": 2, "amount": 80, "tax": 5, "quote": "q"}, {"description": "Bracket", "quantity": 4, "amount": 12}, {"description": "Bracket", "quantity": 1, "amount": 3}])[1]
+        self.assertIn("your answers never mention them: items.tax", out)
+
+    def test_a_group_that_always_needs_fixing_never_looks_safe(self):
+        truth = self.write("t.jsonl", [{"id": f"d{n}", "supplier": "Oak", "fields": {"total": 5}} for n in range(30)])
+        got = self.write("o.jsonl", [{"id": f"d{n}", "status": "review", "fields": {"total": 6}} for n in range(30)])
+        self.assertIn("| Oak | 30 | 0 | 0 |  |", self.run_script(self.script, truth, got, "--by", "supplier")[1])
+
+    def test_a_table_that_came_back_as_something_else_is_all_missed(self):
+        for got in (None, "3 items", {"value": None}):
+            self.assertIn("| items (rows) | 0 | 0 | 0 | 0 | 3 |", self.lines(got)[1])
+        self.assertIn("| items (rows) | 0 | 0 | 0 | 1 | 3 |", self.lines([5])[1])
+
     def test_counts_each_kind_of_mistake_and_what_got_past_review(self):
         code, out = self.score([
             {"id": "d1", "status": "review", "fields": {"total": 9, "po": None, "vendor": "OAK LTD"}},
@@ -692,6 +729,61 @@ class ClassifyReport(ScriptTest):
         self.assertEqual(code, 1)
         self.assertIn("NOT MET: urgent recall is 60%", out)
 
+    def runs(self, rows, *args):
+        return self.run_script(self.script, self.write("runs.jsonl", rows), *args)
+
+    def test_a_case_is_right_only_if_every_run_is(self):
+        row = lambda i, truth, said, **more: {"id": i, "truth": truth, "predicted": said, **more}
+        steady = [row(f"n{n}", "normal", "normal") for n in range(8) for _ in range(3)]
+        code, out = self.runs(steady + [row("u1", "urgent", "urgent"), row("u1", "urgent", "normal"), row("u1", "urgent", "urgent")])
+        self.assertEqual(code, 0, out)
+        self.assertIn("| urgent | 1 | 100% | 0% |", out)
+        self.assertIn("1 of 9 cases changed between runs: u1", out)
+        self.assertIn("Right overall: 8 of 9", out)
+        self.assertIn("has another truth than before", self.runs([row("a", "x", "x"), row("a", "y", "x")])[1])
+
+    def test_added_cases_count_for_recall_only(self):
+        rows = [{"id": f"n{n}", "truth": "normal", "predicted": "urgent" if n < 2 else "normal"} for n in range(20)]
+        rows += [{"id": f"u{n}", "truth": "urgent", "predicted": "urgent"} for n in range(2)]
+        rows += [{"id": f"x{n}", "truth": "urgent", "predicted": "urgent" if n < 6 else "normal", "added": True} for n in range(8)]
+        out = self.runs(rows)[1]
+        self.assertIn("| urgent | 10 | 50% | 80% |", out)
+        self.assertIn('Right overall: 20 of 22 (91%). Always saying "normal" gets 20 of 22', out)
+        self.assertIn("8 cases were added on purpose", out)
+
+    def test_a_false_alarm_in_any_run_counts(self):
+        rows = [{"id": f"u{n}", "truth": "urgent", "predicted": "urgent"} for n in range(30) for _ in range(2)]
+        rows += [{"id": f"n{n}", "truth": "normal", "predicted": said} for n in range(30) for said in (None, "urgent")]
+        code, out = self.runs(rows, "--need", "urgent:precision=0.95")
+        self.assertEqual(code, 1)
+        self.assertIn("NOT MET: urgent precision is 50%", out)
+
+    def test_the_verdict_and_cut_offs_rest_on_the_natural_mix(self):
+        case = lambda i, truth, said, score, **more: {"id": i, "truth": truth, "predicted": said, "score": score, **more}
+        new = [case(f"n{n}", "normal", "urgent" if n < 8 else "normal", 0.9 if n < 8 else 0.1) for n in range(58)] + [case(f"u{n}", "urgent", "urgent", 0.9) for n in range(2)]
+        new += [case(f"x{n}", "urgent", "urgent", 0.9, added=True) for n in range(30)]
+        old = [{**r, "predicted": r["truth"] if not r.get("added") else "normal"} for r in new]
+        out = self.runs(new, "--baseline", self.write("old.jsonl", old), "--positive", "urgent")[1]
+        self.assertIn("The baseline got 60 of 60. This one fixed 0 and broke 8.", out)
+        self.assertIn("Of the 30 added cases, it fixed 30 and broke 0.", out)
+        self.assertIn("doesn't beat the baseline", out)
+        self.assertIn("Worked before and doesn't now: n0, n1", out)
+        self.assertIn("| 0.5 | 32 | 0 | 8 | 20% | 100% |", out)
+
+    def test_low_scores_and_the_top_few_are_still_shown(self):
+        rows = [{"id": f"c{n}", "truth": "leaves" if n in (0, 1, 5) else "stays", "predicted": "stays", "score": (100 - n) / 1200} for n in range(100)]
+        out = self.runs(rows, "--positive", "leaves", "--top", "4")[1]
+        self.assertIn(", the top 4 | 2 | 1 | 2 | 50% | 67% |", out)
+        self.assertRegex(out, r"\| 0\.0\d+ \| 3 \| 0 \|")
+        self.assertEqual(self.runs(rows, "--top", "4")[0], 1)
+
+    def test_cut_offs_use_the_least_good_run(self):
+        rows = [{"id": "u", "truth": "urgent", "predicted": "urgent", "score": s} for s in (0.9, 0.3)] + [{"id": "n", "truth": "normal", "predicted": "normal", "score": s} for s in (0.1, 0.6)]
+        out = self.runs(rows, "--positive", "urgent")[1]
+        self.assertIn("| 0.3 | 1 | 0 | 1 |", out)
+        self.assertIn("| 0.4 | 0 | 1 | 1 |", out)
+        self.assertIn("| 0.7 | 0 | 1 | 0 |", out)
+
     def test_precision_rests_on_how_often_it_said_the_label(self):
         pairs = [("urgent", "urgent")] + [("urgent", "normal")] * 39 + [("normal", "normal")] * 40
         code, out = self.report("--need", "urgent:precision=0.95", pairs=pairs)
@@ -748,6 +840,15 @@ class DeliveryMetrics(ScriptTest):
         for line in ("| Change lead time | 6.0 hours (longest 13.0 days) |", "| Deployment frequency | 2.0 a week |", "recovery time | 30 minutes |",
                      "| Change fail rate | 1 of 4 (25%) |", "| Deployment rework rate | 1 of 4 (25%) |"):
             self.assertIn(line, out)
+
+    def test_a_real_period_counts_the_quiet_days(self):
+        weekly = [{"first_commit": f"2026-03-{d:02d}T08:00:00Z", "deployed": f"2026-03-{d:02d}T12:00:00Z"} for d in (2, 9, 16, 23)]
+        self.assertIn("makes them look more frequent", self.measure(*weekly)[1])
+        path = self.dir / "r.jsonl"
+        out = self.run_script(self.script, path, "--from", "2026-03-01", "--to", "2026-04-25")[1]
+        self.assertIn("| Deployment frequency | 0.5 a week |", out)
+        self.assertIn("Nothing was released in the last 33 days", out)
+        self.assertIn("Nothing was released in this period", self.run_script(self.script, path, "--from", "2027-01-01")[1])
 
     def test_a_release_that_never_recovered_is_named(self):
         out = self.measure({"failed": True})[1]
@@ -866,6 +967,7 @@ class CheckRaid(ScriptTest):
     def test_the_template_and_a_tidy_log_pass(self):
         template = (SKILLS / "client-engagement/assets/raid.template.md").read_text(encoding="utf-8")
         self.assertEqual(self.check(template)[0], 0)
+        self.assertNotIn("LOOK", self.check(template)[1])
         code, out = self.check(self.issues + "| I1 | No access | Delay | Call Leo | Ana Sandoval | 2026-04-01 | open |\n")
         self.assertEqual(code, 0, out)
         self.assertIn("ask yourself what's missing", out)

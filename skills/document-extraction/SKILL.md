@@ -23,6 +23,23 @@ Answer these from the tickets, the documents, or the user:
 4. What do real documents look like? Open at least ten, including the ugly ones: rotated scans, several pages, two documents in one file, a different language.
 5. Is some of it already structured? If the PDF has a text layer, or the supplier can send CSV, use that first. It's cheaper and doesn't guess.
 
+## Get the text first
+
+Everything after this depends on text you can trust, because the checks look for each quote in it.
+
+| The file | Do |
+|---|---|
+| A PDF with real text | Use that text. Check one page by eye, since columns can come out in the wrong order. |
+| A scan or a photo | Run OCR and keep the text for each page, with positions if the tool gives them |
+| Real text that's garbled, or empty on some pages | Treat those pages as scans |
+| A photo that's dark, cut off or crooked | Straighten it and try again. If a person can't read it, send it back and ask for a better one. |
+
+How to tell: count the letters on each page. A page with a picture and fewer than about 50 is probably a scan.
+
+If the model reads the image itself, still run separate OCR and check the quotes against that. A model that misreads 8 as 3 will quote the 3 as well, so its own text proves nothing.
+
+When OCR and the model disagree on a field that matters, a person decides. OCR makes mistakes too: 0 and O, 1 and l, a lost comma. So a strict check sends some good values to a person. Measure how many before you loosen anything, and try a better scan before a looser check.
+
 ## Design
 
 ### Schema
@@ -32,6 +49,18 @@ Answer these from the tickets, the documents, or the user:
 - Ask the model for dates and codes exactly as printed, such as `03/04/2026`, and convert them in code. Models swap days and months. Code follows a rule you can test, and you keep the original if the rule was wrong.
 - Use fixed lists where the answers are known, such as currency codes, with an `other` option.
 - Don't ask the model how confident it is as your only safety check. Its number isn't measured against anything until you test it.
+
+### Line items
+
+Ask for rows as a list, with a quote for each row and the row's own number if it has one: `{"description": "Oak shelf", "quantity": 2, "unit_price": 40.00, "amount": 80.00, "quote": "Oak shelf 2 40.00 80.00"}`. Give the field a `rows` rule, and `verify` checks that:
+
+- each quote is on the page, and no two rows use the same place
+- the amount is in its quote, and quantity times price gives it, where both are printed
+- the amounts add up to `total`, which you set to the subtotal, or to the total less tax and delivery
+
+A list with no `rows` rule goes to a person, because nobody checked it.
+
+The sum is the best check you have, because it notices a missing row, which nothing else does. When it doesn't add up, send the whole table to a person and not one row. Watch for tables that continue on the next page, a row that wraps onto two lines, and a "carried forward" line that looks like an item.
 
 ### Prompt
 
@@ -58,6 +87,20 @@ Always set `labels` for the fields that matter. A quote that exists only proves 
 
 The checker reads one line at a time and is strict, so tables with headings above the columns, or numbers with spaces such as `1 200,00`, go to a person. Collect the layouts it refuses, add their labels, and write your own `check` for the rest.
 
+One call, with the kinds of rule you'll need most:
+
+```ts
+const { text } = cleanText(pages.join("\n"));
+const result = verify(answer.fields, text, {
+  total: { labels: ["Total", "Amount due"], critical: true },
+  vat: { labels: ["VAT"] },
+  po: { labels: ["PO", "Purchase order"] },
+  items: { rows: { amount: "amount", quantity: "quantity", price: "unit_price", total: subtotal } },
+  due: { labels: ["Due date"], check: (f) => (readDate(String(f.value), dayOrder(text)) ? null : "day and month aren't clear") },
+});
+// { status: "review", issues: [{ field: "vat", reason: "value is not in its quote" }] }
+```
+
 `verify` only reports problems, so decide what gets saved. Save null for a field that failed, and keep the rejected value and the reason in the review record. If a doubtful value goes in the main table, someone will use it. Before you make the extractor throw an error, check what the code calling it does, because some importers drop the document for good.
 
 ### Sending documents to a person
@@ -70,7 +113,7 @@ Read the file, extract, check, then save, as separate steps with the result of e
 
 ## Build order
 
-For a small fix to an extractor that already runs, use the documents you have, write the right answers by hand, tell the user a person should check them, and skip to step 3.
+For a small fix to an extractor that already runs, use the documents you have, write the right answers by hand, tell the user a person should check them, and skip to step 4.
 
 1. One document type and the two or three fields that matter most
 2. Twenty real documents with correct answers typed by a person who knows them
@@ -91,7 +134,7 @@ python3 <skill-folder>/scripts/score_fields.py truth.jsonl outputs.jsonl --match
 
 For each field it counts right, wrong, made up, missed and correctly empty. Then it lists the mistakes nobody would see, because the document wasn't sent to a person. If a client asks for precision and recall: precision is right out of everything it filled in (right, wrong and made up), and recall is right out of everything that was there to find (right, wrong and missed). Run `--help` for the file format.
 
-Give each field the match that fits: exact for IDs and dates, money for amounts, text for names. Test line items separately from the header, since a model can be good at one and poor at the other.
+Give each field the match that fits: exact for IDs and dates, money for amounts, text for names. Test line items separately from the header, since a model can be good at one and poor at the other. Put them in a list under one field, and add `--rows items=description`. The script pairs rows by that column, scores each column, and counts rows that are missing or shouldn't be there.
 
 `--by` shows each supplier or layout. Let a group skip review only when it has a clean record over enough documents. The script shows what "enough" means: 30 documents with no mistakes still leaves room for about 1 in 10 to be wrong.
 

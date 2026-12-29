@@ -41,7 +41,44 @@ Read the real code and schema. Comments and READMEs describe what someone meant 
 
 Also check money kept as floating point, times without a zone, and text that looks like a number (IDs with leading zeros).
 
-## 3. Prove it
+## 3. If records are already missing or doubled
+
+Start from the records and not from the code, because they show you where to look.
+
+1. Get the list from the source for the period, with IDs, and the list from the destination. Compare them by ID. Totals can match by accident.
+2. Group the missing ones by time, type, size, batch and customer. "All between 02:00 and 02:10" and "all with an apostrophe in the name" point to different places.
+3. Follow one of them through every step: the source, the raw copy, the queue, the log, the table. The bug is right after the last place it exists. Then follow one that arrived, and compare.
+4. Look for the same pattern outside the period someone noticed. It often started earlier.
+
+```sql
+-- Missing: in the source and not in the destination
+select s.id, s.created_at from source_orders s
+left join orders o on o.source_id = s.id
+where o.source_id is null and s.created_at >= '2026-03-03' and s.created_at < '2026-03-06';
+
+-- Doubled: the same real thing more than once
+select source_id, count(*) from orders group by source_id having count(*) > 1;
+
+-- Quietly wrong: a value that usually means "couldn't read it"
+select date(created_at), count(*) from orders where total = 0 or customer_id is null group by 1 order by 1;
+```
+
+If the source has no list, use what it does have, such as an export, invoice numbers with gaps, or the payment provider. If nothing can be compared, say that the number of lost records is unknown.
+
+## 4. Before anyone runs it again
+
+A rerun can fix the gap or double everything else. Check in this order:
+
+1. Pause the schedule, so two runs can't overlap.
+2. Is there a unique key in the database for one real thing? If not, don't rerun into the live table.
+3. What else does it do: emails, payments, calls to other systems? Turn those off for the rerun, or give each its own key.
+4. Does it use the date of the data, or today's date? Would it overwrite something a person corrected?
+5. Run one day on a copy. Compare counts and totals with the source, and with the rows that were already right.
+6. Show the user the numbers, and wait for a yes. Then run the real one in small parts, and compare after each.
+
+Keep a copy of the table first, and write down how to put it back.
+
+## 5. Prove it
 
 A finding is a guess until you've shown it. For each one, write the smallest test that would catch it: run the job twice and count the rows; throw an error between two writes and rerun; rename a column. Run it against a local or test database. Never run these on production, and ask before running anything that writes to a shared system.
 
@@ -49,13 +86,13 @@ Work on a copy, and delete it afterwards. If the project uses a stand-in for a m
 
 If you can't run it, trace the exact lines and mark the finding as "not run".
 
-## 4. Check that someone would notice
+## 6. Check that someone would notice
 
 Compare the source and the destination: row counts, a sum of the important amounts, and the newest record's age. A pipeline with no such check can be wrong for weeks. Suggest the two or three that fit, and who gets told.
 
 An alert on errors misses the job that never started, so add one for "no successful run since". Then check that the person who gets it has a page to follow: how to rerun safely, how to pause, how to backfill a day, and how to go back to the last version, including the database change. Try those steps once before launch.
 
-## 5. Report
+## 7. Report
 
 Put the findings that block going live first. Within each group, order by damage, not by how easy it was to spot. Damage means wrong data nobody sees, then lost data, then repeated data, then slow or stuck.
 
@@ -86,9 +123,14 @@ Put the findings that block going live first. Within each group, order by damage
 ## Not checked
 ```
 
-Fixing the code doesn't repair old rows, so list them separately and ask before changing them.
+One finding, filled in:
 
-Say when the order of fixes matters. Moving the cursor to the end before adding a unique key swaps lost records for repeated ones.
+> **Orders are lost when the job stops halfway.** `sync/orders.ts`, line 48 saves the cursor before line 61 writes the rows.
+> **Proof:** I threw an error between them on a copy. 120 orders were read and 0 saved, and the next run started after them.
+> **Damage:** 37 orders from 3 March are missing, all from the run that stopped at 02:06. Nobody was told.
+> **Fix, in this order:** clear the duplicates that are there, add a unique key on `source_id`, make the write update a row that exists instead of failing on it, then move the cursor after the write. In another order, the key can't be added, the rerun stops at the first row, or lost orders become doubled ones.
+
+Fixing the code doesn't repair old rows, so list them separately and ask before changing them.
 
 ## Choosing tools
 

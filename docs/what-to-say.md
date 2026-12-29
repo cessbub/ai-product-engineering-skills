@@ -68,6 +68,8 @@ Find your situation, and say the line next to it. Your own words work too. To as
 | Someone wants last week's numbers | "Show me last week's active users" | A checked number, one chart and a short report |
 | The AI gives bad answers | "Why does it keep getting this wrong?" | The causes, what to fix first, and tests so it stays fixed |
 | The AI is too slow or costs too much | "Can we use a smaller model?" | Setups compared by quality, cost and speed |
+| Orders are missing, and nobody knows why | "Some records never arrived" | Which ones, where they got lost, and how to repair it |
+| The server bill doubled | "Why is our cloud bill so high?" | What grew, since when, and the smallest fix |
 | An import ran twice, or lost rows | "Can I rerun this safely?" | Where data gets lost or doubled, with proof |
 | A pod won't start | "Why is this pod crashing?" | The cause with evidence, and a command for you to approve |
 | Someone is about to change the servers | "Is this Terraform plan safe to apply?" | What would be deleted, opened up or wasted |
@@ -80,6 +82,8 @@ Find your situation, and say the line next to it. Your own words work too. To as
 | It's time for the weekly update | "Write a status update for the client" | The news and the ask in the first line, ready for you to send |
 | You're going to be late | "How do I tell them we're late?" | An honest message with a new date and a choice for them |
 | Someone important wants the short version | "Explain this to their CEO" | The answer first, three reasons and one decision |
+| You took over halfway and nothing's written down | "I'm taking over this project" | What was promised, what's disputed, and one page to agree on |
+| They keep asking for small extras | "They want to add something" | What it does to the date and the cost, and a smaller version |
 | A decision has been stuck for weeks | "Who decides this?" | One page with a name, a date, the options and what happens if nobody chooses |
 | You want to find problems before they happen | "Run a pre-mortem" | The likeliest ways it fails, and what to change now |
 | You have an interview, or a case study to write | "Help me tell this as a STAR story" | Your story in your words, and the follow-up questions to expect |

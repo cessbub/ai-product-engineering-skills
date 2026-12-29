@@ -15,7 +15,7 @@ Use this for "set up this client project", "who's responsible for what", "who de
 
 ## 1. Start: agree on one page
 
-In the first week, write down and get a yes on:
+In the first week, write down and get a yes on these. `assets/agreement.template.md` has the page.
 
 - What should be different for the business when this is done, and how it'll be measured
 - What's included, and what isn't
@@ -26,9 +26,28 @@ In the first week, write down and get a yes on:
 
 Things said on calls count only once they're written and sent back to them.
 
+### If you take over midway
+
+Don't start new work yet. Spend the first days finding out what was promised:
+
+1. Collect promises from the contract, emails, messages, tickets and recordings. Ask each person on both sides, "What do you think you're getting, and when?"
+2. Put each in a list as agreed, disputed or unknown, with where you found it.
+3. See what's really there. Use `implementation-audit` for the product, and don't trust the status column.
+4. Show the client one page: what we found, what we suggest keeping, what has to be decided. Get a yes on it. That becomes the agreement.
+
+Say what you found without blaming whoever was there before. If money or a contract is disputed, it's for the people who signed it, so tell the user.
+
+### When they ask for something new
+
+Small extras are how projects slip. Each time, use `assets/change-request.template.md`: what they want to get done, what it does to the date and the cost, what could come out, and a smaller version. It takes ten minutes, and it's fine if the answer is yes.
+
+- Don't start it before the person who decides has said yes in writing.
+- Keep a list of them all, the refused ones too. After five small ones, look at the date again.
+- If something they ask for was already agreed, it isn't a change. Say so, and do it.
+
 ## 2. RACI: who does the work
 
-One row for each piece of work, one column for each person.
+One row for each piece of work, one column for each person. Call the first column "Work", so the script below can check it.
 
 | Letter | Means | Rule |
 |---|---|---|
@@ -95,20 +114,11 @@ For AI projects, make sure these get asked: the answers were wrong and nobody no
 
 ## 6. OODA: decide without enough information
 
-Observe, orient, decide, act. Go round quickly, and learn from each round.
+Observe, orient, decide, act, then go round again. In practice that's three habits:
 
-| Step | Ask |
-|---|---|
-| Observe | What do I know, what did I see myself, and what's only been said? |
-| Orient | What does it mean here? What would someone who disagrees say? What am I hoping is true? |
-| Decide | What's the smallest useful step, and can it be undone? |
-| Act | Do it, say what you expect to see, and set a time to look again |
-
-Orient is the step people skip. It's where old habits get in: "this is just like the last client".
-
-Match the care to the choice. If it's easy to undo, decide today with what you have. If it's hard to undo, such as deleting data, signing a contract or a public promise, find out more first, or ask the approver. Waiting is a decision too, so give it an end date.
-
-State what you're assuming and carry on: "I'm assuming the March export is complete. If it isn't, only the totals change."
+- Separate what you saw from what you were told and what you hope. The second step, orient, is the one people skip: "this is just like the last client".
+- Match the care to the choice. If it's easy to undo, decide today with what you have. If it isn't, such as deleting data, a contract or a public promise, find out more or ask the approver. Waiting is a decision too, so give it an end date.
+- State what you're assuming and carry on, with a time to look again: "I'm assuming the March export is complete. If it isn't, only the totals change. I'll know on Thursday."
 
 ## 7. Post-mortem: learn from what happened
 
@@ -122,6 +132,18 @@ After a project, a release or something that went wrong, within two weeks:
 Compare with the pre-mortem. What did you foresee and not act on?
 
 For something that broke in production, use `incident-response`, which has a root cause analysis and a template. If the client gets a version, `client-communication` helps with the wording.
+
+## 8. Close the project
+
+An unfinished ending costs you the good memory, and sometimes the last invoice.
+
+1. Go through the agreement line by line, with proof for each. `implementation-audit` helps.
+2. Ask the person who decides to accept it in writing. If they won't, get the list of what's missing, and agree which of it was included.
+3. Hand over the code, accounts, documents, the runbook and the list of known problems. Have someone on their side do one release and one restart while you watch.
+4. Move ownership of accounts and bills to them. Then remove your own access and keys, and tell them you did.
+5. Delete or return their data, copies on laptops and in test systems included, as the contract says.
+6. Say who they call from tomorrow, what's included and until when.
+7. Agree on a date to check the number this was built to change.
 
 ## Every week
 

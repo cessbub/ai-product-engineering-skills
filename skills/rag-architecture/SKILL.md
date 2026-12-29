@@ -110,11 +110,27 @@ For the answers, ask three separate questions. Together they're known as the RAG
 
 | Question | Name | Check it with | If it fails |
 |---|---|---|---|
-| Were the passages about the question? | Context relevance | The script above, or a judge for each passage | Search, splitting, or too many passages |
+| Were the passages about the question? | Context relevance | A judge for each passage. The script above answers a different question: did every passage that was needed arrive? | Search, splitting, or too many passages |
 | Is every claim in the answer supported by them? | Groundedness | Split the answer into claims, and look for each one. Code checks the quotes, a judge checks the rest. | The prompt, or the model filling gaps from memory |
 | Does the answer deal with what was asked? | Answer relevance | A judge that sees the question and the answer | The prompt, or a question that needed two passages |
 
 Keep the three scores apart, because each points to a different repair. The triad needs no right answers, so it also works on live questions. That's its limit too. An answer can be on topic and faithful to an out-of-date policy, and pass all three. Your questions with known answers catch that.
+
+### Agree on the pass marks before you look at the scores
+
+Someone who owns the answers sets these. Without them, "good enough" drifts to whatever you have on launch day. A starting point to argue about:
+
+| Check, on questions nobody tuned on | Everyday questions | When a wrong answer hurts someone |
+|---|---|---|
+| Someone got a passage they may not see | 0, always | 0, always |
+| Every needed passage arrived | 9 in 10 | 19 in 20 |
+| Every claim is supported by a passage | 19 in 20 | Every one, or a person checks it first |
+| Said "I don't know" when the documents don't cover it | 9 in 10 | 19 in 20 |
+| Used the version that's in force | Every time | Every time |
+
+With 40 questions, 38 right could really be anywhere from about 83% to 99%, so don't call 95% proven. Forty questions are enough to start building. Before you go live, have about 40 in the test half for the kind that matters most, and at least 10 for each other kind. With 3 of a kind, one miss is a third. Write the number of questions next to every score.
+
+If it misses a mark, cut what it covers before you lower the mark. A bot that answers only holiday questions, and says so, can go live while the rest is fixed.
 
 If the project uses a stand-in for the model, test only the search and the rules around it, and say that answers are untested.
 

@@ -15,9 +15,12 @@ One JSON object per line:
 |---|---|
 | `truth` | The label a person agreed on |
 | `predicted` | What the feature said. Use `null` when it gave no answer or a label that doesn't exist. |
+| `added` | Optional. `true` for a case you added on purpose, such as an extra rare one. It counts for recall, and is left out of precision and accuracy, because those depend on the natural mix. |
 | `score` | Optional, from 0 to 1. How strongly it believes in the label you pass to `--positive`, and not in whichever label it chose. |
 
 A baseline file has the same format and the same ids.
+
+To record several runs, repeat the id with a new `predicted`. The script then uses the least good answer: if any run got it wrong, the case is wrong. It lists the cases that changed between runs, because an answer that depends on the day needs work even when it's usually right.
 
 ## An example by hand
 

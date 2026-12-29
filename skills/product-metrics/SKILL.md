@@ -104,6 +104,38 @@ Get today's value before anything ships. Without it nobody can say later whether
 
 Every number people are rewarded for gets gamed, often without meaning to. That's what the warning number is for: speed next to errors, sign-ups next to people still there a month later.
 
+Save them to `docs/product/metrics.md`, or where the project keeps its docs, so `metric-report` can use the same definitions.
+
+## 7. Make it measurable
+
+A metric is a wish until something records it. For each one, list the events it needs:
+
+| Event | Fires when | Details sent with it | Sent from | Feeds |
+|---|---|---|---|---|
+| [thing_happened] | [the exact moment] | [IDs and versions] | [app or server] | [which metric] |
+
+- Name events the same way every time, such as thing then past verb: `invoice_approved`.
+- Fire on what really happened and not on the tap. If the server has to agree, send it from the server.
+- Give each event the ID of the thing, so one sent twice is counted once.
+- Send no names, messages or amounts, unless the metric can't work without them.
+- Look at the database first. If it already holds the answer, such as orders by day, you may not need an event at all.
+
+Test each event on the test version before launch: do it once, do it twice, fail halfway, go offline. Then compare the events with the real records. They'll rarely match exactly, so decide how far apart is fine, and find the reason for more.
+
+If nothing is recorded yet and the launch is close, take the main metric and its warning number only. Two that work beat ten that are half there.
+
+`references/worked-example.md` goes from a decision to metrics, events, a test and a verdict.
+
+## 8. Judge a launch
+
+Write this down before launch, because afterwards everyone finds a number that went up:
+
+- The date you'll look, and the smallest number of people or uses that counts. For a share, 100 gives you the answer within about 10 points, and 400 within about 5. Pick the size where that wouldn't change your decision. Under it, report what happened and talk to people, and give no verdict.
+- The line for keep, for change and for stop.
+- What you'd see if the warning number got worse.
+
+Compare with today's value, or with people who didn't get it. If a holiday, a sale or a price change happened at the same time, say so. For a real test with two groups, work out the size you need before you start.
+
 Collect only what these numbers need. Tracking everything people do has a privacy cost, so check with `pii-and-cost-check`.
 
 ## What to tell the user

@@ -23,7 +23,15 @@ kubectl config get-contexts
 
 Pass `--context` and `--namespace` on every command. Don't switch the current context, because it changes what every other terminal does. If you can't tell which cluster is production, ask, and treat it as production until you know.
 
-Find out how changes are made here. If Argo CD, Flux or Helm owns the service, a change made by hand will be undone or will drift. Fix it in git.
+Find out how changes are made here. The labels and annotations on the deployment usually say:
+
+| You see | Owned by |
+|---|---|
+| `argocd.argoproj.io/` something | Argo CD |
+| `kustomize.toolkit.fluxcd.io/` or `helm.toolkit.fluxcd.io/` | Flux |
+| `app.kubernetes.io/managed-by: Helm`, and it's in `helm list` | Helm |
+| None of these | Probably by hand or by a pipeline. Ask. |
+ If Argo CD, Flux or Helm owns the service, a change made by hand will be undone or will drift. Fix it in git.
 
 ## 2. Look, from wide to narrow
 
@@ -33,7 +41,9 @@ These only read, so run them without asking:
 2. `describe pod NAME`: the reason, the last state, and the events at the bottom.
 3. `logs NAME --previous`: what the crashed one said. Without `--previous` you see the new one.
 4. `get events --sort-by=.lastTimestamp`: what happened around then.
-5. `rollout history deployment/NAME`: what changed, and when.
+5. `get rs --sort-by=.metadata.creationTimestamp`: when each version arrived. `rollout history deployment/NAME --revision=N` shows what's in one.
+
+If a pod has several containers, name the one you mean with `-c`, or you may read the wrong log. When it's stuck in `Init`, look at the init containers' logs the same way.
 
 Don't print secrets. `get secret -o yaml` shows them in an encoding anyone can read, so check only that the keys exist. Logs can hold personal data, so quote only the lines you need.
 
@@ -57,10 +67,29 @@ Say which evidence points to the cause. If two causes fit, name the check that s
 For every change, show the user four things and wait for a yes: the full command with its context and namespace, what will happen to people using it, how you'll know it worked, and how to undo it.
 
 - Preview first with `kubectl diff` or `--dry-run=server`.
-- Prefer going back to a version that worked to editing live.
+- Prefer going back to a version that worked to editing live. The next part says how.
 - Before a restart, save the logs and the description. A restart destroys the evidence.
+- Before you scale, run `get hpa`. If an autoscaler owns the number, it undoes yours, so change its lowest and highest instead.
 - Scaling needs a look at what's behind it. More copies can use up the database's connections.
 - Change several services one at a time, listed by name.
+
+### Go back a version
+
+First ask whether the release changed the database, and whether the old version can run on it as it is now. If a column it needs is gone, going back breaks it in a second way. Then say so, and suggest fixing forward or restoring with whoever owns the data.
+
+How depends on who owns the service:
+
+| Owned by | Go back with | Watch out for |
+|---|---|---|
+| Nobody, a plain Deployment | `kubectl rollout history`, then `kubectl rollout undo deployment/NAME --to-revision=N` | Settings and secrets don't go back with it |
+| Helm | `helm history NAME`, then `helm rollback NAME N` | Migrations that ran as hooks aren't undone |
+| Argo CD or Flux | Revert the commit in git, and let it sync | With self-heal on, Argo CD puts a change by hand back within minutes. Without it, the change stays until the next sync and then disappears. Argo CD refuses its own rollback while automatic sync is on. |
+
+### When a change by hand is fine
+
+Only when all of these are true: people are being hurt now, git would take too long, and the person who owns the cluster said yes. Pause automatic sync for that one app if there is any, make the change, write down what and when, and put the same change in git the same day. Then turn sync back on and check that nothing jumps. If you can't say who'll do that last part, don't start.
+
+`references/worked-example.md` follows a bad release from the first message to the way back.
 
 Don't delete namespaces, volumes or claims, and don't drain nodes or force-delete pods, as part of fixing something. Those lose data or move other people's work. If one is truly needed, say what's lost and let the person who owns the cluster run it.
 

@@ -14,6 +14,19 @@ Start with the first column. Move right only when the test questions show the pr
 | Storage | The database you already have, if it supports vectors | A separate vector database | Measured speed or size problems |
 | Freshness | Rebuild on a schedule | Update when a document changes | Answers are out of date for too long |
 
+### Sizes to start from
+
+These are places to start measuring, and not targets:
+
+| Setting | Start with | Change it when |
+|---|---|---|
+| Passage size | 200 to 500 words, never cutting a table or a numbered step | Answers miss what was just before or after: larger, or send the section around it. The right passage is found and buried in other topics: smaller. |
+| Overlap | None if you split at headings. One or two sentences if you have to cut long text. | A sentence and its condition end up apart |
+| Passages sent | 5 to 8 | Lists and two-part questions fail: more. Answers mix topics: fewer. |
+| Candidates before a reranker | 30 to 50 | The needed passage isn't among them |
+
+Change one at a time and run the questions again. Scans need their text read first. `document-extraction` has a part on that.
+
 Each addition costs time and money on every question and is one more thing to break. Keep it only if it helps on the test half.
 
 ## Merging meaning and keywords

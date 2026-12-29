@@ -20,8 +20,23 @@ export type FieldRule = {
   labels?: string[];
   /** Allow the same label to appear with different values, as in a table. */
   repeats?: boolean;
+  /** The field is a list of lines, such as the items on an invoice. Without this, a list goes to a person. */
+  rows?: RowsRule;
   /** Your own test, run on top of the others. Return a reason, or null when the field is fine. */
   check?: (field: Field, source: string) => string | null;
+};
+
+/** One line of a table. `quote` is the whole printed line. Amounts can be a number or the printed text. */
+export type Row = { quote: string | null; [column: string]: unknown };
+
+export type RowsRule = {
+  /** The column with the amount of the line. */
+  amount: string;
+  /** Columns for quantity and price of one, when both are printed. */
+  quantity?: string;
+  price?: string;
+  /** What the lines should add up to, such as the subtotal. It's the only check that notices a missing line. */
+  total?: number | null;
 };
 
 export type Issue = { field: string; reason: string };
@@ -238,8 +253,42 @@ function checkField(field: Field, rule: FieldRule, source: string): string[] {
   return reasons;
 }
 
+const money = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : typeof v === "string" ? readMoney(v) : null);
+
+/** Checks every line of a table against the page, and what they add up to. */
+function checkRows(rows: unknown[], rule: RowsRule, source: string): string[] {
+  const reasons: string[] = [];
+  const used = new Set<number>();
+  let sum = 0;
+  let whole = true;
+  rows.forEach((item, i) => {
+    const say = (reason: string) => reasons.push(`line ${i + 1}: ${reason}`);
+    const row = (typeof item === "object" && item !== null && !Array.isArray(item) ? item : {}) as Record<string, unknown>;
+    const amount = money(row[rule.amount]);
+    if (amount === null) whole = false;
+    else sum += amount;
+    const quote = row.quote;
+    if (typeof quote !== "string" || !quote.trim()) return say("has no quote");
+    const places = findWhole(source, quote);
+    if (!places.length) return say("its quote is not in the document");
+    const place = places.find((p) => !used.has(p.start));
+    if (!place) return say("another line already uses this part of the page");
+    used.add(place.start);
+    if (/\b(sub-?\s?total|total|(carried|brought) forward)\b/i.test(quote)) say("looks like a total and not an item");
+    if (amount === null) return say("has no amount that can be read");
+    if (!findValue(amount, quote).length) say("its amount is not in its quote");
+    const [quantity, price] = [rule.quantity, rule.price].map((c) => (c ? money(row[c]) : null));
+    if (quantity !== null && price !== null && Math.abs(quantity * price - amount) > 0.011) say(`${quantity} times ${price} isn't ${amount}`);
+  });
+  if (rule.total === null) reasons.push("there's no total to compare the lines with");
+  else if (rule.total !== undefined && whole && Math.abs(sum - rule.total) > 0.011) {
+    reasons.push(`the lines add up to ${sum.toFixed(2)}, and not ${rule.total.toFixed(2)}`);
+  }
+  return reasons;
+}
+
 export function verify(
-  fields: Record<string, Field>,
+  fields: Record<string, Field | Row[]>,
   source: string,
   rules: Record<string, FieldRule> = {},
 ): Result {
@@ -257,6 +306,16 @@ export function verify(
     const rule = rules[name] ?? {};
     if (typeof field !== "object" || field === null) {
       add(name, "missing from the output");
+      continue;
+    }
+    if (rule.rows || Array.isArray(field)) {
+      if (!Array.isArray(field)) add(name, "should be a list of lines");
+      else if (!rule.rows) add(name, "is a list, so its lines weren't checked. Add a rows rule");
+      else checkRows(field, rule.rows, source).forEach((r) => add(name, r));
+      continue;
+    }
+    if (!Object.hasOwn(field, "value")) {
+      add(name, "has no value, not even null");
       continue;
     }
     const reasons = checkField(field, rule, source);

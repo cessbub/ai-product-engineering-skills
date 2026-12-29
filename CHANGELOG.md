@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.18.0, December 29, 2026
+
+Eleven skills got the examples, rules and formats that fresh readers had to guess at.
+
+- `product-metrics` turns a metric into recorded events, and says how to judge a launch. `ml-project` starts by saying exactly what's predicted, and has a cut-off step and a report. `market-analysis` has an evidence log, a fair way to compare prices, and a rule for the decision.
+- `client-engagement` covers taking over midway, change requests and closing, with templates. The OODA part is shorter.
+- `kubernetes-ops` says how to go back safely for each kind of setup. `infrastructure-review` previews CloudFormation, Helm and Docker too, and traces a bill that went up.
+- `document-extraction` covers scans and line items. `rag-architecture` has pass marks and sizes to start from. `pipeline-review` traces missing records, and says what to check before a rerun. `ci-pipeline` has a full GitHub release, a way back and an eval gate.
+- The invoice checker checks each line and what the lines add up to. Before this, a list of lines passed without being checked.
+- `classify_report.py` accepts several runs and cases added on purpose, lists what got worse, and shows the top few. `score_fields.py` scores the rows of a table, reads decimal commas and notices invented fields. `delivery_metrics.py` counts a whole period, quiet days included.
+- A second fresh reader found 25 mistakes in this round, which are fixed.
+
 ## 0.17.4, December 29, 2026
 
 - The README has a section on contributing.

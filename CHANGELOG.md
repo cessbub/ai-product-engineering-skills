@@ -2,8 +2,8 @@
 
 ## 0.18.1, December 29, 2026
 
-- The README is rewritten in simpler words, and explains the terms it uses.
-- It says earlier and more plainly what the skills add to plain Claude, and what they don't.
+- The README is rewritten in simpler words, talks to you, and explains the terms it uses.
+- It says earlier and more plainly what the skills add to plain Claude, and when plain Claude is enough.
 - A "Start here" list gives a command for each common situation. Each role's skills and steps are on the personas page.
 
 ## 0.18.0, December 29, 2026

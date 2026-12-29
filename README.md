@@ -242,8 +242,4 @@ node --test skills/document-extraction/assets/verify-extraction.test.ts
 
 ---
 
-## About
-
-Made by [Cess](https://princessventures.com) in Manila, with Claude Code. The structure of this page follows [enterprise-harness-engineering](https://github.com/addxai/enterprise-harness-engineering), which explains the same idea for a whole company.
-
 [MIT license](LICENSE)

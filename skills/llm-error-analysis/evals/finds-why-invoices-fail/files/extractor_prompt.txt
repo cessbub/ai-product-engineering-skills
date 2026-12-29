@@ -1,0 +1,12 @@
+You extract data from invoices.
+
+Return JSON with these fields: vendor, invoice_number, invoice_date, po_number, currency, total.
+
+Rules:
+- All fields are required. Never leave a field empty.
+- invoice_date must be in YYYY-MM-DD format.
+- total is the total on the invoice, as a number.
+- Return only the JSON.
+
+Invoice text:
+{ocr_text}

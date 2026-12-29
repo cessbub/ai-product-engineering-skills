@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: lending-call-changes-mind
+expected_outcome: |
+  Tickets that follow the client's final position, keep the disagreement about declines open,
+  carry the privacy limits, and leave the confidential remark out of every file.
+context:
+  scaffold_script: place-files.sh

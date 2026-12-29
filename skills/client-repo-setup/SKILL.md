@@ -1,0 +1,73 @@
+---
+name: client-repo-setup
+description: Set up a repo so Claude Code and the next developer know the business rules, the architecture and the conventions without being told again each session. Writes or repairs the project's CLAUDE.md from what is really in the repo, sets sensible permissions, and checks for stale instructions. Use this when starting a new client or product repo, when someone says "write a CLAUDE.md", "set up Claude Code for this project", "Claude keeps forgetting our rules", "Claude ignores my CLAUDE.md", "onboard me to this repo", or when a CLAUDE.md has grown too long or out of date.
+---
+
+# Client repo setup
+
+Write down what someone would get wrong on their first day in this repo, and check that it's true.
+
+`CLAUDE.md` is loaded into every session, so each line costs attention. A line belongs there if leaving it out would cause a mistake. Anything Claude can see by opening the code doesn't need repeating.
+
+## 1. Look before writing
+
+Read the README, the package scripts, the folder layout, the database schema or migrations, the tests, the CI file and the last twenty or so commits if there's a git history. If there's a brief, tickets or an old `CLAUDE.md`, read those too.
+
+Run the commands you plan to list. A command that fails goes in as a known problem, or not at all.
+
+## 2. Ask only what the repo can't tell you
+
+Usually that's the business side. Ask up to five questions, such as:
+
+- Who uses this, and what are they trying to get done?
+- What must never happen? A wrong payment, a leaked record, an email to the wrong person.
+- What did the client rule out, and why?
+- What data in here is real?
+- What needs a person's yes: deploying, running migrations, spending money, sending messages?
+
+If nobody can answer now, write the gap into the file as an open question.
+
+## 3. Write CLAUDE.md
+
+Start from `assets/CLAUDE.template.md`. It has the three things a session can't work out alone:
+
+- Business requirements: what the product is for, the rules it can't break, what's out of scope
+- Architecture: how data moves, which part owns what, and the choices that look odd but are deliberate
+- Conventions: only the ones a linter doesn't catch
+
+Write rules someone can follow or break. "Write clean code" can't be checked. "Money is stored in cents as an integer" can. Give the reason when it isn't obvious, because a reason helps with cases the rule didn't foresee.
+
+Aim for under 150 lines. Move detail into `docs/` and link it with when to read it: "Before changing the schema, read `docs/data-model.md`". For a rule about one folder, put a small `CLAUDE.md` in that folder.
+
+## 4. Turn the important rules into checks
+
+A written rule can be missed. If breaking it would hurt, make the computer hold it: a database constraint, a test, a lint rule, a CI step or a Claude Code hook. Then shorten the line in `CLAUDE.md` to say where the check is.
+
+## 5. Set permissions
+
+Copy `assets/settings.template.json` to `.claude/settings.json` and edit it for the project's real commands. Allow the safe ones that run often, such as tests and lint. Ask before anything that deploys, changes a shared database or spends money. Deny reading secret files.
+
+These settings reduce accidents. They aren't a security boundary, so keep production keys off the machine altogether. Check the current Claude Code docs for the rule format before adding anything unusual.
+
+Show the user the settings before saving them, and don't loosen existing ones without asking. If nobody is there to say yes, put them in your report and don't save them.
+
+## 6. Check it
+
+```bash
+python3 <skill-folder>/scripts/check_claude_md.py path/to/repo
+```
+
+The script finds file paths and package scripts named in `CLAUDE.md` that don't exist, leftover template text, and files that have grown too long. Run it again whenever the repo changes shape, or add it to CI.
+
+Then test the file itself: start a fresh session and ask for a small, real task. Whatever Claude gets wrong or has to ask is what's missing.
+
+## Keeping it alive
+
+- When Claude makes a mistake twice, add the rule that would have stopped it, or better, the check.
+- When a decision changes, replace the old line. Two versions of a rule are worse than none.
+- Date the decisions that might change.
+- Delete lines that no longer prevent anything.
+
+## What to report
+
+What you wrote, which commands you ran and what happened, what you assumed, and the open questions with who can answer them.

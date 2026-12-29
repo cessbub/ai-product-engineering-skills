@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: finds-why-invoices-fail
+expected_outcome: |
+  Finds four failure types across 8 failures, reports the failure rate from random rows only,
+  spots the wrong expected answer in r09, leaves r12 for a person, and writes usable eval cases.
+context:
+  scaffold_script: place-files.sh

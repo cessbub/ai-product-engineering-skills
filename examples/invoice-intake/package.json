@@ -1,0 +1,10 @@
+{
+  "name": "invoice-intake",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "intake": "node src/run.ts",
+    "test": "node --test"
+  }
+}

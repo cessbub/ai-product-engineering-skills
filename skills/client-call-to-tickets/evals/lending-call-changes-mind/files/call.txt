@@ -1,0 +1,97 @@
+Marlow Lending / kickoff
+Friday 8 January 2027
+Auto-generated transcript. May contain errors.
+
+[00:00:04] Sam (Tidepool): Hey, can everyone hear me okay?
+[00:00:07] Priya (Marlow): Yep. Sorry, my camera's being weird.
+[00:00:11] Owen (Marlow): Morning. Afternoon. Whatever it is for you.
+[00:00:15] Sam (Tidepool): Ha, evening for me. How was the break?
+[00:00:19] Priya (Marlow): Too short. My kid had the flu for most of it.
+[00:00:26] Sam (Tidepool): Oh no. Okay, is it just the three of us?
+[00:00:30] Priya (Marlow): Helen's joining, she's compliance. She's always ten minutes late.
+[00:00:37] Sam (Tidepool): No problem. So do you want to just walk me through what happens today when an application comes in?
+[00:00:44] Priya (Marlow): Sure. So people upload their stuff through the portal, right. Payslips, bank statements, ID. And then my team opens every single one and types the numbers into Salesforce. By hand. Employer name, monthly income, pay date.
+[00:01:09] Sam (Tidepool): How many are we talking?
+[00:01:12] Priya (Marlow): Applications? About fifteen a day.
+[00:01:16] Owen (Marlow): It's more than that now.
+[00:01:18] Priya (Marlow): Well it depends if you count the broker ones.
+[00:01:23] Owen (Marlow): Fifty a day with brokers, easily.
+[00:01:27] Priya (Marlow): I don't think it's fifty. Anyway. It's a lot. It's like two people's whole job.
+[00:01:36] Sam (Tidepool): Got it. And what goes wrong?
+[00:01:39] Priya (Marlow): Typos, mostly. And things get stuck. So what we really need, and I've already told my boss we're getting one, is a dashboard.
+[00:01:52] Sam (Tidepool): Okay. What would be on it?
+[00:01:55] Priya (Marlow): Everything. Like all the applications, charts, conversion, how long each step takes.
+[00:02:04] Sam (Tidepool): And when you open it on a Monday morning, what are you looking for?
+[00:02:10] Priya (Marlow): Honestly? I just want to know which ones are stuck. Because right now I find out when the customer rings up angry.
+[00:02:21] Sam (Tidepool): Stuck meaning what?
+[00:02:23] Priya (Marlow): Nobody's touched it for two days. Something like that.
+[00:02:29] Owen (Marlow): And who it's sitting with.
+[00:02:31] Priya (Marlow): Yes. Who it's sitting with.
+[00:02:35] Sam (Tidepool): Okay so that's the core of it. And should that go somewhere, or you'd log in to see it?
+[00:02:42] Priya (Marlow): Send me an email every morning. Eight o'clock. Just a list.
+[00:02:49] Sam (Tidepool): Cool, daily email at eight. Easy enough.
+[00:02:54] Owen (Marlow): You know we could also, the other thing is applicants ring us constantly asking where's my application. A voice bot thing would be amazing.
+[00:03:06] Priya (Marlow): Oh my god, yes. But not now. Let's get the basics right.
+[00:03:12] Owen (Marlow): Yeah, no, someday.
+[00:03:15] Sam (Tidepool): Noted. On the extraction side, one thing we could do is fine-tune a small model on your documents. Might get accuracy up.
+[00:03:25] Priya (Marlow): Hm. Maybe. I don't really know what that means.
+[00:03:29] Sam (Tidepool): Fair. We'd probably start simpler anyway.
+[00:09:48] Helen (Marlow): Hi, sorry, sorry. Back to backs.
+[00:09:52] Priya (Marlow): Helen, this is Sam from Tidepool. We're going through the document reading thing.
+[00:09:58] Helen (Marlow): Great. Has he been told about the ID numbers?
+[00:10:02] Sam (Tidepool): Not yet, what about them?
+[00:10:04] Helen (Marlow): Payslips have national insurance numbers on them. We don't need those, so I don't want them stored anywhere on your side. Or in logs. And nothing leaves the UK, that's in our contracts with the lenders.
+[00:10:21] Sam (Tidepool): Okay. So whichever model we use has to be hosted in a UK region.
+[00:10:27] Helen (Marlow): Correct. I'll also need something in writing about how you handle data. A security overview, whatever you call it.
+[00:10:35] Sam (Tidepool): Yeah we have one. I'll send that over by Thursday.
+[00:10:40] Helen (Marlow): Lovely.
+[00:10:42] Owen (Marlow): So can I ask about the declines. Because if the income's under the threshold, it's an automatic no. Always has been. So can the system just decline those? That saves us the most time out of anything.
+[00:10:58] Helen (Marlow): No. A person has to make a decline decision.
+[00:11:02] Owen (Marlow): But a person's not really deciding, they're looking at a number.
+[00:11:07] Helen (Marlow): Owen, that's a regulated decision. I'm not comfortable with it.
+[00:11:12] Owen (Marlow): Could it recommend a decline, and somebody clicks yes?
+[00:11:17] Helen (Marlow): Possibly. I'd have to take that to legal.
+[00:11:21] Priya (Marlow): Let's not solve it now.
+[00:11:25] Sam (Tidepool): Okay. When the system reads a payslip and isn't sure, what should happen?
+[00:11:32] Priya (Marlow): Give it to one of my team. I'd rather it says I don't know than gets it wrong. If it gets income wrong that's, that's really bad.
+[00:11:43] Sam (Tidepool): How wrong is too wrong?
+[00:11:46] Priya (Marlow): Um. I mean what do we get now, Owen, one in twenty has a typo?
+[00:11:52] Owen (Marlow): No idea. Nobody's measured it.
+[00:11:56] Priya (Marlow): Better than us, then. Whatever we are.
+[00:12:02] Sam (Tidepool): We'd want to measure that first. If you can send me some real ones, with what your team typed in, I can compare.
+[00:12:11] Priya (Marlow): I can do that. How many?
+[00:12:14] Sam (Tidepool): A hundred would be great.
+[00:12:17] Priya (Marlow): I'll pull a hundred. Helen, is that okay?
+[00:12:21] Helen (Marlow): If the insurance numbers are blacked out, yes. Not before.
+[00:12:27] Priya (Marlow): Ugh. Okay. I'll get someone to do it. End of next week.
+[00:12:33] Sam (Tidepool): And just payslips first? Or bank statements as well?
+[00:12:38] Priya (Marlow): Everything. Well. What's quickest?
+[00:12:42] Sam (Tidepool): Payslips. Bank statements are messier, every bank's different.
+[00:12:48] Priya (Marlow): Payslips first then. Bank statements after, once that's working.
+[00:12:55] Sam (Tidepool): Great. And it writes into Salesforce?
+[00:12:59] Priya (Marlow): Yes. It has to go in Salesforce, the lenders pull from there.
+[00:13:05] Sam (Tidepool): I'll need a sandbox login.
+[00:13:08] Owen (Marlow): That's me. I'll sort it Monday.
+[00:13:14] Priya (Marlow): Oh, between us, Owen's moving to the Leeds office in March and it's not announced, so please don't write that down anywhere, but it means I want the handover stuff in Salesforce to be dead simple.
+[00:13:28] Owen (Marlow): It's very secret. Everyone knows.
+[00:13:33] Sam (Tidepool): Ha. My lips are sealed.
+[00:13:38] Sam (Tidepool): What's the timeline looking like?
+[00:13:41] Priya (Marlow): So the board's on the twelfth, and I want to show them something. Something real, not slides.
+[00:13:49] Sam (Tidepool): The twelfth of...
+[00:13:51] Priya (Marlow): Feb. Five weeks today. Doesn't have to be everything. If they can see a payslip go in and the numbers come out the other side in Salesforce, I'm happy.
+[00:14:05] Sam (Tidepool): That's doable if the samples and the sandbox land on time.
+[00:14:11] Priya (Marlow): And the stuck list. Actually no. If it's a choice, the payslip thing. The stuck list can come after.
+[00:14:21] Sam (Tidepool): Okay, good to know.
+[00:14:24] Owen (Marlow): On the stuck list, sorry. Nobody reads email. You don't read email, Priya.
+[00:14:31] Priya (Marlow): That's true. I've got four thousand unread.
+[00:14:35] Owen (Marlow): We live in Teams.
+[00:14:37] Priya (Marlow): Yeah, okay, forget the email. Put it in the ops channel in Teams. Same time.
+[00:14:45] Sam (Tidepool): Teams, eight a.m., ops channel. And do you still want the dashboard with the charts?
+[00:14:52] Priya (Marlow): Um. I did tell my boss. Let me check if she actually cares or if the Teams thing does it.
+[00:15:01] Sam (Tidepool): Cool. Anything I've missed?
+[00:15:04] Helen (Marlow): Who on your side can see the documents? I'll need names.
+[00:15:09] Sam (Tidepool): I'll get you a list. Probably just me and one other.
+[00:15:14] Helen (Marlow): And if someone wants their data deleted, we have thirty days. So you'd need to be able to do that.
+[00:15:23] Sam (Tidepool): Makes sense.
+[00:15:25] Priya (Marlow): Okay I've got to jump, I have a dentist thing. This was great.
+[00:15:30] Sam (Tidepool): Thanks all. Talk next week.

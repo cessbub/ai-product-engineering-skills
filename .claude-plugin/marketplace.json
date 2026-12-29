@@ -1,0 +1,13 @@
+{
+  "name": "ai-product-engineering-skills",
+  "description": "Skills for taking an AI product from a client conversation to production.",
+  "owner": { "name": "Cess", "url": "https://princessventures.com" },
+  "plugins": [
+    {
+      "name": "ai-product-engineering-skills",
+      "source": "./",
+      "description": "Seven skills across five areas of product engineering.",
+      "category": "development"
+    }
+  ]
+}

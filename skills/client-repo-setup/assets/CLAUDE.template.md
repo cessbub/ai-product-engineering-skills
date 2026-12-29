@@ -1,0 +1,52 @@
+# [Project name]
+
+[One or two sentences: what it does and who uses it.]
+
+## Business requirements
+
+- Goal: [what the user or client is trying to get done]
+- Must never happen: [the mistake that would really hurt, and what stops it]
+- Out of scope: [what was ruled out, and why]
+- Real data: [what in this project is real, and where it may and may not go]
+
+## Architecture
+
+[Three to six lines on how data moves, from what starts it to where it ends up.]
+
+| Part | Job | Where |
+|---|---|---|
+| [name] | [what it owns] | `[path]` |
+
+Deliberate choices that can look like mistakes:
+
+- [Choice, the reason, and the date]
+
+## Commands
+
+```bash
+[command]   # [what it does]
+```
+
+## Conventions
+
+- [A rule the linter doesn't catch, with the reason if it isn't obvious]
+
+## Ask first
+
+- [Deploying, migrations on shared databases, sending messages, spending money]
+
+## Done means
+
+- [The checks that must pass, and what to report]
+
+## Known problems
+
+- [What's broken, how to see it, and the date. Delete the line when it's fixed.]
+
+## Read when needed
+
+- Before [kind of change], read `[docs/file.md]`
+
+## Open questions
+
+- [Question, and who can answer it]

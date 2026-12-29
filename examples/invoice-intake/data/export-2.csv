@@ -1,0 +1,4 @@
+id,supplier_code,updated_at,total_amount,file
+1002,OAKL,2026-11-02T10:15,910.50,1002b.txt
+1004,BRID,2026-11-02T10:20,445.00,1004.txt
+1005,FERN,2026-11-02T09:05,75.00,1005.txt

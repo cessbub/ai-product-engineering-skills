@@ -73,18 +73,18 @@ An AI product engineer takes an idea from the first client conversation to somet
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/agents-dark.svg">
-  <img src="assets/agents-light.svg" width="100%" alt="How each agent helps build an AI product, in five stages. Decide: discovery lead, product researcher and product designer. Prototype: tech lead and AI engineer. Harden: data engineer, software engineer and security checker. Then the independent reviewer says whether it's ready. Run: reliability engineer and support engineer. Learn: data analyst and AI engineer. What you learn leads back to Decide. The project lead keeps track through every stage.">
+  <img src="assets/agents-light.svg" width="100%" alt="How each agent helps build an AI product, in six stages. Plan: discovery lead and product researcher. Design: product designer and tech lead. Build: AI engineer, data engineer and software engineer. Test: product designer, security checker and the independent reviewer, who can send it back to Build. Deploy: software engineer and reliability engineer. Maintain: support engineer, data analyst and AI engineer. What you learn leads back to Plan. The project lead keeps track through every stage.">
 </picture>
 
-| What the job asks of you | Who helps | For example |
-| --- | --- | --- |
-| **Work out what to build**, and question what people ask for | Discovery lead, product researcher, product designer | The client asks for a chatbot. The real problem is that nobody can see where an order is. |
-| **Prototype fast** with an LLM | Tech lead, AI engineer | A first version reads 20 real invoices, and you know which ones it gets wrong. |
-| **Do the data work**: bring it in, shape it, move it | Data engineer, tech lead | The nightly import can run twice without doubling an order. |
-| **Make the demo safe to run** | Software engineer, independent reviewer | It has tests, a way back, and a yes from someone who didn't build it. |
-| **Own security, reliability and cost** | Security and privacy checker, reliability engineer | No customer can open another customer's file, and you know what each document costs. |
-| **Measure real use**, then improve | Data analyst, AI engineer, support engineer | Half the people stop at the upload step, so that's what you fix next. |
-| **Be the person clients talk to**, and write things down | Project lead, discovery lead, tech lead | You tell the client about a delay the same day, with a new date and what you need from them. |
+| Stage | What happens | Who helps | For example |
+| --- | --- | --- | --- |
+| **1. Plan** | Find the real problem, and choose what's worth building | Discovery lead, product researcher | The client asks for a chatbot. The real problem is that nobody can see where an order is. |
+| **2. Design** | Agree on what it does and how it works, before any code | Product designer, tech lead | Everyone has the same stories, and you know what happens when the AI is wrong. |
+| **3. Build** | Make the smallest version that works with real examples | AI engineer, data engineer, software engineer | It reads 20 real invoices, and you know which ones it gets wrong. |
+| **4. Test** | Try to prove it isn't ready | Product designer, security and privacy checker, independent reviewer | A real person gets stuck at the upload step, and no customer can open another customer's file. |
+| **5. Deploy** | Release it to a few people first, with a way back | Software engineer, reliability engineer | Ten people use it for a week, and going back takes one step. |
+| **6. Maintain** | Keep it working, and learn from how people really use it | Support engineer, data analyst, AI engineer | Half the people stop at one step, so that's what you fix next. |
+| **All stages** | Keep promises, and keep the client informed | Project lead | You tell the client about a delay the same day, with a new date. |
 
 You still talk to the client, make the decisions and say yes before anything goes out. A hardware engineer joins if the product runs on a device.
 

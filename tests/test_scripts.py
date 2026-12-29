@@ -90,6 +90,12 @@ class SkillFiles(unittest.TestCase):
             used |= set(skills)
         self.assertEqual(used, {p.name for p in SKILLS.iterdir() if p.is_dir()})
 
+    def test_the_artifact_registry_lists_every_skill_once(self):
+        text = (SKILLS / "product-engineering-workflow/references/artifact-registry.md").read_text(encoding="utf-8")
+        listed = re.findall(r"^\| `([\w-]+)` \|", text, re.M)
+        self.assertEqual(sorted(listed), sorted(p.name for p in SKILLS.iterdir() if p.is_dir()))
+        self.assertIn(f"covers all {len(listed)} skills", (ROOT / "README.md").read_text(encoding="utf-8"))
+
     def test_reviewer_cannot_use_the_editing_tools(self):
         head = (ROOT / "agents/independent-reviewer.md").read_text(encoding="utf-8").split("---")[1]
         tools = re.search(r"\ntools: (.+)\n", head)[1].split(", ")
@@ -723,6 +729,79 @@ class CheckRaid(ScriptTest):
     def test_a_missing_column_is_named_and_does_not_crash(self):
         out = self.check("## Risks\n\n| ID | Owner |\n|---|---|\n| R1 |\n")[1]
         self.assertIn("no column called What could happen", out)
+
+
+class CheckHandoffs(ScriptTest):
+    script = "product-engineering-workflow/scripts/check_handoffs.py"
+    table = (SKILLS / "product-engineering-workflow/assets/artifacts.template.md").read_text(encoding="utf-8")
+    note = "## {day}: product designer to tech lead\n\nStatus: waiting\nHands over: A1, A2\nDecided: scope\nNot decided: none\nAssumed: none\nChecked: read both\nFirst step: Read A1\nAnswer:\n"
+
+    def start(self, agreed="Bea Santos, 2026-03-02"):
+        self.write("docs/prd.md", "one\n")
+        self.write("docs/stories.md", "s\n")
+        self.write("docs/design/api.md", "d\n")
+        self.write("docs/artifacts.md", self.table + f"| A1 | PRD | `docs/prd.md` | | | agreed | Bea | {agreed} |\n| A2 | Stories | docs/stories.md | | A1 | draft | Ana | |\n| A3 | Design | docs/design | | A2 | draft | Leo | |\n")
+        for name in ("A1", "A2", "A3"):
+            self.assertEqual(self.check("--stamp", name)[0], 0)
+
+    def check(self, *args):
+        return self.run_script(self.script, self.dir, *args)
+
+    def test_a_current_set_with_a_full_note_passes(self):
+        self.start()
+        self.write("docs/handoffs.md", "# Handoffs\n\n" + self.note.format(day=datetime.date.today()))
+        code, out = self.check()
+        self.assertEqual(code, 0, out)
+        self.assertIn("Last handoff", out)
+        self.assertIn("(waiting for an answer)", out)
+        self.assertIn("can't tell whether the content is right", out)
+
+    def test_a_changed_source_reaches_everything_built_on_it(self):
+        self.start()
+        self.write("docs/prd.md", "two\n")
+        self.write("docs/handoffs.md", self.note.format(day=datetime.date.today()))
+        code, out = self.check()
+        self.assertEqual(code, 1)
+        for part in ("A1 (PRD) changed after it was agreed", "A2 (Stories) was made from an older A1", "A3 (Design) may change too", "hands over A2, which is out of date"):
+            self.assertIn(part, out)
+        self.check("--stamp", "A1")
+        self.check("--stamp", "A2")
+        self.assertNotIn("older", self.check()[1])
+
+    def test_stamping_changes_one_line_only(self):
+        self.start()
+        path = self.dir / "docs/artifacts.md"
+        before = path.read_text(encoding="utf-8").split("\n")
+        self.write("docs/design/more.md", "x\n")
+        self.assertIn("A3    draft     current", self.check()[1])
+        self.check("--stamp", "A3")
+        after = path.read_text(encoding="utf-8").split("\n")
+        self.assertEqual([i for i, (x, y) in enumerate(zip(before, after)) if x != y], [next(i for i, x in enumerate(before) if x.startswith("| A3"))])
+
+    def test_only_a_person_can_agree(self):
+        for name, wrong in (("Claude, 2026-03-02", True), ("AI", True), ("the agent", True), ("Claude Dupont, 2026-03-02", False), ("Ai Tanaka", False)):
+            self.start(agreed=name)
+            self.assertEqual("A person has to do that" in self.check()[1], wrong, name)
+
+    def test_an_empty_or_unanswered_note_is_found(self):
+        self.start()
+        note = self.note.format(day="2026-03-02")
+        self.write("docs/handoffs.md", note.replace("Assumed: none", "Assumed:").replace("Status: waiting", "Status: sent back").replace("A2", "A9"))
+        out = self.check()[1]
+        for part in ('"Assumed" is empty', "sent back with no reason", "hands over A9, which isn't in the registry"):
+            self.assertIn(part, out)
+        self.write("docs/handoffs.md", note)
+        self.assertRegex(self.check()[1], r"has waited \d+ days")
+
+    def test_broken_tables_and_paths_outside_are_refused(self):
+        self.write("docs/artifacts.md", self.table + "| A1 | PRD | ../../secret.md | | A1, A7 | done | | |\n| A2 | short |\n")
+        code, out = self.check()
+        self.assertEqual(code, 1)
+        for part in ("path inside the project", "has 2 cells and needs 8", "status should be draft", "isn't in the registry", "which is itself", "has no owner"):
+            self.assertIn(part, out)
+        self.assertEqual(self.check("--stamp", "A1")[0], 1)
+        self.write("docs/artifacts.md", "no table\n")
+        self.assertIn("there's no table", self.check()[1])
 
 
 class ScanSkill(ScriptTest):

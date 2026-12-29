@@ -1,6 +1,6 @@
 ---
 name: debugging
-description: Find out why something is broken by collecting evidence and testing one explanation at a time, then fix the cause and add a test so it can't come back. Use this for "debug this", "why is this failing", "fix this bug", "this test fails sometimes", "it works on my machine", "it worked yesterday", "I've been stuck on this for hours", "rubber duck this with me", "you keep trying the same thing", or any error, crash or wrong result with an unknown cause. If people are being harmed in a live product right now start with incident-response, and for wrong answers from an AI model use llm-error-analysis.
+description: Find out why something is broken by collecting evidence and testing one explanation at a time, then fix the cause and add a test so it can't come back. Use this for "debug this", "why is this failing", "fix this bug", "this test fails sometimes", "it works on my machine", "it worked yesterday", "I've been stuck on this for hours", "why is this page slow", "is this an N+1 query", "rubber duck this with me", "you keep trying the same thing", or any error, crash or wrong result with an unknown cause. If people are being harmed in a live product right now start with incident-response, and for wrong answers from an AI model use llm-error-analysis.
 ---
 
 # Debugging
@@ -38,6 +38,8 @@ Check these early, because they're quick:
 | Similar code that works | Read both side by side |
 
 Follow a bad value backwards to where it was made. The line that crashes is often innocent.
+
+If the problem is speed, read `references/slow.md`. It covers finding where the time goes, N+1 queries, reading a query plan, and slow model calls.
 
 ## 4. Test one explanation
 

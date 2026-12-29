@@ -2,6 +2,8 @@
 
 What each of the 44 skills does, what it needs, what it leaves behind, and what usually comes next. "Changes your code" means it edits or adds code as part of the job.
 
+The [artifact registry](../skills/product-engineering-workflow/references/artifact-registry.md) says when each one's work counts as finished.
+
 ## Product discovery
 
 | Skill | What it does | Start with | Leaves behind | Changes your code | Often next |
@@ -18,7 +20,7 @@ What each of the 44 skills does, what it needs, what it leaves behind, and what 
 | Skill | What it does | Start with | Leaves behind | Changes your code | Often next |
 |---|---|---|---|---|---|
 | [prioritize-work](../skills/prioritize-work/SKILL.md) | Decides what comes first and what to leave out | A list of ideas, and a goal | A ranked list with reasons, `items.json` | No | `prd-writer` |
-| [prd-writer](../skills/prd-writer/SKILL.md) | Writes a PRD where every requirement can be checked and has a source | An idea, notes, a call or a messy PRD | A PRD where each requirement has a check and a source | No | `user-stories` |
+| [prd-writer](../skills/prd-writer/SKILL.md) | Writes a PRD where every requirement can be checked and has a source. Also challenges one before it's built. | An idea, notes, a call or a messy PRD | A PRD where each requirement has a check and a source | No | `user-stories` |
 | [user-stories](../skills/user-stories/SKILL.md) | Writes stories with acceptance criteria, including the moments people forget | A PRD, or a feature someone described | `docs/product/user-stories.md` | No | `uat-scenarios` and `technical-design` |
 | [uat-scenarios](../skills/uat-scenarios/SKILL.md) | Plans tests from the user's side, for real people in real situations | Stories, and a few real people | `docs/product/uat.md`, a script for the session | No | `prd-writer`, with what you learned |
 | [docs-system](../skills/docs-system/SKILL.md) | Connects requirements, stories and tests, and finds the gaps | A project whose docs are missing or scattered | A map, and `docs/product/traceability.md` | No, only docs | Whichever page is missing |
@@ -47,7 +49,7 @@ What each of the 44 skills does, what it needs, what it leaves behind, and what 
 
 | Skill | What it does | Start with | Leaves behind | Changes your code | Often next |
 |---|---|---|---|---|---|
-| [technical-design](../skills/technical-design/SKILL.md) | Decides how to build something, before the code decides for you. Also system design talks, C4 diagrams and decision records. | Stories that are ready to build | A two-page design, with options and a test plan | No | A build skill |
+| [technical-design](../skills/technical-design/SKILL.md) | Decides how to build something, before the code decides for you. Also data models, APIs, system design talks, C4 diagrams and decision records. | Stories that are ready to build | A two-page design, with options and a test plan | No | A build skill |
 | [ship-a-feature](../skills/ship-a-feature/SKILL.md) | Takes one feature through nine steps, from requirement to live | A story or ticket | A live feature, with tests | Yes | `production-watch` |
 | [testing-strategy](../skills/testing-strategy/SKILL.md) | Decides what to test, at which level, and with which stand-ins. Covers the testing pyramid and TDD. | Stories, or code with few tests | A test plan, and the tests that matter first | Yes, tests | `ci-pipeline` |
 | [pull-request](../skills/pull-request/SKILL.md) | Commits, writes the description, and gets it ready to merge | Finished work on a branch | A pull or merge request that can be merged | Yes, to fix checks | `ci-pipeline` |
@@ -72,7 +74,7 @@ What each of the 44 skills does, what it needs, what it leaves behind, and what 
 |---|---|---|---|---|---|
 | [client-repo-setup](../skills/client-repo-setup/SKILL.md) | Writes a `CLAUDE.md` that matches the code, and sets safe permissions | A new or inherited repo | `CLAUDE.md`, `.claude/settings.json` | Only setup files | Any skill |
 | [ai-assisted-coding](../skills/ai-assisted-coding/SKILL.md) | How to build with a coding agent and stay responsible: spec, context, plan, small batches, limits, review, done | A task, and a repo Claude can work in | A one-page spec, a checked change | Yes | `review-changes` |
-| [debugging](../skills/debugging/SKILL.md) | Finds the cause with evidence, fixes it, and adds a test so it stays fixed | Something that fails | The cause, a small fix, a regression test | Yes | `review-changes` |
+| [debugging](../skills/debugging/SKILL.md) | Finds the cause with evidence, fixes it, and adds a test so it stays fixed. Covers slow pages and queries too. | Something that fails | The cause, a small fix, a regression test | Yes | `review-changes` |
 | [clean-code](../skills/clean-code/SKILL.md) | Makes code easier to read and change, without changing what it does. Explains SOLID, KISS, DRY and YAGNI. | Code that works and is hard to follow | The same behaviour in clearer code | Yes, or a review only | `review-changes` |
 | [review-changes](../skills/review-changes/SKILL.md) | Reads a change before it's merged and says what would break | A branch, a pull request or a diff | A verdict and ranked findings | No | `pull-request` |
 | [implementation-audit](../skills/implementation-audit/SKILL.md) | Compares what was built with what was asked for | A spec and the code | `audit.json`, `audit.md` | No | Fix the gaps, then audit again |
@@ -89,7 +91,7 @@ What each of the 44 skills does, what it needs, what it leaves behind, and what 
 
 | Skill | What it does | Start with | Leaves behind | Changes your code | Often next |
 |---|---|---|---|---|---|
-| [product-engineering-workflow](../skills/product-engineering-workflow/SKILL.md) | Picks the next step, saves progress, runs the go-live check, and holds the personas | "What's next?", "continue", "are we ready?" | `progress.md`, `production-review.md` | Only when you say continue | The skill it names |
+| [product-engineering-workflow](../skills/product-engineering-workflow/SKILL.md) | Picks the next step, saves progress, runs the go-live check, and holds the personas, the handoff protocol and the artifact registry | "What's next?", "continue", "are we ready?" | `progress.md`, `production-review.md` | Only when you say continue | The skill it names |
 
 The [independent-reviewer](../agents/independent-reviewer.md) agent answers "are we ready?" and "did we build it?" for work done in the same conversation. It uses the workflow and audit skills, and changes nothing.
 

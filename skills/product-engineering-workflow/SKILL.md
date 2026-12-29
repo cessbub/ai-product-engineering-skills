@@ -1,6 +1,6 @@
 ---
 name: product-engineering-workflow
-description: Take an AI product from a client conversation to something running safely, by working out which stage the project is at and which skill to use next. Use this when someone starts a new AI build, asks "what should I do next on this project", "how do I take this from idea to production", "are we production ready", "can we go live", "continue where we left off", "what was I doing" or "wrap up for today", or picks up a half-finished project and needs to see what was skipped. Also use it when someone says "act as my" followed by a role, such as discovery lead, product researcher, product designer, tech lead, software engineer, AI engineer, data engineer, data analyst, reliability engineer or SRE, support engineer, hardware engineer, security and privacy checker or project lead. If the request clearly fits one of the other skills in this pack, use that one directly.
+description: Take an AI product from a client conversation to something running safely, by working out which stage the project is at and which skill to use next. Use this when someone starts a new AI build, asks "what should I do next on this project", "how do I take this from idea to production", "are we production ready", "can we go live", "continue where we left off", "hand this over", "what's out of date" or "wrap up for today", or picks up a half-finished project and needs to see what was skipped. Also use it when someone says "act as my" followed by a role, such as discovery lead, product researcher, product designer, tech lead, software engineer, AI engineer, data engineer, data analyst, reliability engineer or SRE, support engineer, hardware engineer, security and privacy checker or project lead. If the request clearly fits one of the other skills in this pack, use that one directly.
 ---
 
 # Product engineering workflow
@@ -52,6 +52,18 @@ When someone says "wrap up", or you've finished a step, update `progress.md` so 
 - Keep it under a page. It's the state of the work now, and git has the history.
 
 Rules that last go in `CLAUDE.md`. What's happening this week goes in `progress.md`. Run the script again before you stop, and don't commit unless the user asked.
+
+## Hand work over
+
+When work moves to another role, person, session or AI tool, follow `references/handoffs.md`. The sender lists the files, what's decided, what isn't and what was assumed. The receiver reads the files, then accepts it or sends it back.
+
+`references/artifact-registry.md` lists what each skill leaves behind and when it counts as finished. For a project with a PRD, stories and a design, keep its own list in `docs/artifacts.md` and run:
+
+```bash
+python3 <skill-folder>/scripts/check_handoffs.py path/to/project
+```
+
+It finds work that was made from an older version of its source, such as a design from before the PRD changed. A file that exists isn't proof that it's current.
 
 ## How to use it
 

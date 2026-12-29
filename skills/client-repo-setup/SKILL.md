@@ -48,6 +48,17 @@ Keep this week's work out of it. What's done, what's next and what was assumed g
 
 Aim for under 150 lines. Move detail into `docs/` and link it with when to read it: "Before changing the schema, read `docs/data-model.md`". For a rule about one folder, put a small `CLAUDE.md` in that folder.
 
+### If the team uses more than one AI tool
+
+When one person uses Claude Code and another uses Cursor or Codex, each tool follows its own rules and the code starts to look like five people wrote it. Keep one file they all read:
+
+- Put the shared rules in `AGENTS.md`, which many coding tools read.
+- Make `CLAUDE.md` start with the line `@AGENTS.md`, which imports it, and add only what's special to Claude Code below. Write that line as plain text. Inside backticks it isn't imported.
+- Don't keep two copies. They drift within a week.
+- Check in each tool that the rules really loaded. Tools change how they find these files, so look at their current docs.
+
+Pass work between tools with files and not with chat. The handoff protocol in `product-engineering-workflow` works for that.
+
 ## 4. Turn the important rules into checks
 
 A written rule can be missed. If breaking it would hurt, make the computer hold it: a database constraint, a test, a lint rule, a CI step or a Claude Code hook. Then shorten the line in `CLAUDE.md` to say where the check is.

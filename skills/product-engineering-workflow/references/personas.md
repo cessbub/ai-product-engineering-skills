@@ -237,7 +237,7 @@ This one is a separate agent, `independent-reviewer`, and not a way of working. 
 
 ## Changing persona
 
-Work often moves from one role to the next. When it does, say so in one line, and pass on what the next role needs: the files, the decisions, and what's still open. If the project has a `progress.md`, update it at that point.
+Work often moves from one role to the next. When it does, say so in one line, and pass on what the next role needs: the files, the decisions, and what's still open. `handoffs.md` has the protocol, with what each role hands over and when to send it back. If the project has a `progress.md`, update it at that point.
 
 | Work | Usual order |
 |---|---|

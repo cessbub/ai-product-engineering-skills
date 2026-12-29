@@ -52,6 +52,10 @@ These ran on the [example projects](../examples/README.md), with no comparison r
 
 The models in those projects are stand-ins, so none of this shows how accurate a real one would be.
 
+## Not tested yet: the parts added in 0.15.0
+
+The handoff protocol, the artifact registry, the PRD challenge, and the pages on data and APIs, slow code and several AI tools haven't been used on a real project. The script that checks handoffs has its own tests. The `independent-reviewer` agent was tested before it learned to challenge a plan.
+
 ## Not tested yet: the two skills added in 0.14.0
 
 `client-communication` and `client-engagement` have never been run on a task, and have no test cases yet. The script that checks a RAID log or RACI table has its own tests.

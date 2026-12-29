@@ -122,6 +122,46 @@ It won't invent what a user said, and it won't mark a test as passed that no per
 
 ---
 
+## The handoff protocol
+
+Things get lost when work moves from one role to the next. One person knew it was a guess, and the next one read it as a fact. So each role hands over files, and the next role has to accept them or send them back.
+
+| From → to | What's handed over | Sent back when |
+| --- | --- | --- |
+| **Discovery lead → product designer** | The problem, with proof | It's a solution with no problem behind it |
+| **Product designer → fresh reviewer** | The PRD, before anyone builds it. The answer is build, change or drop. | There's nothing to check in it, only wishes |
+| **Product designer → tech lead** | The PRD and stories, agreed by a person | A must-have can't be checked |
+| **Tech lead → engineers** | The design, with failures and a way back | It names tools and not decisions |
+| **AI engineer → software engineer** | The feature, its evals and the scores | There's a demo and no evals |
+| **Engineers → independent reviewer** | The change, and the output of the tests | Nobody ran it |
+| **Reviewer → reliability engineer** | A yes or no, with proof for each line | A "ready" has no proof |
+
+A handoff note takes about five lines: what's decided, what isn't, what was assumed, what was checked and where to start. The [full protocol](skills/product-engineering-workflow/references/handoffs.md) has the rest. Small fixes don't need it.
+
+---
+
+## Artifact registry
+
+Every skill has a finish line. These are the main files, in the order they're made:
+
+| Artifact | Made by | Finished when |
+| --- | --- | --- |
+| `docs/product/problem.md` | `problem-framing` | It has no solution in it |
+| `docs/product/prd.md` | `prd-writer` | Each requirement has a check and a source, and a person agreed |
+| `docs/product/user-stories.md` | `user-stories` | Every must-have requirement has one |
+| `docs/design/` | `technical-design` | It covers failure and the way back |
+| `evals/` | `eval-driven-development` | It beats a simple baseline |
+| A pull request | `pull-request` | Checks pass, and someone approved |
+| `docs/product/uat.md` | `uat-scenarios` | A named person ran the must-haves |
+| `production-review.md` | `product-engineering-workflow` | Each line has evidence |
+| `docs/incidents/` | `incident-response` | The cause has evidence |
+
+The [full registry](skills/product-engineering-workflow/references/artifact-registry.md) covers all 44 skills.
+
+**A file that exists can still be out of date.** If the PRD changes after the design was made, the design still looks finished. Each project keeps a short list of its artifacts and the version each one was made from, and a script finds whatever stands on an old one. It also refuses an agreement with an AI's name on it.
+
+---
+
 ## Plain Claude or these skills?
 
 Plain Claude is good. In my tests it often did as well without the skills, so here's what they change:

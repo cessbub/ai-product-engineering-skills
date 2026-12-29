@@ -91,6 +91,16 @@ Every bug you fix gets a test that stays. It matters more here, because an agent
 | Asks first | Pushing, deploying, migrations, sending anything, spending money, deleting data |
 | Never does it | Handling real passwords or keys, approving its own work, turning off a safety check |
 
+Ask it to say how it knows, for anything you'll rely on:
+
+| It says | Means | You |
+|---|---|---|
+| I checked | It ran it or read it, and can show you | Look at the proof |
+| I worked it out | It follows from something it read | Fine if it's easy to undo |
+| I'm guessing | Nothing backs it up | Get it checked first if it's hard to undo |
+
+Don't ask for a percentage. "85% sure" sounds measured, and nothing was measured.
+
 Put these in the permission settings where you can, because a written rule can be missed. `client-repo-setup` shows how.
 
 Say yes to what you've read. If you're clicking yes without looking, change the setup: allow the harmless things, so that the questions left are worth your attention.

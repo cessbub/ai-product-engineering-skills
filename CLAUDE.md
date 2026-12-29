@@ -50,5 +50,5 @@ claude plugin validate .
 
 - The commands above pass
 - A changed script has a test in `tests/test_scripts.py`, and a new one is added to `tests/test_bad_input.py`, which feeds damaged files to every script
-- The README's diagram, job table, personas and skill list, `docs/what-to-say.md` and `docs/skills-catalog.md` still match the skills
+- The README's diagram, job table, personas and skill list, `docs/what-to-say.md`, `docs/skills-catalog.md` and the artifact registry in `product-engineering-workflow` still match the skills
 - `CHANGELOG.md` has a line for it, and the version in `.claude-plugin/plugin.json` matches

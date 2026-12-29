@@ -1,6 +1,6 @@
 ---
 name: prd-writer
-description: Write, rewrite or review a PRD (product requirements document) that a designer, an engineer and an AI agent can all build from, with every requirement checkable and traced to where it came from. Use this for "write a PRD", "turn this idea into requirements", "spec this feature", "review my PRD", "what's missing from this spec", or when building is about to start from a chat, a call or a one-line idea. Covers the extra decisions AI features need, such as what a wrong answer costs and what happens when the model doesn't know. For tickets from one call use client-call-to-tickets, and for stories from an agreed PRD use user-stories.
+description: Write, rewrite or review a PRD (product requirements document) that a designer, an engineer and an AI agent can all build from, with every requirement checkable and traced to where it came from. Use this for "write a PRD", "turn this idea into requirements", "spec this feature", "review my PRD", "what's missing from this spec", "challenge this PRD", "should we build this at all", or when building is about to start from a chat, a call or a one-line idea. Covers the extra decisions AI features need, such as what a wrong answer costs and what happens when the model doesn't know. For tickets from one call use client-call-to-tickets, and for stories from an agreed PRD use user-stories.
 ---
 
 # PRD writer
@@ -16,6 +16,7 @@ A PRD goes wrong in two ways. It says things nobody decided, because an AI fille
 | An idea, notes or a call | Write a new one. Start at step 1. |
 | An old or messy PRD | Rewrite it. Keep every decision, move the rest, and list what you dropped. |
 | A finished draft | Review it with the list in step 6. Give findings, and don't rewrite unless asked. |
+| Doubts about building it at all | Go to step 7 |
 
 ## 1. Collect what's known
 
@@ -98,7 +99,11 @@ Then check: every requirement has a check and a source, nothing assumed is writt
 
 If the `docs-system` skill is available, its `check_docs.py` finds missing checks, missing sources and vague words.
 
-## 7. Keep it true
+## 7. Have someone challenge it
+
+Before anyone builds something big, or hard to undo, have a person or a fresh agent argue against it with the five questions in `references/challenge.md`. They answer with build, change or drop. Reviewing asks if the PRD is clear. This asks if it should exist.
+
+## 8. Keep it true
 
 The PRD is right until someone learns something. When a decision changes, change the line, and add the date and reason to the change log at the bottom. Don't reuse the number of a requirement you removed. If the code and the PRD disagree, find out which is right before changing either.
 

@@ -1,6 +1,6 @@
 ---
 name: technical-design
-description: Decide how to build something before building it, as a short design a person can approve and an engineer or AI agent can follow. Covers the options, the data, what happens when things fail, where AI belongs and where plain code does, what gets tested at which level, and how to release it and take it back. Use this for "how should we build this", "design the architecture", "write a technical design", "system design interview", "draw a C4 diagram", "write an ADR", "is this a 12-factor app", "which database or service should we use", "plan the tests", "review this design", or when a story is ready and the approach isn't. For what to build use prd-writer. For designing a document search, an extractor or a data bot in detail, use rag-architecture, document-extraction or data-question-assistant.
+description: Decide how to build something before building it, as a short design a person can approve and an engineer or AI agent can follow. Covers the options, the data, what happens when things fail, where AI belongs and where plain code does, what gets tested at which level, and how to release it and take it back. Use this for "how should we build this", "design the architecture", "write a technical design", "system design interview", "draw a C4 diagram", "write an ADR", "design the database schema", "design the API", "is this a 12-factor app", "which database or service should we use", "plan the tests", "review this design", or when a story is ready and the approach isn't. For what to build use prd-writer. For designing a document search, an extractor or a data bot in detail, use rag-architecture, document-extraction or data-question-assistant.
 ---
 
 # Technical design
@@ -64,7 +64,7 @@ When a choice depends on something nobody knows, plan the smallest test that wou
 Use `assets/technical-design.template.md`, and keep it to about two pages. It covers:
 
 - The path of one real request from start to finish, with a diagram if it has more than three parts. `references/diagrams.md` shows how to draw it with the C4 model.
-- The data: what's stored, what makes each record unique, who may see it, how long it's kept
+- The data: what's stored, what makes each record unique, who may see it, how long it's kept. `references/api-and-data.md` goes through data models, API contracts and changing them safely.
 - What happens when each outside part fails
 - What's tested, and where
 - How it's released, watched and taken back. `references/cloud-ready.md` checks an app against the twelve factors.

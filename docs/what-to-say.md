@@ -14,6 +14,7 @@ Find your situation, and say the line next to it. Your own words work too. To as
 | There are too many ideas | "What should we build first?" | A ranked list, what to leave out, and the guess that matters most |
 | A client call just ended | "Turn this call into tickets" | Tickets with quotes from the call, questions still open, a recap to send |
 | You have an idea and need to agree on it | "Turn these notes into a PRD" | Requirements anyone can check, and the questions still open |
+| You have a PRD, and a doubt | "Should we build this at all?" | Five hard questions, and a verdict: build, change or drop |
 | It's time to build | "Break this PRD into user stories" | Stories with criteria, including the moments people forget |
 
 ## Building it
@@ -39,6 +40,7 @@ Find your situation, and say the line next to it. Your own words work too. To as
 | --- | --- | --- |
 | You don't know what to test | "What should we test?" | The riskiest gaps first, and how to test the AI parts |
 | Someone keeps saying SOLID or DRY | "Does this follow SOLID?" | What each principle means for your code, and when to ignore it |
+| A page takes six seconds | "Why is this page slow?" | Where the time goes, the fix, and the number before and after |
 | Something fails and you don't know why | "Debug this" | The cause with evidence, the smallest fix, and a test so it stays fixed |
 | You've been stuck for an hour | "Rubber duck this with me" | Questions that help you find it yourself |
 | It works, and nobody can read it | "Clean up this code" | Easier code that does the same thing, one tested step at a time |
@@ -87,6 +89,8 @@ Find your situation, and say the line next to it. Your own words work too. To as
 | When this happens | Say this | What you get |
 | --- | --- | --- |
 | You open the project and forgot where you were | "Continue where we left off" | What's true, what changed since, and the next step done |
+| Someone else, or another AI tool, takes over | "Hand this over" | A note with what's decided, what isn't and where to start |
+| The PRD changed halfway | "What's out of date now?" | Everything that was made from the old version |
 | Nobody can find anything in the docs | "Set up our docs" | A small set of linked pages, and what's missing |
 | You have to present or debug it yourself | "Teach me this code and quiz me" | A walk through the code, and notes on what you can explain |
 | You're done for the day | "Wrap up for today" | A short progress file, so tomorrow starts here |

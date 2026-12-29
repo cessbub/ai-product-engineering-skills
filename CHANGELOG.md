@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.15.0, December 29, 2026
+
+- A handoff protocol: what each role hands over, when it's ready, and when to send it back.
+- An artifact registry: what each skill leaves behind, and when that counts as finished. A script finds work made from an older version of its source, agreements with nobody's name on them, and incomplete handoffs.
+- `prd-writer` can challenge a PRD before anyone builds it, and the `independent-reviewer` can give that verdict too.
+- New pages: designing data and APIs in `technical-design`, slow code and N+1 queries in `debugging`, and sharing one set of rules between AI tools in `client-repo-setup`.
+- `ai-assisted-coding` asks an agent how it knows something, in place of a percentage.
+
 ## 0.14.0, December 29, 2026
 
 - Two new skills for working with clients: `client-communication` covers BLUF, the Pyramid Principle, SCQA, MECE, STAR and hard messages. `client-engagement` covers RACI, DACI, a RAID log, pre-mortems, the OODA loop and post-mortems. They haven't been tested on real tasks yet.

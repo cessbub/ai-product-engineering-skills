@@ -23,6 +23,12 @@ Most [personas](../skills/product-engineering-workflow/references/personas.md) a
 
 The independent reviewer is different, and is a [separate agent](../agents/independent-reviewer.md). It starts with none of the conversation, so it hasn't heard why the shortcuts were fine. It isn't given the tools for editing files. It can still run commands, so it's told to work on a copy. That's an instruction and not a lock.
 
+## How work moves between roles
+
+Roles pass files, not memories. The sender says what's decided, what isn't and what was assumed. The receiver reads the files first, then accepts them or sends them back. The [handoff protocol](../skills/product-engineering-workflow/references/handoffs.md) has the details, and the [artifact registry](../skills/product-engineering-workflow/references/artifact-registry.md) says when each skill's work counts as finished.
+
+A script compares versions, so a design made from an old PRD is found. It can't tell if the content is right. A person or the reviewer has to.
+
 ## Can Claude work in your project?
 
 Two things decide how much any of this helps, and if one of them is missing the other can't make up for it.

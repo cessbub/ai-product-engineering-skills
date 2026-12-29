@@ -15,6 +15,8 @@ import re
 import sys
 from collections import defaultdict
 
+MARK = "<!-- Written by check_docs.py. Changes here are lost when it runs again. -->"
+
 SKIP = {".git", "node_modules", ".next", "dist", "build", ".venv", "venv", "__pycache__"}
 SECTIONS = ["Problem", "People", "Goals", "Not doing", "Requirements", "Risks", "Open questions"]
 VAGUE = re.compile(
@@ -38,7 +40,7 @@ def items(text, pattern):
             continue
         body = []
         for later in lines[n + 1:]:
-            if re.match(pattern, later) or re.match(r"#{1,3} ", later) or (line.startswith("- ") and re.match(r"\S", later)):
+            if re.match(pattern, later) or re.match(r"#{1,3} ", later) or (re.match(r"[-*] ", line) and re.match(r"\S", later)):
                 break
             body.append(later)
         out.append((m, n + 1, body))
@@ -66,8 +68,9 @@ def check_prd(path, r):
     for s in SECTIONS:
         if not any(h.startswith(s.lower()) for h in heads):
             r.fix.append(f'{name}: no "{s}" section')
-    for m, n, body in items(text, r"- (R\d+) \((must|should|could)\): (.+)$"):
-        rid, level, what = m.groups()
+    shape = r"[-*] (?:\[[ xX]\] )?\**(R\d+)\** ?\((?i:(must|should|could))\)\**: ?\**(.+)$"
+    for m, n, body in items(text, shape):
+        rid, level, what = m[1], m[2].lower(), m[3]
         if rid in reqs:
             r.fix.append(f"{name} line {n}: {rid} is used twice")
         reqs[rid] = {"level": level, "text": what.strip()}
@@ -82,6 +85,11 @@ def check_prd(path, r):
             r.look.append(f"{name} line {n}: {rid} says \"{VAGUE.search(what)[0]}\". What would someone see or measure?")
         if re.search(r"\band\b.+\band\b", what):
             r.look.append(f"{name} line {n}: {rid} may be more than one requirement")
+    for n, line in enumerate(text.split("\n"), 1):
+        m = re.match(r"\s*([-*+]|\d+\.|\||#+)?\s*(?:\[[ xX]\]\s*)?\**(R\d+)\b(?!\s*[,;])", line)
+        if m and m[2] not in reqs:
+            # In a list or a table it's meant as a requirement. In a sentence it may only be mentioned.
+            (r.fix if m[1] else r.look).append(f"{name} line {n}: can't read {m[2]}, so it wasn't checked. If it's a requirement, write it as \"- {m[2]} (must): ...\"")
     if not reqs:
         r.fix.append(f"{name}: no requirements found. Write them as \"- R1 (must): ...\"")
     musts = sum(v["level"] == "must" for v in reqs.values())
@@ -215,7 +223,7 @@ def check_pages(folder, r, skip):
 
 
 def table(reqs, stories, tests):
-    out = ["# What's covered", "", "Written by check_docs.py. Changes here are lost when it runs again.", "",
+    out = ["# What's covered", "",
            "| Requirement | Level | Stories | Tests | Result |", "|---|---|---|---|---|"]
     by_story = defaultdict(set)
     for tid, t in tests.items():
@@ -226,11 +234,26 @@ def table(reqs, stories, tests):
         mine = [s for s in stories if rid in stories[s]["reqs"]]
         runs = sorted({t for s in mine for t in by_story[s]}, key=rank)
         results = [tests[t]["result"].split()[0] if tests[t]["result"] else "?" for t in runs]
-        state = ("no test" if not runs else "failed" if "fail" in results else "passed" if all(x == "pass" for x in results)
-                 else "not all run")
+        covered = {c for t in tests.values() for c in t["covers"]}
+        untested = any((s, ac) not in covered for s in mine for ac in stories[s]["acs"])
+        state = ("no test" if not runs else "failed" if "fail" in results else "not all run" if not all(x == "pass" for x in results)
+                 else "partly tested" if untested else "passed")
         text = req["text"].replace("|", "\\|")
         out.append(f"| {rid}. {text} | {req['level']} | {', '.join(mine) or 'none'} | {', '.join(runs) or 'none'} | {state} |")
     return "\n".join(out) + "\n"
+
+
+def save(path, text):
+    """Write a report, unless the file holds something this script didn't write."""
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            start = f.read(200)
+            if not start.startswith((MARK, "# What's covered\n\nWritten by check_docs.py")):
+                sys.exit(f"{path} wasn't written by this script, or comes from an older version. Choose another name, or remove it yourself, so nothing is lost.")
+    except FileNotFoundError:
+        pass
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(f"{MARK}\n\n{text}")
 
 
 def main():
@@ -277,8 +300,7 @@ def main():
     if not r.fix and not r.look:
         print("Everything is connected. That means nothing was forgotten by accident, not that it's right.")
     if a.md and reqs is not None:
-        with open(a.md, "w", encoding="utf-8") as f:
-            f.write(table(reqs, found or {}, tests or {}))
+        save(a.md, table(reqs, found or {}, tests or {}))
         print(f"\nWrote {a.md}")
     sys.exit(1 if r.fix else 0)
 

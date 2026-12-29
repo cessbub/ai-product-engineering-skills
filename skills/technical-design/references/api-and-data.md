@@ -45,6 +45,6 @@ Write one real request and one real reply for each action before any code. Most 
 
 - 200 with an error inside confuses every tool. Use 400 for a bad request, 401 for not signed in, 403 for not allowed, 404 for not found, 409 for a conflict, 429 for too many, and 500 for our fault.
 - Don't send back what the caller doesn't need. Whole records leak things.
-- Adding a field is safe. Removing one, renaming one or changing what it means breaks people. When you must, offer the new version beside the old one, and give a date.
+- Adding an optional field is usually safe. A new required one breaks everyone who calls it. Removing one, renaming one or changing what it means breaks people. When you must, offer the new version beside the old one, and give a date.
 
 A contract you can test beats a description. Keep the examples as tests, on both sides.

@@ -11,7 +11,7 @@ Coverage says which lines ran. It doesn't say whether anything was checked. A us
 
 ## When to use this
 
-Use this for "what should we test", "write a test plan", "testing pyramid", "do this with TDD", "our tests are slow or flaky", "how do I test something that calls an LLM", "set up mocks", "we have no tests", "is our coverage good enough", or before building something risky. For tests with real people use uat-scenarios, and for scoring AI outputs use llm-error-analysis.
+Use this for "what should we test", "write a test plan", "testing pyramid", "do this with TDD", "our tests are slow or flaky", "how do I test something that calls an LLM", "set up mocks", "we have no tests", "is our coverage good enough", or before building something risky. For tests with real people use uat-scenarios, for measuring an AI feature use eval-driven-development, and for AI outputs that are already wrong use llm-error-analysis.
 
 ## 1. List what could hurt
 

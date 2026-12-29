@@ -6,7 +6,7 @@
   classify_report.py results.jsonl --positive urgent
   classify_report.py results.jsonl --need urgent:recall=0.95
 
-Exits 1 if the file has a problem, or a --need isn't met.
+Exits 1 if the file has a problem, a --need isn't met, or it rests on too few cases.
 """
 import argparse
 import collections
@@ -15,6 +15,7 @@ import math
 import sys
 
 NONE = "(no answer)"
+ENOUGH = 30
 
 
 def filled(v):
@@ -109,6 +110,7 @@ def main():
     p.add_argument("--baseline", help="results of a simpler way on the same cases")
     p.add_argument("--positive", help="show cut-offs for this label, using each line's score")
     p.add_argument("--need", action="append", default=[], help="label:measure=value, such as urgent:recall=0.95")
+    p.add_argument("--allow-few", action="store_true", help=f"let --need pass with fewer than {ENOUGH} cases of a label")
     a = p.parse_args()
     try:
         cases, bad = load(a.results)
@@ -158,9 +160,9 @@ def main():
     odd = [x for x in columns if x not in labels and x != NONE]
     if odd:
         notes.append(f"It used labels that no case has: {', '.join(odd)}.")
-    few = [x for x in labels if count[x] < 30]
+    few = [x for x in labels if count[x] < ENOUGH]
     if few:
-        notes.append(f"Fewer than 30 cases for {', '.join(few)}, so those scores are rough.")
+        notes.append(f"Fewer than {ENOUGH} cases for {', '.join(few)}, so those scores are rough.")
     if a.baseline:
         better = sum(cases[i]["said"] == cases[i]["truth"] != base[i]["said"] for i in cases)
         worse = sum(base[i]["said"] == base[i]["truth"] != cases[i]["said"] for i in cases)
@@ -183,6 +185,12 @@ def main():
         got = table[label][measure] or 0
         failed |= got < value
         notes.append(f"{'NOT MET' if got < value else 'Met'}: {label} {measure} is {got:.0%}, and needs {value:.0%}.")
+        # Recall rests on the real cases, precision on how often it said the label, and F1 on both.
+        real, said = count[label], table[label]["said"]
+        rests, what = {"recall": (real, "real"), "precision": (said, "predicted"), "f1": min((real, "real"), (said, "predicted"))}[measure]
+        if got >= value and rests < ENOUGH and not a.allow_few:
+            failed = True
+            notes.append(f"NOT ENOUGH: that rests on {rests} {what} {'case' if rests == 1 else 'cases'} of {label}, so it could be luck. Get to {ENOUGH}, or add --allow-few if you accept that.")
     print("\n" + "\n".join(f"- {x}" for x in notes) if notes else "")
     return 1 if failed else 0
 

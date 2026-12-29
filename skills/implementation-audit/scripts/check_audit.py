@@ -13,12 +13,15 @@ import os
 import re
 import sys
 
+MARK = "<!-- Written by check_audit.py. Changes here are lost when it runs again. -->"
+
 STATUSES = {
     "missing": "Missing", "different": "Different from what was asked", "partly": "Partly done",
     "unclear": "Needs a decision", "unproven": "Looks right, not proven", "met": "Met",
 }
 GAPS = ("missing", "different", "partly")
 NEAR = 3
+TESTY = re.compile(r"(^|[/._-])(tests?|specs?|__tests__|e2e)([/._-]|$)|[a-z](Tests?|Specs?)\.")
 # Lines in a spec that usually hold a requirement.
 SIGNS = re.compile(r"\b(must|shall|should|can|cannot|can't|may not|never|always|only|at least|at most|up to|no more than|within|needs? to|has to|have to)\b", re.I)
 
@@ -65,6 +68,17 @@ class Files:
             self.seen[name, repo_only] = text
         return self.seen[name, repo_only]
 
+    def find(self, name):
+        """What's in a file, None if it isn't there. A bare name can be anywhere in the repo."""
+        text = self.get(name, repo_only=True)
+        if text is None and "/" not in name:
+            for root, dirs, names in os.walk(self.repo):
+                dirs[:] = [d for d in dirs if d not in (".git", "node_modules")]
+                if name in names:
+                    text = read_text(os.path.join(root, name))
+                    break
+        return text if text is None else text.strip()
+
 
 def check_evidence(item, label, files):
     bad, evidence = [], item.get("evidence")
@@ -80,6 +94,9 @@ def check_evidence(item, label, files):
         text = files.get(name, repo_only=True)
         if text is None:
             bad.append(f"{label}: can't read {name}")
+            continue
+        if len(re.findall(r"\w+", code)) < 2:
+            bad.append(f"{label}: `{code.strip()[:20]}` is too little code to prove anything. Quote the line that does it.")
             continue
         lines = text.split("\n")
         height = code.strip().count("\n") + 1
@@ -127,7 +144,16 @@ def check(data, files):
                                       and filled(proof.get("what"))):
             bad.append(f"{label}: proof needs how (ran, test or read) and what")
         elif status == "met" and (not proof or proof["how"] == "read"):
-            bad.append(f"{label}: met needs a proof you ran or a test you read. Otherwise use unproven.")
+            bad.append(f"{label}: met needs a proof from something you ran, a test included. Otherwise use unproven.")
+        elif proof and proof["how"] == "test":
+            words = re.findall(r"[\w./-]+\.[A-Za-z]{1,6}\b", re.sub(r"\w+://\S+", " ", proof["what"]))
+            named = [w for w in words if TESTY.search(w)]
+            found = {w: files.find(w) for w in named}
+            if not named:
+                bad.append(f"{label}: name the test file in the proof")
+            elif not any(found.values()):
+                empty = [w for w in named if found[w] == ""]
+                bad.append(f"{label}: the proof names {(empty or named)[0]}, which " + ("is empty" if empty else "isn't there"))
         searched = r.get("searched")
         if searched is not None and not (isinstance(searched, list) and all(filled(s) for s in searched)):
             bad.append(f"{label}: searched should be a list of words")
@@ -207,6 +233,18 @@ def markdown(d, extra_lines):
     return "\n".join(out) + "\n"
 
 
+def save(path, text):
+    """Write a report, unless the file holds something this script didn't write."""
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            if f.read(len(MARK)) != MARK:
+                sys.exit(f"{path} wasn't written by this script, or comes from an older version. Choose another name, or remove it yourself, so nothing is lost.")
+    except FileNotFoundError:
+        pass
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(f"{MARK}\n\n{text}")
+
+
 def main():
     p = argparse.ArgumentParser(description="Check an implementation audit against the spec and the code.")
     p.add_argument("audit")
@@ -228,10 +266,9 @@ def main():
         sys.exit(f"{len(bad)} to fix:\n  " + "\n  ".join(bad))
     left = uncovered(data, files)
     if a.md:
-        with open(a.md, "w", encoding="utf-8") as f:
-            f.write(markdown(data, left))
+        save(a.md, markdown(data, left))
     met = sum(r["status"] == "met" for r in data["requirements"])
-    print(f"Quotes, code and proofs hold. {met} of {len(data['requirements'])} requirements met.")
+    print(f"The quotes and code are where they should be, and each proof is written down. This can't tell if a proof is true. {met} of {len(data['requirements'])} requirements met.")
     if left:
         print("These lines look like requirements and have no entry. Add them, or be sure they aren't:\n  " + "\n  ".join(left))
 

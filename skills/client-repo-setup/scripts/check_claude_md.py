@@ -38,9 +38,9 @@ def package_scripts(start, repo):
         p = os.path.join(here, "package.json")
         if os.path.isfile(p):
             try:
-                with open(p, encoding="utf-8") as f:
+                with open(p, encoding="utf-8", errors="replace") as f:
                     return set(json.load(f).get("scripts") or {})
-            except (json.JSONDecodeError, AttributeError):
+            except (ValueError, AttributeError, TypeError, RecursionError, OSError):
                 return None
         if os.path.abspath(here) == os.path.abspath(repo):
             return None
@@ -81,7 +81,7 @@ def exists(s, folder, repo, ignored):
 
 
 def check(path, repo):
-    with open(path, encoding="utf-8") as f:
+    with open(path, encoding="utf-8", errors="replace") as f:
         text = f.read()
     folder, problems, notes = os.path.dirname(path), [], []
     ignored = set()

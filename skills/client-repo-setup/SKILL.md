@@ -80,6 +80,8 @@ For a project with real users, check these exist and add what's missing, with th
 
 Copy `assets/settings.template.json` to `.claude/settings.json` and edit it for the project's real commands. Allow the safe ones that run often, such as tests and lint. Ask before anything that deploys, changes a shared database or spends money. Deny reading secret files.
 
+The template blocks `.env` files at any depth and leaves `.env.example` readable. The order of those lines matters, because `!` only opens what an earlier line closed. It allows plain `git diff` and not every form of it, since some forms can print any file.
+
 These settings reduce accidents. They aren't a security boundary, so keep production keys off the machine altogether. Check the current Claude Code docs for the rule format before adding anything unusual.
 
 Show the user the settings before saving them, and don't loosen existing ones without asking. If nobody is there to say yes, put them in your report and don't save them.

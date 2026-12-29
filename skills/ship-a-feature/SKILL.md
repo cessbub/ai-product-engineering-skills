@@ -18,7 +18,7 @@ Use this for "build this feature end to end", "take this story to production", "
 | A typo, wording, a colour | 6, 7, 8 |
 | A bug | 4 (a test that shows it), 5, 6, 7, 8, 9 |
 | A normal feature | All nine, each kept short |
-| Money, permissions, personal data, a migration or a new service | All nine, with a person approving steps 2, 7 and 8 |
+| Money, permissions, personal data, a migration or a new service | All nine, with a person approving steps 2, 7 and 8, and the extra checks below |
 
 Say which size you picked and why. If it grows while you work, stop and say so.
 
@@ -39,6 +39,18 @@ Look for what exists: stories, a design, a branch, tests, an open pull request. 
 | 7. Pull request | Describe it, get it green, deal with comments | It can be merged, and someone approved | `pull-request` |
 | 8. Release | Small group first, with a way back | It works in the real place, checked from outside | `ci-pipeline` |
 | 9. Watch | Look at errors, speed and the number it should change | A day has passed with nothing odd | `production-watch` |
+
+Before step 8, some features need more than a review of the diff:
+
+| It touches | Do this too |
+|---|---|
+| Money, sign-in, permissions, uploads or anything public | `security-check`, with nothing serious left open |
+| Personal data | `pii-and-cost-check` |
+| A model's answer | Evals that beat the baseline, with `eval-driven-development` |
+| Something new for real people | The must-have scenarios in `uat-scenarios`, done by a person |
+| The first release, or a big change to how it runs | The go-live checklist in `product-engineering-workflow`, done by someone who didn't build it |
+
+If one of these isn't done, say so, and don't call the feature ready.
 
 If tests already fail in step 3, tell the user before building on top of them.
 

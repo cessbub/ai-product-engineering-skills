@@ -64,12 +64,13 @@ For each alert, write four things: what the user is feeling, the line it crosses
 - Alert on what users feel, such as failed payments. Use causes such as high CPU to investigate.
 - Set the line from a few weeks of real numbers. If there aren't any yet, choose one, call it a guess, and set a date to look again.
 - An alert that fired ten times with nobody acting gets fixed or removed. Ask its owner first.
+- Link each alert to the steps for it in the runbook, usually `docs/runbook.md`: how to look, how to switch it off, how to go back, and who to call. If there's no runbook, start one with these.
 
 ## 4. After a release
 
 Compare the same measures before and after, over the same length of time. Look for errors that are new in this version, then speed, then the main thing people do. Keep looking for about 30 minutes, and again the next day for slow problems like memory.
 
-If it's worse and people are affected, go back to the last version first. Then use `incident-response`.
+If it's worse and people are affected, recommend going back to the last version, before you look for the cause. Say whether the database can go back too, since a release that changed it may not. Wait for a yes, then use `incident-response`.
 
 Low traffic proves little. If only four people have used it, say so, and try the main journey yourself.
 
@@ -97,4 +98,4 @@ Read `references/reliability-targets.md` when someone asks for an SLO, an SLA or
 
 ## What to tell the user
 
-Healthy or not, in the first line, with the number and the time you looked. Then what changed, what you'd do, and what isn't being watched. Ask before creating or changing alerts, dashboards or error states, and never delete a shared dashboard.
+Healthy or not, in the first line, with the number and the time you looked. Then what changed, what you'd do, and what isn't being watched. Ask before going back a version, or creating or changing alerts, dashboards or error states, and never delete a shared dashboard.

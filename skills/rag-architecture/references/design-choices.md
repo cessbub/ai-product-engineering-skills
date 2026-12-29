@@ -18,7 +18,7 @@ Each addition costs time and money on every question and is one more thing to br
 
 ## Merging meaning and keywords
 
-The two scores use different scales, so merge by rank. Adding up ranks (reciprocal rank fusion) is common and favours passages that do fairly well in both lists. Taking turns between the lists protects a passage that's the best in only one. Try both on your questions.
+The two scores use different scales, so merge by rank. Reciprocal rank fusion is common: for each passage, add up 1 / (60 + its rank) from every list it's in. It favours passages that do fairly well in both. Taking turns between the lists protects a passage that's the best in only one. Try both on your questions.
 
 ## Limits to check before choosing
 
@@ -36,6 +36,9 @@ Look these up in current documentation: the longest text the embedding model rea
 
 - `needs` lists every passage the answer depends on. It's empty when the documents don't cover it.
 - `forbidden` lists passages this person must not receive, because of access or because they were replaced.
+- `as` lists the groups of the person asking, such as `["drivers"]`. It's needed with `--access`.
+
+For `--access`, export the access list stored with each passage, one line each: `{"id": "pay-bands#drivers", "groups": ["finance", "hr"]}`. Take it from the index and not from memory, so the test checks what's really there. For something everyone may see, use a group that everyone is in.
 - If two passages hold the same answer and either will do, put them together: `"needs": [["faq#hold", "storage-policy#hold-time"]]`.
 - `split` and `kind` are optional.
 - Renamed passages make old tests pass without testing anything. Save every passage ID in the index to a text file, one per line, and add `--index ids.txt` to catch names that no longer exist.

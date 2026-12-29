@@ -23,6 +23,8 @@ Then collect:
 - What it stops them from doing
 - What they've already tried, and earlier tickets about it
 
+Before you share account details or change anything, confirm that this person owns the account, in the way the company has agreed. Knowing a name and an email isn't proof, and "urgent" is how people get talked into skipping it. If they can't be confirmed, help with general steps only, and tell the user.
+
 Ask for what's missing in one message, with at most three questions. Never ask for a password, a full card number or a code sent to their phone.
 
 ## 2. Decide how urgent it is

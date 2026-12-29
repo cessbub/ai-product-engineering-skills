@@ -87,7 +87,7 @@ If the user wants to be asked and not told, play the duck: ask what they expect 
 | Order that isn't promised | A list comes back in another order | Sort it, or stop relying on it |
 | Something outside | Fails in groups | Look at its status and reply times |
 
-Run it 50 times before and after. "It passed once" means nothing here. Don't add a retry or a longer wait to hide it, unless you know the cause and say so.
+First find out how often it fails. Then, after the fix, run it about 3 times as many runs as it takes to fail once: if it failed 1 time in 50, that's 150 runs. With only 50, an unfixed bug still passes them all about 1 time in 3. "It passed once" means nothing here. Don't add a retry or a longer wait to hide it, unless you know the cause and say so.
 
 ## When AI wrote the code
 

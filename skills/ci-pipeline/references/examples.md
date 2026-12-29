@@ -30,7 +30,7 @@ jobs:
       - run: npm test
 ```
 
-Run evals only when something they depend on changes, by adding `paths` to a separate workflow, such as `prompts/**` and `evals/**`.
+Evals cost money, so run them only when something they depend on changes, such as `prompts/**` or `evals/**`. If they have to pass before merging, don't do that with `paths` on the whole workflow. GitHub then waits forever for a check that never starts, and blocks every other pull request. Start the workflow each time, let its first job see what changed, skip the eval job when nothing did, and require a last job that always reports.
 
 ## GitLab CI
 

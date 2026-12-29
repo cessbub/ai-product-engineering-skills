@@ -41,10 +41,16 @@ For Supabase, Firebase and similar, read the access rules on every table. A publ
 
 ## 3. Look for secrets
 
-Use a scanner if there's one installed, such as `gitleaks` or `trufflehog`, and scan the history as well as the files. Turn off TruffleHog's checking of live keys unless the user agrees, because it sends each key to its provider:
+Use a scanner if there's one installed, and scan the history as well as the files. Whatever it prints ends up in this conversation, so hide the values. With gitleaks:
 
 ```bash
-trufflehog git file://. --no-verification
+gitleaks git -v --redact .
+```
+
+TruffleHog prints each key in full, so keep only the kind, the file and the line. Turn off its check of live keys too, unless the user agrees, because it sends each key to its provider:
+
+```bash
+trufflehog git file://. --no-verification --json | python3 -c 'import sys, json; [print(d.get("DetectorName"), json.dumps(d.get("SourceMetadata"))) for d in map(json.loads, sys.stdin) if "DetectorName" in d]'
 ```
 
 Never print a whole secret. Show the file, the line, the kind and the last four characters.

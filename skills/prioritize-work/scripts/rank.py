@@ -115,9 +115,11 @@ def build(data):
         e = o["effort_weeks"]
         out.append(f"| {n} | {o['id']}. {cell(o['name'])} | {num(o['mid'])} | {num(o['low'])} to {num(o['high'])} | {e['low']:g} to {e['high']:g} | {place[o['id']]} |")
     notes, fixes = [], []
-    for a, b in zip(items, items[1:]):
-        if b["high"] >= a["low"]:
-            notes.append(f"{a['id']} and {b['id']} are too close to call. Choose with judgment.")
+    for n, a in enumerate(items):
+        close = [b["id"] for b in items[n + 1:] if b["high"] >= a["low"]]
+        if close:
+            many = f"{', '.join(close[:-1])} or {close[-1]}" if len(close) > 1 else close[0]
+            notes.append(f"{a['id']} is too close to call with {many}. Choose with judgment.")
     if len(items) < 4:
         notes.append("With fewer than four items the matrix says little, because it only compares them with each other.")
     group = {o["id"]: o.get("moscow") for o in items}
@@ -149,6 +151,18 @@ def build(data):
     return out, notes, fixes
 
 
+def save(path, text):
+    """Write a report, unless the file holds something this script didn't write."""
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            if f.read(len(MARK)) != MARK:
+                sys.exit(f"{path} wasn't written by this script, or comes from an older version. Choose another name, or remove it yourself, so nothing is lost.")
+    except FileNotFoundError:
+        pass
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(f"{MARK}\n\n{text}")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("items")
@@ -168,8 +182,7 @@ def main():
     text = "\n".join(out + ([""] + [f"- FIX: {x}" for x in fixes] + [f"- {x}" for x in notes] if fixes or notes else []))
     print(text)
     if a.md:
-        with open(a.md, "w", encoding="utf-8") as f:
-            f.write(f"{MARK}\n\n{text}\n")
+        save(a.md, text + "\n")
     return 1 if fixes else 0
 
 

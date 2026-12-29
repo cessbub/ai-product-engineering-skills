@@ -11,7 +11,7 @@ People bring solutions because they're easier to say than problems. A good answe
 
 ## When to use this
 
-Use this for "are we solving the right problem", "why does this keep happening", "what's the root cause", "what are customers really trying to do", "challenge this idea", "is this worth pursuing", "what should we test first", or when someone arrives with a solution such as "we need a chatbot". For what to do first use prioritize-work, for money use business-case, and for where AI fits use ai-opportunity-assessment.
+Use this for "are we solving the right problem", "why does this keep happening", "what's the real cause of this business problem", "what are customers really trying to do", "challenge this idea", "is this worth pursuing", "what should we test first", or when someone arrives with a solution such as "we need a chatbot". For a fault in software use debugging, for what to do first use prioritize-work, for money use business-case, and for where AI fits use ai-opportunity-assessment.
 
 ## 1. Write down what was said
 

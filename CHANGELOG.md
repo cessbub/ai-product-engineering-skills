@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.17.0, December 29, 2026
+
+The rest of the independent review.
+
+Safety:
+- Removing a worktree shows ignored files first, so an `.env` file or local database isn't lost.
+- Reports never replace a file that somebody wrote by hand.
+- `ship-a-feature` asks for a security check, a privacy check, evals and the go-live checklist when a feature needs them. The checklist has a line for a finished security check.
+- `incident-response` cuts off access after a leak, `support-case` confirms who owns an account, and `production-watch` asks before going back a version.
+- Secret scanners hide the values, and the settings template covers `.env` files in every folder.
+
+Checks that passed too easily:
+- Ticket quotes can't hide a nearby "not" or name the wrong speaker, and doubtful ones are pointed out. Audits need a real test file and more than a bracket as evidence.
+- The docs, RAID and handoff checkers report what they can't read, and refuse AI names with a version, and roles in place of a person.
+- Release gates need 30 cases behind the number they check. The database checker compares large whole numbers exactly. `--access` checks every passage a search returned.
+- The invoice checker also catches rows with the currency after each amount.
+- The skill scanner points out git hooks that run by themselves.
+- The personal data scan knows North American phones and Amex, and the change checker sees conditional skips and changed test answers.
+
+Also:
+- Corrected advice on flaky tests, alerts for fast failures, silent nightly jobs, index builds, labels and rank fusion.
+- A second reviewer checked these fixes and found 12 more problems in them, which are fixed too.
+- Every script is tested with damaged files, and CI runs Python 3.9 too.
+- The README puts installation first and says which skills have been tested.
+
 ## 0.16.0, December 29, 2026
 
 Seven fixes after an independent review.
@@ -9,7 +34,7 @@ Seven fixes after an independent review.
 - The cost comparison names a winner only if it beats every other option.
 - The database answer checker no longer accepts a rate that's slightly off. A question can allow rounding with `within`.
 - The invoice checker sends a line with several amounts to a person.
-- The skill scanner finds text hidden in variation selectors and more risky commands, and never calls a skill clean when it skipped a folder.
+- The skill scanner finds text hidden in variation selectors and more risky commands, and never calls a skill clean when it skipped a folder of packages.
 - The GitLab example deploys only after the tests pass.
 
 ## 0.15.0, December 29, 2026

@@ -34,7 +34,7 @@ Making a plan needs access to the cloud account, so ask first, or ask the user f
 Look at these in order:
 
 1. Anything destroyed. Is that intended?
-2. Anything replaced (`-/+`). It's destroyed and made again. For a database or disk, that means the data is gone. Find the field that forces it.
+2. Anything replaced. It's destroyed and made again. The plan marks it `-/+`, or `+/-` when the new one is made first, and says "must be replaced". Search for those words, so you don't miss one. For a database or disk, that means the data is gone. Find the field that forces it.
 3. Anything changed that nobody mentioned. Someone may have edited it by hand.
 4. Access and network changes.
 

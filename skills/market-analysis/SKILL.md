@@ -11,7 +11,7 @@ A table of features with ticks doesn't help anyone decide. A decision does.
 
 ## When to use this
 
-Use this for "who are our competitors", "competitive analysis", "how do we compare with X", "what do people say about our competitors", "is there a market for this", "what are the trends in this space", "analyse their reviews", or before writing a PRD for something others already sell. For what your own customers say use customer-feedback-analysis, and for whether AI fits a process use ai-opportunity-assessment.
+Use this for "who are our competitors", "competitive analysis", "how do we compare with X", "what do people say about our competitors", "is there a market for this", "what are the trends in this space", "analyse their reviews", or before writing a PRD for something others already sell. This is the one for competitors' reviews. For what your own customers say use customer-feedback-analysis, and for whether AI fits a process use ai-opportunity-assessment.
 
 ## 1. Start from the decision
 

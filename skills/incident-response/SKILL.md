@@ -11,7 +11,7 @@ Under pressure people change three things at once, and then nobody knows what he
 
 ## When to use this
 
-Use this for "production is down", "users are getting wrong answers", "it was working yesterday", "the AI suddenly got worse", "we leaked someone's data", "the bill exploded", "write the incident report", "root cause analysis", "RCA" or "write a postmortem". For bugs nobody is hurt by yet, use debugging. For checking before launch use product-engineering-workflow.
+Use this for "production is down", "users are getting wrong answers", "the AI suddenly got worse", "we leaked someone's data", "the bill exploded", "write the incident report", "root cause analysis", "RCA" or "write a postmortem". For bugs nobody is hurt by yet, use debugging. For checking before launch use product-engineering-workflow.
 
 ## Ground rules
 
@@ -39,11 +39,21 @@ Choose the quickest thing that can be undone, even if you don't know the cause:
 
 | Option | Good when | Watch out for |
 |---|---|---|
-| Switch the feature off | It's giving wrong answers or leaking | People need another way to do the job |
+| Cut off access | A key, a link or data got out, or someone's in who shouldn't be | Switching a feature off doesn't stop a stolen key |
+| Switch the feature off | It's giving wrong answers or showing too much | People need another way to do the job |
 | Go back to the last version | It started after a release | Database changes may not go back |
 | Fall back to people or plain rules | The model or provider is the problem | Someone has to have the time |
 | Pause the job, keep the queue | It's saving bad or double data | The backlog afterwards |
 | Limit or cap it | It's cost or load | It hides the cause |
+
+If something leaked, go through these with the user, who has to do them or say yes:
+
+1. Replace every key that could have been seen. Make the new one, switch over, then turn the old one off. Deleting it from the code isn't enough.
+2. Close public links, shared folders and storage. End sessions, and take back access that was given.
+3. Keep the access logs before they expire. They show who saw what, and since when.
+4. Look for what else that key or account could reach.
+
+`security-check` finds how it happened. Then come back here to tell people.
 
 Wrong and running is usually worse than off. Recommend one, say why, and wait for the yes.
 

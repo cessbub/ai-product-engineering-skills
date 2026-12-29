@@ -21,17 +21,19 @@ Before running two at once, separate everything they share:
 
 Two features that change the same files shouldn't run in parallel. Do them one after the other.
 
-When it's merged, look for unsaved work, then remove it:
+When it's merged, look for unsaved work, ignored files included:
 
 ```bash
-git -C ../project-booking status --short
+git -C ../project-booking status --short --ignored
 ```
+
+Lines that start with `!!` are files git ignores, such as `.env` or a local database. Removing the worktree deletes them for good, and git doesn't warn you. Go through the list with whoever made them, and copy out what matters. Installed packages and builds can go. Then:
 
 ```bash
 git worktree remove ../project-booking
 ```
 
-Don't add `--force`. If git refuses, there's something in there nobody has saved.
+Don't add `--force`. If git refuses, there's work in there nobody has committed.
 
 ## Freeing up space
 

@@ -24,7 +24,10 @@ A job that hasn't finished in 26 hours:
 
 ```promql
 time() - max(job_last_success_timestamp_seconds{job="nightly-import"}) > 26 * 3600
+  or absent(job_last_success_timestamp_seconds{job="nightly-import"})
 ```
+
+The second line matters. If the job has never finished, or stopped reporting, the first line returns nothing and the alert stays quiet.
 
 ## Usual mistakes
 

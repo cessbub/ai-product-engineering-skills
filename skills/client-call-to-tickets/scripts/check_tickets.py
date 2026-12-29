@@ -14,6 +14,8 @@ import json
 import re
 import sys
 
+MARK = "<!-- Written by check_tickets.py. Changes here are lost when it runs again. -->"
+
 LISTS = {
     "tickets": ("T", ["title", "why", "priority_reason"]),
     "client_todos": ("C", ["what", "who"]),
@@ -63,6 +65,72 @@ def quote_found(quote, text):
             return False
         pos = i + len(p) + 1
     return True
+
+
+TURNS = re.compile(r"\b(not|never|no|nobody|nothing|none|without|unless|except|cannot|"
+                   r"(do|does|did|is|are|was|were|wo|ca|could|should|would|has|have|had|must|need)nt)\b")
+SHORT_CUT = 8  # words. A longer gap joins two separate remarks.
+
+
+SURE = re.compile(r"^(not|never|nobody|unless|except|without|cannot|\w+nt)$")
+
+
+def hidden_turn(quote, text):
+    """(word, sure) for a word such as "not" that the quote's dots leave out, or None."""
+    parts = [p for p in (plain(p) for p in re.split(r"\.{3,}|\u2026", quote)) if p]
+    padded, pos = f" {text} ", 0
+    for n, part in enumerate(parts):
+        i = padded.find(f" {part} ", pos)
+        if i < 0:
+            return None
+        cut = TURNS.search(padded[pos:i]) if n else None
+        if cut:
+            return cut[0], bool(SURE.match(cut[0])) and len(padded[pos:i].split()) <= SHORT_CUT
+        pos = i + len(part) + 1
+    return None
+
+
+def speakers(raw):
+    """{name: everything they said}, when the transcript marks who's speaking as "Ana: ..."."""
+    said, who, lines = {}, None, []
+    for line in raw.splitlines():
+        voice = line.strip().startswith("<v ")
+        s = re.sub(r"<[^>]+>", "", re.sub(r"^<v ([^>]+)>", r"\1: ", line.strip()))
+        if not s or s == "WEBVTT" or s.isdigit() or "-->" in s:
+            continue
+        m = re.match(r"(\[?\(?\d{1,2}:\d{2}(?::\d{2})?\)?\]?\s*[-\u2013]?\s*)?([^\W\d_][\w.' -]{0,38}?)(\s*[\[(][^\])]*[\])])?:\s*(.*)$", s)
+        lines.append((s, plain(m[2]) if m else None, m[4] if m else s, voice or bool(m and (m[1] or m[3]))))
+    # "The problem is this: ..." looks like a name too. A real one has a time beside it, or speaks more than once.
+    times = {}
+    for _, name, _, _ in lines:
+        times[name] = times.get(name, 0) + 1
+    timed = {name for _, name, _, sure in lines if name and sure}
+    for whole, name, rest, _ in lines:
+        real = name and len(name.split()) <= 4 and (name in timed or times[name] > 1)
+        who, s = (name, rest) if real else (who, whole)
+        if who:
+            said[who] = (said.get(who, "") + " " + plain(s)).strip()
+    return said
+
+
+def speaker_doubt(quote, who, said):
+    """A reason to look again at who said it, when nobody else clearly did."""
+    if not any(quote_found(quote, words) for words in said.values()):
+        return "joins the words of more than one person"
+    name = plain(who)
+    if not any(k == name or name in k.split() or k in name.split() for k in said):
+        return f"is credited to {who}, who isn't one of the speakers ({', '.join(sorted(said))})"
+    return None
+
+
+def wrong_speaker(quote, who, said):
+    """Who really said it, when that's clear and it isn't the person named."""
+    name = plain(who)
+    mine = [k for k in said if name and (k == name or name in k.split() or k in name.split() or k.startswith(name + " ") or name.startswith(k + " "))]
+    if not mine or any(quote_found(quote, said[k]) for k in mine):
+        return None
+    others = [k for k in said if k not in mine and quote_found(quote, said[k])]
+    return others[0] if others else None
 
 
 def filled(v):
@@ -124,7 +192,8 @@ def check_shape(data):
     return bad
 
 
-def check(data, text):
+def check(data, text, said=None, warn=None):
+    warn = [] if warn is None else warn
     bad, ids = check_shape(data), {}
     if bad:
         return bad
@@ -160,6 +229,17 @@ def check(data, text):
                     bad.append(f"{label}: a quote is empty")
                 elif not quote_found(q["quote"], text):
                     bad.append(f'{label}: not in the transcript: "{q["quote"]}"')
+                elif (hidden_turn(q["quote"], text) or ("", False))[1]:
+                    bad.append(f'{label}: the dots leave out "{hidden_turn(q["quote"], text)[0]}", which can turn the meaning around: "{q["quote"]}"')
+                elif filled(q.get("who")) and said and wrong_speaker(q["quote"], q["who"], said):
+                    bad.append(f'{label}: {q["who"]} didn\'t say this, {wrong_speaker(q["quote"], q["who"], said)} did: "{q["quote"]}"')
+                else:
+                    turn = hidden_turn(q["quote"], text)
+                    if turn:
+                        warn.append(f'{label}: the dots leave out "{turn[0]}". Does the quote still mean the same? "{q["quote"]}"')
+                    doubt = speaker_doubt(q["quote"], q["who"], said) if filled(q.get("who")) and said else None
+                    if doubt:
+                        warn.append(f'{label}: "{q["quote"]}" {doubt}')
 
     tickets = data.get("tickets") or []
     for t in tickets:
@@ -272,12 +352,23 @@ def safe_cell(v):
     return "'" + v if v[:1] in ("=", "+", "-", "@") else v
 
 
+CSV_HEAD = ["ID", "Title", "Description", "Priority", "Owner", "Due", "Can't finish without"]
+
+
 def write_csv(d, path):
+    try:
+        with open(path, newline="", encoding="utf-8", errors="replace") as f:
+            if next(csv.reader(f), CSV_HEAD) != CSV_HEAD:
+                sys.exit(f"{path} wasn't written by this script, or comes from an older version. Choose another name, or remove it yourself, so nothing is lost.")
+    except FileNotFoundError:
+        pass
+    except csv.Error:
+        sys.exit(f"{path} wasn't written by this script, or comes from an older version. Choose another name, or remove it yourself, so nothing is lost.")
     names = names_of(d)
     assumed = {x["id"]: x["assumption"] for x in d.get("assumptions") or []}
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["ID", "Title", "Description", "Priority", "Owner", "Due", "Can't finish without"])
+        w.writerow(CSV_HEAD)
         for t in d["tickets"]:
             body = f"Why: {t['why']}\n\nDone when:\n" + "\n".join(f"- {x}" for x in t["done_when"])
             if t.get("not_included"):
@@ -290,6 +381,18 @@ def write_csv(d, path):
             blocked = "; ".join(f"{r}: {names[r]}" for r in t.get("blocked_by") or [])
             row = [t["id"], t["title"], body, t["priority"], t.get("owner") or "", t.get("due") or "", blocked]
             w.writerow([safe_cell(c) for c in row])
+
+
+def save(path, text):
+    """Write a report, unless the file holds something this script didn't write."""
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            if f.read(len(MARK)) != MARK:
+                sys.exit(f"{path} wasn't written by this script, or comes from an older version. Choose another name, or remove it yourself, so nothing is lost.")
+    except FileNotFoundError:
+        pass
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(f"{MARK}\n\n{text}")
 
 
 def main():
@@ -312,16 +415,18 @@ def main():
     for g in gaps(raw):
         print(f"Warning: the transcript jumps from {g}. Part of the call may be missing.")
 
-    bad = check(data, text)
+    warn = []
+    bad = check(data, text, speakers(raw), warn)
+    for w in warn:
+        print(f"Look again: {w}")
     if bad:
         sys.exit(f"{len(bad)} to fix:\n  " + "\n  ".join(bad))
     if a.md:
-        with open(a.md, "w", encoding="utf-8") as f:
-            f.write(markdown(data))
+        save(a.md, markdown(data))
     if a.csv:
         write_csv(data, a.csv)
     counts = ", ".join(f"{len(data[k])} {k.replace('_', ' ')}" for k in LISTS if data.get(k))
-    print(f"All quotes found and all links work. {counts}.")
+    print(f"All quotes found and all links work. {counts}." + (f" {len(warn)} to look at again, above." if warn else ""))
 
 
 if __name__ == "__main__":

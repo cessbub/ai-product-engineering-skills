@@ -26,7 +26,9 @@ If two experts disagree on a case, a model can't be right or wrong about it. Hav
 
 ## 2. Collect the cases
 
-Start with 30 to 50 real ones, with the right answer written by a person who knows. Include ordinary cases in the numbers they really occur, and add the rare ones that matter, marked as added. Include some where the right answer is "I don't know" or "none of these".
+Start with 30 to 50 real ones to learn from, with the right answer written by a person who knows. Include ordinary cases in the numbers they really occur, and add the rare ones that matter, marked as added. Include some where the right answer is "I don't know" or "none of these".
+
+Before you rely on a score for a release, have at least 30 cases of the label or mistake that matters most in the test set. With two urgent messages, finding both looks like 100% and could easily be 40%. Collect more of the rare kind on purpose, and mark them as added.
 
 Put about half away as a test set, before you write a prompt. Look at the other half as often as you like. Use the test set only to check a decision, since every look at it makes it a little less honest.
 
@@ -102,7 +104,7 @@ Check the test set at the end. If it's clearly worse than the first half, you tu
 
 ## 7. Keep it as a gate
 
-- Run the evals whenever the prompt, the model, the data or the code around them changes, and block a release that falls below the line. For labels, `--need urgent:recall=0.95` makes the script fail.
+- Run the evals whenever the prompt, the model, the data or the code around them changes, and block a release that falls below the line. For labels, `--need urgent:recall=0.95` makes the script fail. It also fails with fewer than 30 cases of that label, because a pass would mean very little.
 - Every new failure in real use becomes a case first, then gets fixed.
 - Once a quarter, add fresh cases and drop ones that no longer happen. Real input drifts.
 - Compare with the business number too. A better score and no change there means you measured the wrong thing.

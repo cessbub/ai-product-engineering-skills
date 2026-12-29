@@ -53,7 +53,7 @@ explain (analyze, buffers) select ...;
 | `offset 100000` | It reads and throws away 100,000 rows | "After this ID", in place of a page number |
 | Quick alone and slow together | Locks, or too few connections | Look at what's waiting, and shorten transactions |
 
-Each index makes saving slower, so remove ones nobody uses. Build one on a busy table without locking it (`create index concurrently` in Postgres).
+Each index makes saving slower, so remove ones nobody uses. Build one on a busy table without blocking it, with `create index concurrently` in Postgres. That can't run inside a transaction, and many migration tools open one by default. If it fails, it leaves a broken index behind that still slows down saving, so look for it and drop it.
 
 ## A model call
 

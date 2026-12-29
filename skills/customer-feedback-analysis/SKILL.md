@@ -11,7 +11,7 @@ Feedback is easy to misread. One angry person posts eight times. People ask for 
 
 ## When to use this
 
-Use this for "what are customers complaining about", "analyse these reviews", "voice of customer", "summarise the survey", "what should we build next based on feedback", "look through these support tickets", or competitor reviews. Counts people and not mentions, keeps quotes exact, and says who's missing from the data. For finding AI use cases in a business use ai-opportunity-assessment, and for judging AI outputs use llm-error-analysis.
+Use this for "what are customers complaining about", "analyse these reviews", "voice of customer", "summarise the survey", "what should we build next based on feedback", or "look through these support tickets". For competitors' reviews use market-analysis. Counts people and not mentions, keeps quotes exact, and says who's missing from the data. For finding AI use cases in a business use ai-opportunity-assessment, and for judging AI outputs use llm-error-analysis.
 
 ## 1. Know what you're looking at
 

@@ -43,14 +43,14 @@ Then give it one status:
 
 | Status | Meaning |
 |---|---|
-| `met` | You ran it, or a test you read checks it, and it does what was asked |
+| `met` | You ran it, or you ran a test that checks it and passed, and it does what was asked |
 | `unproven` | The code looks right, and you couldn't run it |
 | `partly` | Some of it works |
 | `different` | It does something other than what was asked |
 | `missing` | You searched and it isn't there, or nothing uses it |
 | `unclear` | The requirement can't be tested, or two sources disagree |
 
-Reading alone never earns `met`.
+Reading alone never earns `met`, and that includes reading a test.
 
 ## 4. Look for what the spec doesn't mention
 

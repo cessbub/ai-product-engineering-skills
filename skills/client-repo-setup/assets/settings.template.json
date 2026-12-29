@@ -5,7 +5,9 @@
       "Bash(npm run lint)",
       "Bash(npm run typecheck)",
       "Bash(git status)",
-      "Bash(git diff *)"
+      "Bash(git diff)",
+      "Bash(git diff --stat)",
+      "Bash(git diff --staged)"
     ],
     "ask": [
       "Bash(git push *)",
@@ -13,9 +15,10 @@
       "Bash(npm publish *)"
     ],
     "deny": [
-      "Read(./.env)",
-      "Read(./.env.*)",
-      "Read(./secrets/**)"
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(!.env.example)",
+      "Read(secrets/**)"
     ]
   }
 }

@@ -22,7 +22,11 @@ STATES = ("draft", "agreed", "replaced")
 FIELDS = ["Status", "Hands over", "Decided", "Not decided", "Assumed", "Checked", "First step"]
 SKIP = {".git", "node_modules", ".next", "dist", "build", ".venv", "venv", "__pycache__"}
 EMPTY = re.compile(r"^(|-+|\?+|tbd|todo|\[.*\])$", re.I)
-MACHINE = re.compile(r"(?i:claude( code)?|chatgpt|gpt[\w.-]*|copilot|cursor|codex|gemini|(the |an )?agent)|AI")
+TOOLS = re.compile(r"claude|chatgpt|gpt[\w.]*|openai|anthropic|copilot|cursor|codex|gemini|llama|mistral|grok|devin|windsurf|opus|sonnet|haiku|fable|github|microsoft|google", re.I)
+PRODUCT = {"code", "ai", "pro", "max", "plus", "mini", "ultra", "flash", "cli", "web", "desktop", "instant", "turbo", "enterprise", "team", "by", "from", "session", "in", "the"}
+HELPERS = {"agent", "bot", "assistant", "model", "llm", "reviewer", "ai"}
+ROLES = {"discovery lead", "product designer", "product researcher", "software engineer", "ai engineer", "data engineer", "data analyst", "reliability engineer",
+         "sre", "support engineer", "hardware engineer", "security checker", "security and privacy checker", "tech lead", "project lead"}
 
 
 def version(path):
@@ -43,6 +47,20 @@ def version(path):
             h.update(os.path.relpath(name, path).encode("utf-8", "surrogateescape") + b"\0")
         h.update(data.replace(b"\r\n", b"\n") + b"\0")
     return h.hexdigest()[:7]
+
+
+def not_a_person(text):
+    """A tool, a version of one, or a role. "Claude" alone counts, and "Claude Dupont" is somebody."""
+    name = re.split(r"[,(]|\s\d{4}-", re.sub(r"[@*_`\[\]]", " ", text))[0]
+    words = [w for w in re.findall(r"[^\W_]+(?:\.\d+)*", name)]
+    if words and words[0].lower() in ("the", "an", "a", "our"):
+        words = words[1:]
+    low = [w.lower() for w in words]
+    if not words:
+        return True
+    if "AI" in words or low[-1] in HELPERS - {"ai"} or " ".join(low) in ROLES:
+        return True
+    return bool(TOOLS.fullmatch(words[0])) and all(TOOLS.fullmatch(w) or w.lower() in PRODUCT or any(c.isdigit() for c in w) for w in words[1:])
 
 
 def cells(line):
@@ -103,8 +121,8 @@ def check_registry(items):
         if status == "agreed":
             if EMPTY.match(a["Agreed by"]):
                 fix.append(f"{what} is agreed, and nobody's name is on it")
-            elif MACHINE.fullmatch(re.split(r"[,(\d]", a["Agreed by"])[0].strip()):
-                fix.append(f"{what} was agreed by {a['Agreed by']}. A person has to do that. If this is a person, write the full name.")
+            elif not_a_person(a["Agreed by"]):
+                fix.append(f"{what} was agreed by {a['Agreed by']}. A person has to do that, so write their full name.")
             if a["now"] and EMPTY.match(a["Version"]):
                 fix.append(f"{what} is agreed and has no version. Stamp it.")
             elif a["now"] and a["Version"] != a["now"]:

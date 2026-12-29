@@ -147,6 +147,18 @@ def build(data):
     return out, notes
 
 
+def save(path, text):
+    """Write a report, unless the file holds something this script didn't write."""
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            if f.read(len(MARK)) != MARK:
+                sys.exit(f"{path} wasn't written by this script, or comes from an older version. Choose another name, or remove it yourself, so nothing is lost.")
+    except FileNotFoundError:
+        pass
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(f"{MARK}\n\n{text}")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("options")
@@ -166,8 +178,7 @@ def main():
     text = "\n".join(out + [""] + [f"- {x}" for x in notes])
     print(text)
     if a.md:
-        with open(a.md, "w", encoding="utf-8") as f:
-            f.write(f"{MARK}\n\n{text}\n")
+        save(a.md, text + "\n")
     return 0
 
 

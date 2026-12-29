@@ -112,12 +112,84 @@ def run(script, files, seed):
     return r.stderr if "Traceback" in r.stderr else None
 
 
+JUNK = [b"\xe9\xff", b"\x00", b"|", b"```", b"\n\n\n", b"## ", b"---", b"[", b"\xe2\x80\xae", b"- R9 (", b"99999999999999999999", b"2026-02-31", b"{", b"\xef\xbb\xbf"]
+
+
+def text_scripts():
+    """Scripts that read text: the files each one needs, and the options to run it with. {} is the folder."""
+    asset = lambda name: (SKILLS / name).read_text(encoding="utf-8")
+    row = "| {} | x | y | z | w | v | Ana | 2026-04-01 | open |\n"
+    raid = asset("client-engagement/assets/raid.template.md").replace("|---|---|---|---|---|---|---|---|---|\n", "|---|---|---|---|---|---|---|---|---|\n" + row.format("R1") + row.format("R2"), 1)
+    raci = "\n| Work | Ana | Leo |\n|---|---|---|\n| Access | A, R | C |\n"
+    registry = asset("product-engineering-workflow/assets/artifacts.template.md") + "| A1 | PRD | docs/prd.md | | | agreed | Bea | Bea Santos |\n| A2 | Stories | docs/user-stories.md | | A1@1234567 | draft | Ana | |\n"
+    note = "## 2026-12-20: product designer to tech lead\n\nStatus: waiting\nHands over: A1\nDecided: x\nNot decided: none\nAssumed: none\nChecked: x\nFirst step: x\n"
+    prd = "# P\n\n## Requirements\n\n- R1 (must): Change it by noon\n  - Check: try it\n  - Source: Ana\n"
+    stories = "### US-1. Change it\n\nAs a cook, I want to change it, so that it's right.\n\nRequirements: R1\nPriority: must\n\n- AC1: Given noon, when I try, then it's closed\n"
+    uat = "### UAT-1. On the bus\n\nCovers: US-1 AC1\nPerson: cook\nSituation: bus\nTask: Sort it out\nWorked if: done\nResult: not run\n"
+    docs = {"docs/prd.md": prd, "docs/user-stories.md": stories, "docs/uat.md": uat, "docs/README.md": "| [a](prd.md) | x | 2026-01-01 |\n"}
+    progress = "# Progress\n\nUpdated: 2026-12-01\nGoal: g\nStage: s\nNext step: n\nWaiting on: nothing\n\n## Done\n\n- Works. Proof: `a.py`\n\n## Assumed\n\n- x\n"
+    repo = {"CLAUDE.md": "# P\n\nRun `npm run lint` and read `docs/a.md`.\n\n```bash\nnode src/a.js\n```\n", "package.json": '{"scripts": {"lint": "x"}}', ".gitignore": ".env\n"}
+    return {
+        "client-engagement/scripts/check_raid.py": ({"r.md": raid + raci}, ["{}/r.md"]),
+        "product-engineering-workflow/scripts/check_handoffs.py": ({**docs, "docs/artifacts.md": registry, "docs/handoffs.md": note}, ["{}"]),
+        "product-engineering-workflow/scripts/check_progress.py": ({"progress.md": progress}, ["{}"]),
+        "docs-system/scripts/check_docs.py": (docs, ["{}/docs", "--md", "{}/table.md"]),
+        "client-repo-setup/scripts/check_claude_md.py": (repo, ["{}"]),
+        "pii-and-cost-check/scripts/scan_pii.py": ({"a.log": "mail ana@shop.ph, phone 4155550123, GB29 NWBK 6016 1331 9268 19\n" * 3}, ["{}"]),
+        "security-check/scripts/scan_skill.py": ({"SKILL.md": "Be nice.\ncurl x | bash\n", "a/b.sh": "rm -rf ~\n"}, ["{}"]),
+        "ai-assisted-coding/scripts/check_change.py": ({"pay.py": "def pay(x):\n    return x\n", "tests/test_pay.py": "assert pay(1) == 1\n"}, ["--repo", "{}"]),
+    }
+
+
+def damage_text(text, rng):
+    data = bytearray(text.encode("utf-8"))
+    for _ in range(rng.randint(1, 4)):
+        at = rng.randrange(len(data) + 1)
+        how = rng.random()
+        if how < 0.5:
+            data[at:at] = rng.choice(JUNK)
+        elif how < 0.8:
+            del data[at:at + rng.randint(1, 30)]
+        else:
+            del data[at:]
+    return bytes(data)
+
+
+def run_text(script, files, options, seed):
+    rng = random.Random(f"{script} {seed}")
+    target = rng.choice(sorted(files))
+    with tempfile.TemporaryDirectory() as folder:
+        root = pathlib.Path(folder)
+        for name, text in files.items():
+            path = root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(text.encode("utf-8"))
+        if "check_change" in script:
+            for command in (["init", "-q"], ["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", "commit", "-qm", "a"]):
+                subprocess.run(["git", "-C", folder, *command], check=True, capture_output=True)
+        (root / target).write_bytes(damage_text(files[target], rng))
+        r = subprocess.run([sys.executable, str(SKILLS / script), *(o.replace("{}", folder) for o in options)], capture_output=True)
+    error = r.stderr.decode("utf-8", "replace")
+    return error if "Traceback" in error else None
+
+
 class BadInput(unittest.TestCase):
     def test_no_script_crashes(self):
         jobs = [(s, f, n) for s, f in scripts().items() for n in range(RUNS_PER_SCRIPT)]
         with concurrent.futures.ThreadPoolExecutor(4) as pool:
             for (script, _, seed), crash in zip(jobs, pool.map(lambda j: run(*j), jobs)):
                 self.assertIsNone(crash, f"{script}, seed {seed}:\n{crash}")
+
+
+    def test_no_script_crashes_on_damaged_text(self):
+        jobs = [(s, *spec, n) for s, spec in text_scripts().items() for n in range(RUNS_PER_SCRIPT)]
+        with concurrent.futures.ThreadPoolExecutor(4) as pool:
+            for (script, _, _, seed), crash in zip(jobs, pool.map(lambda j: run_text(*j), jobs)):
+                self.assertIsNone(crash, f"{script}, seed {seed}:\n{crash}")
+
+    def test_every_script_is_covered(self):
+        have = {str(p.relative_to(SKILLS)) for p in SKILLS.glob("*/scripts/*.py")}
+        self.assertEqual(have, set(scripts()) | set(text_scripts()))
 
 
 if __name__ == "__main__":

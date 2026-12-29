@@ -34,6 +34,8 @@ docs/
   runbook.md              how to run it, fix it and switch it off
 ```
 
+`assets/docs-map.template.md` is a start for the map, and `assets/decisions.template.md` for the decisions.
+
 A project with one or two people can start with the map, the PRD and the decisions. Add the others when someone needs them. If the project already has a structure that works, keep it and connect it.
 
 ## 3. Give each page one job

@@ -61,7 +61,7 @@ Compare the error on the training data with the error on unseen data. Bias means
 | High | Much higher | Both | Better columns first, then more rows |
 | Low | Low, and bad in real use | Tested on the wrong data | Look for a leak, or a change since the data was collected |
 
-"High" compared with what? Use how well a person does it, or the baseline. If two trained people give the same answer only 85% of the time, 95% isn't available.
+"High" compared with what? Use how well a person does it, or the baseline. When people assigned the labels, check how often two of them agree. If it's only 85%, the labels themselves are doubtful, so distrust a much higher score and fix the definition first. This doesn't apply when the answer is something that happened, such as a customer leaving.
 
 To find out if more data would help, train on a quarter, half, and all of it, and plot both errors. If the gap is still closing at the end, more rows will help. If both lines are flat, they won't.
 

@@ -24,7 +24,7 @@ RULES = [
     ("READ", "turns off permission checks", re.compile(
         r"dangerously-skip-permissions|bypassPermissions|dangerouslyDisableSandbox|--no-verify\b", re.I)),
     ("READ", "downloads something and runs it", re.compile(
-        r"(curl|wget)\b[^\n|]*(\|[^\n|]*)*\|\s*(sudo\s+)?(\S*/)?(env\s+)?((ba|z|da|k)?sh|python[\d.]*|node|perl|ruby|php|osascript)\b|(ba|z)?sh\s+<\(\s*(curl|wget)\b|eval\s+[\"']?\$\(\s*(curl|wget)\b", re.I)),
+        r"(curl|wget)\b[^\n|]*(\|[^\n|]*)*\|\s*(sudo\s+(-\S+\s+)*)?(\S*/)?(env\s+)?((ba|z|da|k)?sh|python[\d.]*|node|perl|ruby|php|osascript)\b(?!\s+-(c|m|e|ne|pe|r|p)\b)|(ba|z)?sh\s+<\(\s*(curl|wget)\b|eval\s+[\"']?\$\(\s*(curl|wget)\b", re.I)),
     ("READ", "touches keys or passwords", re.compile(
         r"\.ssh/|\.aws/credentials|\.netrc|find-generic-password|id_rsa|id_ed25519|Login Data|\.claude/\.credentials", re.I)),
     ("READ", "deletes or overwrites widely", re.compile(
@@ -48,6 +48,8 @@ def hidden_in(line):
         if is_selector(ch):
             # One is normal after an emoji, a symbol or a Chinese character. Anywhere else, or several in a row, can carry a message.
             before = line[n - 1] if n else " "
+            if before in "0123456789#*" and line[n + 1:n + 2] == "\u20e3":  # a keycap, such as 1 in a box
+                continue
             if ord(before) < 0x2000 or is_selector(before):
                 found.append(unicodedata.name(ch, f"U+{ord(ch):04X}"))
         elif 0xE0000 <= ord(ch) <= 0xE007F or ch in HIDDEN:
@@ -71,6 +73,9 @@ def scan(root):
                 inside = os.path.join(folder, name)
                 if name == ".git":
                     skipped.append(f"{inside} (git's own folder)")
+                    hooks = os.path.join(inside, "hooks")
+                    live = [h for h in sorted(os.listdir(hooks)) if not h.endswith(".sample")] if os.path.isdir(hooks) else []
+                    findings += [("READ", os.path.join(hooks, h), 0, "a git hook, which runs by itself", "read it before you use git here") for h in live]
                 elif not os.path.islink(inside):
                     findings.append(("READ", inside, 0, "a folder that wasn't scanned", f"{sum(len(f) for _, _, f in os.walk(inside))} files. Ask why it's there, and scan it by itself"))
             dirs[:] = sorted(d for d in dirs if d not in SKIP)

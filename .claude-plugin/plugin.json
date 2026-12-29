@@ -1,6 +1,6 @@
 {
   "name": "ai-product-engineering-skills",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "description": "A Claude Code workflow for building AI products: product discovery, product design, AI engineering, data engineering, software engineering, operations, development quality and client work.",
   "author": { "name": "Cess", "url": "https://princessventures.com" },
   "license": "MIT",

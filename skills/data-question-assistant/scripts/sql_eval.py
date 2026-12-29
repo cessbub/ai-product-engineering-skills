@@ -90,21 +90,27 @@ def run(db, sql, seconds):
 def value(v):
     if isinstance(v, bool):
         return int(v)
-    if isinstance(v, (int, float)):
-        return float(v) + 0.0
+    if isinstance(v, int):
+        return v if abs(v) < 10 ** 300 else str(v)
+    if isinstance(v, float):
+        return v + 0.0
     return v
 
 
 def close(a, b, within):
     """Exact, apart from the last digits a computer gets wrong. A question can allow more with "within"."""
     if isinstance(a, (int, float)) and isinstance(b, (int, float)):
-        return abs(a - b) <= within + 1e-9 if within else math.isclose(a, b, rel_tol=1e-9, abs_tol=1e-12)
+        if within:
+            return abs(a - b) <= within + 1e-9
+        if isinstance(a, int) and isinstance(b, int):
+            return a == b
+        return math.isclose(a, b, rel_tol=1e-12, abs_tol=1e-12)
     return a == b
 
 
 def same_rows(want, got, ordered, within):
     # Text decides the order first, so two numbers that differ in the last digit can't swap rows.
-    key = lambda row: ([(str(type(v)), str(v)) for v in row if not isinstance(v, (int, float))], [float(f"{v:.8g}") for v in row if isinstance(v, (int, float))])
+    key = lambda row: ([(str(type(v)), str(v)) for v in row if not isinstance(v, (int, float))], [float(f"{v:.11g}") for v in row if isinstance(v, (int, float))])
     if not ordered:
         want, got = sorted(want, key=key), sorted(got, key=key)
     return all(close(a, b, within) for x, y in zip(want, got) for a, b in zip(x, y))

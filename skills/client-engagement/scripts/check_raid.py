@@ -17,7 +17,7 @@ KINDS = {"risks": ("What could happen", "Early sign", "What we do"), "assumption
          "issues": ("What's wrong", "Next step"), "dependencies": ("We need", "From", "Holds up")}
 EMPTY = re.compile(r"^(|-+|\?+|n/?a|none|tbd|tbc|todo|unknown|\[.*\])$", re.I)
 SEVERAL = re.compile(r",|/|&|\+|\band\b|\bor\b", re.I)
-GROUPS = re.compile(r"^(the\s+)?(team|everyone|everybody|all|us|we|them|it|client|dev(eloper)?s|engineering|finance|management)(\s+team)?$", re.I)
+GROUPS = re.compile(r"^(the\s+)?(team|everyone|everybody|all|us|we|them|it|client|dev(eloper)?s|engineering|finance|management|legal|sales|support|marketing|operations|ops|hr)$|\b(team|department|dept|group|squad|staff|people)$", re.I)
 
 
 def tables(text):
@@ -28,7 +28,9 @@ def tables(text):
         s = line.strip()
         if s.startswith("```"):
             fenced = not fenced
-        if not fenced and s.startswith("|"):
+        # The outer pipes are optional in Markdown, so a line of dashes and pipes below also makes a table.
+        divider = lambda x: "|" in x and "-" in x and re.fullmatch(r"[\s|:-]+", x)
+        if not fenced and (s.startswith("|") or "|" in s and (rows is not None or n < len(lines) and divider(lines[n]))):
             cells = [c.replace("\0", "|").strip().strip("*").strip() for c in s.replace("\\|", "\0").strip("|").split("|")]
             if rows is None:
                 rows = [(n, cells)]
@@ -74,7 +76,7 @@ def check_raid(kind, columns, rows, today):
             fix.append(f"{name} has no owner")
         elif SEVERAL.search(owner):
             fix.append(f"{name} has more than one owner ({owner}). Name one.")
-        elif GROUPS.match(owner):
+        elif GROUPS.search(owner):
             fix.append(f"{name}: \"{owner}\" isn't a person. Who would you call?")
         date = None
         try:
@@ -96,7 +98,7 @@ def check_raci(columns, rows):
     for p in people:
         if EMPTY.match(p):
             fix.append("a column has no name")
-        elif GROUPS.match(p):
+        elif GROUPS.search(p):
             look.append(f"\"{p}\" isn't a person. Who would you call?")
     for n, cells in rows:
         work = cells[0] or f"line {n}"
@@ -135,7 +137,7 @@ def main():
     except (OSError, UnicodeDecodeError) as e:
         print(f"Can't read {a.file}: {e}", file=sys.stderr)
         return 1
-    fix, look, live, known = [], [], [], 0
+    fix, look, live, known, unknown = [], [], [], 0, []
     for heading, columns, rows in tables(text):
         if columns and columns[0].lower() == "work" and len(columns) > 1:
             known += 1
@@ -145,9 +147,13 @@ def main():
             known += 1
             f, l, o = check_raid(heading.lower(), columns, rows, today)
             fix, look, live = fix + f, look + l, live + o
+        elif rows:
+            kept = {c.lower() for c in columns} & {"owner", "status", "next step", "what's wrong"}
+            (unknown if kept else look).append(f"The table under \"{heading or 'no heading'}\" wasn't checked ({len(rows)} rows). Use the heading Risks, Assumptions, Issues or Dependencies, or start the first column with Work.")
     if not known:
         print("No RAID or RACI table found. The headings should be Risks, Assumptions, Issues and Dependencies, or the first column Work.")
         return 1
+    fix += unknown
     if len(live) > 15:
         look.append(f"{len(live)} open lines is a lot to follow. Close or merge some.")
     if live:

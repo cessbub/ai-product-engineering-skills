@@ -95,7 +95,7 @@ Save what the search returned for each question, then run:
 python3 <skill-folder>/scripts/retrieval_eval.py questions.jsonl results.jsonl --k 5,10,20
 ```
 
-The script shows how often every needed passage was in the top results, for each kind of question, and lists the misses with the rank of the missing passage. It also fails if anyone was given a passage they aren't allowed to see. The format is in `references/design-choices.md`.
+The script shows how often every needed passage was in the top results, for each kind of question, and lists the misses with the rank of the missing passage. It also fails if anyone was given a passage listed as `forbidden` for that question. That covers only the ones you thought of, so for private documents also pass `--access access.jsonl`, with the groups that may see each passage. Then every passage that comes back is checked. The format is in `references/design-choices.md`.
 
 Fix the search first. Then test the answers, using only questions whose passages arrived, so you know which half failed:
 

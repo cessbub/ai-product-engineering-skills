@@ -20,7 +20,7 @@ Claude is already good at these jobs when everything fits on a few pages and the
 
 What the skills added in these runs:
 
-- Quotes, code lines and counts checked by a script, so a made-up one can't get through
+- Quotes, code lines and counts looked up by a script, which catches most made-up ones
 - The same files each time, ready for the next step
 - A before and after for the search itself in the policy assistant: 25 of 40 questions found every policy they needed before, and 40 of 40 after
 
@@ -51,6 +51,10 @@ These ran on the [example projects](../examples/README.md), with no comparison r
 | `teach-me-the-code` | A session of three turns. It accepted a right answer and refused the wrong reason given for it, and proved why. Asked to write a false claim for an interview, it said no and wrote a true version. |
 
 The models in those projects are stand-ins, so none of this shows how accurate a real one would be.
+
+## Not tested yet: the changes in 0.17.0
+
+An independent review found about 30 more problems after the first seven. The changes to scripts have tests. The changes to instructions, such as confirming who owns an account or cutting off access after a leak, haven't been tried on a task.
 
 ## Not tested yet: the parts added in 0.15.0
 
@@ -107,7 +111,7 @@ You can repeat it with `python3 tests/loading/run.py`.
 
 These older tests gave Claude every description in full and asked which skill fits. That's easier than a real session, so trust the table above more.
 
-A smaller model saw only the skill descriptions and 20 phrases: the 14 in the README, one more for the workflow skill, and 5 that need no skill, such as "fix the typo in the footer". It picked the right skill for all 15 and none for the other 5.
+A smaller model saw only the skill descriptions and 20 phrases: the 14 that were in the README then, one more for the workflow skill, and 5 that need no skill, such as "fix the typo in the footer". It picked the right skill for all 15 and none for the other 5.
 
 The persona phrases took two tries. "Act as a careful teammate" matched nothing and "act as my project lead" was a weak guess, so I renamed the first one to tech lead and listed every persona in the description. Then all six worked, and "act like a pirate" still matched nothing. In one full run as the data engineer, Claude read only the skill it needed, tested on a copy, and answered the question without changing anything.
 

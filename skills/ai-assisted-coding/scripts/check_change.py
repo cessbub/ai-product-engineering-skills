@@ -20,10 +20,10 @@ CODE = re.compile(r"\.(py|js|jsx|ts|tsx|mjs|cjs|go|rs|rb|java|kt|swift|php|cs|c|
 TEST = re.compile(r"(^|/)(tests?|__tests__|specs?|e2e)/|(^|/)test_[^/]+$|[._-](test|spec|tests)\.[^/]+$|(Test|Tests|Spec)\.[a-z]+$")
 PACKAGES = re.compile(r"(^|/)(package\.json|requirements[^/]*\.txt|pyproject\.toml|Cargo\.toml|go\.mod|Gemfile|composer\.json|Podfile|pubspec\.yaml)$")
 CHECKS = re.compile(r"\bassert\w*\b|\bexpect\s*\(|\.should\b|\bXCTAssert\w*|\brequire\.\w+\(t\b")
-SKIPS = re.compile(r"\b(it|test|describe|context)\.(skip|only|todo)\b|\b(xit|xdescribe|xtest|fit|fdescribe)\s*\(|@(pytest\.mark\.)?(skip|xfail|unittest\.skip|Disabled|Ignore)\b"
+SKIPS = re.compile(r"\b(it|test|describe|context|suite)\.(skip(If)?|only|todo|runIf|fixme|failing)\b|\b(xit|xdescribe|xtest|fit|fdescribe)\s*\(|@(pytest\.mark\.)?(skip(if)?|xfail|unittest\.skip(If|Unless)?|Disabled|Ignore)\b"
                    r"|@unittest\.skip|\bpytest\.skip\(|\bself\.skipTest\(|\bt\.Skip\(|\bXCTSkip\b")
 SILENCED = re.compile(r"@ts-(ignore|nocheck|expect-error)|eslint-disable|#\s*noqa|#\s*type:\s*ignore|\bas any\b|swiftlint:disable|#\[allow\(|//\s*nolint|--no-verify")
-SWALLOWED = re.compile(r"\bexcept(\s+\w+)?\s*:\s*pass\b|catch\s*(\([^)]*\))?\s*\{\s*\}|\.catch\(\s*\(\s*\w*\s*\)\s*=>\s*(\{\s*\}|null|undefined)\s*\)")
+SWALLOWED = re.compile(r"\bexcept\b[^\n:]*:\s*(pass|\.\.\.|continue)\b|\bexcept\b[^\n:]*:\s*\.\.\.|catch\s*(\([^)]*\))?\s*\{\s*\}|\.catch\(\s*\(\s*\w*\s*\)\s*=>\s*(\{\s*\}|null|undefined)\s*\)")
 LEFTOVER = re.compile(r"\b(TODO|FIXME|HACK|XXX)\b|\bnot implemented\b|\bNotImplementedError\b|\bdebugger;|\bbreakpoint\(\)", re.I)
 
 
@@ -102,6 +102,18 @@ def main():
         before, after = (sum(len(CHECKS.findall(x)) for x in group) for group in (f["removed"], [x for _, x in f["added"]]))
         if before > after:
             first.append(f"{path}  has fewer checks than before ({before} removed, {after} added)")
+        # The same check with another expected value: a real change of plan, or a test bent to fit the code.
+        shape = lambda x: re.sub(r"\d[\d_.]*|\"[^\"]*\"|'[^']*'|\b(True|False|None|true|false|null)\b", "#", re.sub(r"\.(not\.)?(to|should)[A-Z]\w*\(.*$", ".to#", " ".join(x.split())))
+        # An expected value can also stand alone on the next line, as in "== 40".
+        checks = lambda x: CHECKS.search(x) or re.match(r"\s*(==|!=|<=?|>=?|is)\s", x)
+        old = {}
+        for x in f["removed"]:
+            if checks(x):
+                old.setdefault(shape(x), []).append(" ".join(x.split()))
+        for n, line in f["added"]:
+            was = old.get(shape(line), [])
+            if checks(line) and was and " ".join(line.split()) not in was:
+                first.append(f"{path}:{n}  what a test expects was changed: {was.pop(0)[:60]}  ->  {line.strip()[:60]}")
     for path, f in sorted(counted.items()):
         if re.search(r"(^|/)\.env(\.(?!example|sample|template)[\w.]+)?$", path) and not f["gone"]:
             first.append(f"{path}  a settings file that may hold secrets")
@@ -112,7 +124,7 @@ def main():
                 if rule.search(line):
                     look.append(f"{path}:{n}  {what}: {line.strip()[:80]}")
         joined = "\n".join(x for _, x in f["added"])
-        if re.search(r"except[^\n]*:\s*\n\s*pass\b|catch\s*(\([^)]*\))?\s*\{\s*\n\s*\}", joined):
+        if re.search(r"except[^\n]*:\s*\n\s*(pass\b|\.\.\.|continue\b)|catch\s*(\([^)]*\))?\s*\{\s*\n\s*\}", joined):
             look.append(f"{path}  an error is caught and ignored")
     for path, f in sorted(counted.items()):
         if PACKAGES.search(path) and f["added"]:

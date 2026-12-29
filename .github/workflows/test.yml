@@ -6,20 +6,32 @@ on:
 permissions:
   contents: read
 jobs:
-  test:
+  python:
+    # Fixed to a system that still has Python 3.9, the oldest version the scripts promise.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m unittest discover -s tests -v
+      - run: python skills/client-repo-setup/scripts/check_claude_md.py .
+  node:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: python -m unittest discover -s tests -v
       - run: node --test skills/document-extraction/assets/verify-extraction.test.ts
       - run: npm test
         working-directory: examples/invoice-intake
       - run: npm test
         working-directory: examples/policy-assistant
-      - run: python skills/client-repo-setup/scripts/check_claude_md.py .
+      - run: npx --yes @anthropic-ai/claude-code plugin validate .

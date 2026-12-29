@@ -54,6 +54,14 @@ It shows how much of the budget is gone, how fast it's going, and when it would 
 - Going too fast: find out why before the next risky change.
 - Gone: only fixes go out until it recovers. The owner decides, and writes down any exception.
 
-Alert on how fast the budget is going. A short dip needs no one. A steady leak needs someone today.
+Alert on how fast the budget is going. "Speed 1" uses it up exactly at the end of the period.
+
+| Speed | Over | For a 30-day aim, that's | Do |
+|---|---|---|---|
+| 14 or more | The last hour, and still in the last 5 minutes | 2% of the month gone in an hour | Wake someone now |
+| 6 or more | The last 6 hours, and still in the last 30 minutes | 5% of the month gone in 6 hours | Wake someone now |
+| 1 or more | The last 3 days | On course to run out | A ticket for today |
+
+These are common starting points, so adjust them to your own traffic. At 99.9%, being fully down for 30 minutes uses about 70% of the month, so don't wait for a daily report. The script reads whole days and can't give these alerts. Set them up in the monitoring tool.
 
 With only a few requests a day, one failure can use up a whole month. Use a longer period, or read each failure by hand.

@@ -5,7 +5,7 @@
   retrieval_eval.py questions.jsonl results.jsonl --k 10 --split test --min 0.9
 
 Shows how often every needed passage was in the top k. Exits 1 if anyone was
-given a forbidden passage, a question has no result, or --min isn't met.
+given a passage they may not see, a question has no result, or --min isn't met.
 """
 import argparse
 import json
@@ -65,6 +65,7 @@ def main():
     p.add_argument("--k", default="5,10,20", help="cut-offs to compare, such as 5,10,20")
     p.add_argument("--split", help="only this split, such as dev or test")
     p.add_argument("--index", help="text file with every passage id in the index, to catch renamed ones")
+    p.add_argument("--access", help='JSON lines with who may see each passage: {"id": "pay#1", "groups": ["finance"]}. Then each question needs "as", the groups of the person asking')
     p.add_argument("--min", type=float, help="lowest share allowed at the largest k, from 0 to 1")
     a = p.parse_args()
     try:
@@ -96,6 +97,16 @@ def main():
         if used - known:
             sys.exit("These passages are in the questions and not in the index:\n  " + "\n  ".join(sorted(used - known)))
 
+    allowed = {}
+    if a.access:
+        for row in read(a.access):
+            if not names(row.get("groups")):
+                sys.exit(f'{a.access}: {row["id"]} needs a "groups" list. Leaving it out would hide a leak.')
+            allowed[row["id"]] = set(row["groups"])
+        for q in questions:
+            if not names(q.get("as")):
+                sys.exit(f'{a.questions}: {q["id"]} needs "as", the groups of the person asking, because you passed --access')
+
     leaks, absent, misses = [], [], []
     hits, totals, uncovered = defaultdict(int), defaultdict(int), 0
     for q in questions:
@@ -108,6 +119,13 @@ def main():
         passages = results[q["id"]]
         # Any rank counts as a leak, because the person's search returned it.
         leaks += [f"{q['id']}: {x} at rank {passages.index(x) + 1}" for x in forbidden if x in passages]
+        for n, x in enumerate(passages if a.access else [], 1):
+            if x in forbidden:
+                continue
+            if x not in allowed:
+                leaks.append(f"{q['id']}: {x} at rank {n} has no access list, so nobody knows who may see it")
+            elif not allowed[x] & set(q["as"]):
+                leaks.append(f"{q['id']}: {x} at rank {n} is for {', '.join(sorted(allowed[x])) or 'nobody'}, and this person is in {', '.join(q['as']) or 'no group'}")
         if not need:
             uncovered += 1
             continue
@@ -146,6 +164,10 @@ def main():
     if leaks:
         print("\nFORBIDDEN passages returned:\n  " + "\n  ".join(leaks))
         failed = True
+    if not a.access:
+        some = any(q.get("forbidden") for q in questions)
+        print("\nAccess was checked only for the passages listed as forbidden." if some else "\nACCESS WASN'T CHECKED, so this can't tell you if anyone saw something private.")
+        print("If some passages are private, use --access to check every passage that came back.")
     if a.min is not None:
         share = sum(hits[x, ks[-1]] for x in totals) / total if total else 0
         ok = total > 0 and share >= a.min

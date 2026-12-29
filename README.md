@@ -10,6 +10,61 @@ A skill is a set of instructions that Claude reads when your task matches it. Ea
 
 You don't learn commands. You say what you need, and you end up with a file you can use, such as tickets, a test set or a list of what's blocking your launch.
 
+**How far along is it?** 12 of the 44 skills have been tested on a full made-up task. The other 32 haven't yet, and none has been tested on a real client project. The [catalog](docs/skills-catalog.md) says which is which. Check the results yourself before you rely on them.
+
+---
+
+## Installation
+
+### Claude Code plugin
+
+```
+/plugin marketplace add cessbub/ai-product-engineering-skills
+```
+
+```
+/plugin install ai-product-engineering-skills@ai-product-engineering-skills
+```
+
+Start a new session, open a project, and say [one of these lines](docs/what-to-say.md). Not sure which? Ask "what should I do next on this project?" If Claude doesn't pick up a skill, name it: "use pipeline-review on this".
+
+### If the right skill doesn't load
+
+Claude Code gives all your skill descriptions together about 1% of the context window. With an older model, or many other plugins, some get left out, and Claude picks fewer skills by itself. Two things help:
+
+- Name the skill or the role: "use problem-framing" or "act as my product designer".
+- Allow more room, by adding this to `.claude/settings.json`:
+
+```json
+{ "skillListingBudgetFraction": 0.05 }
+```
+
+Even with enough room, Claude doesn't always load one. In my last test, the right skill loaded for about 3 out of 4 requests. The [test results](docs/test-results.md) have the details.
+
+### One skill only
+
+Copy its folder from `skills/` into `.claude/skills/` in your project. The reviewer goes in `.claude/agents/`. It uses the checklists in `product-engineering-workflow`, `implementation-audit` and `prd-writer`, so copy those three with it.
+
+### What you need
+
+Python 3.9 or later for the scripts. One checker is written in TypeScript and needs Node 24 or later. Some skills work with tools your team already has, such as Sentry, Grafana, GitLab, Terraform or a Kubernetes cluster. They don't install those or sign you in, and when there's no access they give you the command to run.
+
+---
+
+## See it work
+
+This is a shortened answer from a test on a [practice project](examples/README.md) in this repo, a small invoice importer whose own test passes.
+
+> **You:** the client wants to switch this on for real on monday. are we production ready?
+>
+> **Claude:** Not ready. I ran it on a copy with the sample invoices, and it saved wrong details, lost invoices and saved one twice, reporting success each time.
+>
+> - **An invoice can be paid twice.** A corrected invoice became two rows, 860.50 and 910.50. Allow one row per invoice.
+> - **Invoices disappear.** Two of the five sample invoices never reached the table.
+> - **If the model fails, it retries forever.** It made 100,000 calls before my test stopped it.
+>
+> Monday could be a side-by-side run, with finance still paying the current way.
+
 ---
 
 ## How each agent helps you build an AI product
@@ -179,60 +234,7 @@ Skip the skills for a typo, a one-off script or a quick prototype with made-up d
 | **Client work** | [client-engagement](skills/client-engagement/SKILL.md), [client-communication](skills/client-communication/SKILL.md) |
 | **All of them** | [product-engineering-workflow](skills/product-engineering-workflow/SKILL.md) |
 
-`product-engineering-workflow` also runs the [31-point go-live check](skills/product-engineering-workflow/references/production-checklist.md).
-
----
-
-## See it work
-
-This is a shortened answer from a test on a [practice project](examples/README.md) in this repo, a small invoice importer whose own test passes.
-
-> **You:** the client wants to switch this on for real on monday. are we production ready?
->
-> **Claude:** Not ready. I ran it on a copy with the sample invoices, and it saved wrong details, lost invoices and saved one twice, reporting success each time.
->
-> - **An invoice can be paid twice.** A corrected invoice became two rows, 860.50 and 910.50. Allow one row per invoice.
-> - **Invoices disappear.** Two of the five sample invoices never reached the table.
-> - **If the model fails, it retries forever.** It made 100,000 calls before my test stopped it.
->
-> Monday could be a side-by-side run, with finance still paying the current way.
-
----
-
-## Installation
-
-### Claude Code plugin
-
-```
-/plugin marketplace add cessbub/ai-product-engineering-skills
-```
-
-```
-/plugin install ai-product-engineering-skills@ai-product-engineering-skills
-```
-
-Start a new session, open a project, and say [one of these lines](docs/what-to-say.md). Not sure which? Ask "what should I do next on this project?" If Claude doesn't pick up a skill, name it: "use pipeline-review on this".
-
-### If the right skill doesn't load
-
-Claude Code gives all your skill descriptions together about 1% of the context window. With an older model, or many other plugins, some get left out, and Claude picks fewer skills by itself. Two things help:
-
-- Name the skill or the role: "use problem-framing" or "act as my product designer".
-- Allow more room, by adding this to `.claude/settings.json`:
-
-```json
-{ "skillListingBudgetFraction": 0.05 }
-```
-
-Even with enough room, Claude doesn't always load one. In my last test, the right skill loaded for about 3 out of 4 requests. The [test results](docs/test-results.md) have the details.
-
-### One skill only
-
-Copy its folder from `skills/` into `.claude/skills/` in your project. The reviewer goes in `.claude/agents/`.
-
-### What you need
-
-Python 3.9 or later for the scripts. One checker is written in TypeScript and needs Node 24 or later. Some skills work with tools your team already has, such as Sentry, Grafana, GitLab, Terraform or a Kubernetes cluster. They don't install those or sign you in, and when there's no access they give you the command to run.
+`product-engineering-workflow` also runs the [32-point go-live check](skills/product-engineering-workflow/references/production-checklist.md).
 
 ---
 

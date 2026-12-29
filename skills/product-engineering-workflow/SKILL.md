@@ -94,7 +94,7 @@ Match the effort to the risk. A two-day prototype with made-up data needs stage 
 
 **After going live:** the business number, chosen with `product-metrics`, is compared with what it was before. A named person reads a sample of outputs each week, every new failure becomes an eval, and the checklist is gone through again after a big change.
 
-If the user wants to go past a gate, say what the risk is in one line and carry on. It's their call. Record it in `CLAUDE.md` under open risks. There are two exceptions. Real personal data needs a clear yes from whoever owns it. A decision about someone's money, health, job, rights or safety needs a person making the final call.
+If the user wants to go past a gate, say what the risk is in one line and carry on. It's their call. Record it in `progress.md` under "Risks we accepted". There are two exceptions. Real personal data needs a clear yes from whoever owns it. A decision about someone's money, health, job, rights or safety needs a person making the final call.
 
 ## What to report
 

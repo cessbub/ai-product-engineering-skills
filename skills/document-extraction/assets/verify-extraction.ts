@@ -125,14 +125,20 @@ function labelAt(source: string, at: number): string {
 
 const trimToken = (t: string) => t.replace(/^(?:[,'/_-]|\.(?!\d))+|[.,'/_-]+$/g, "");
 
+/** Written after an amount in many countries, without being a code. */
+const LOCAL_MONEY = /^(?:kr|z\u0142|rs|lei|ft|k\u010d|dh|tl|rm|rp)$/iu;
+const MONEY_WORD = new RegExp(`^\\s?(?:(?:${CURRENCY})(?![\\p{L}])|(?:kr|z\\u0142|rs|lei|ft|k\\u010d|dh|tl|rm|rp)(?![\\p{L}]))`, "iu");
+
 /** Another number later on the same line with no label of its own, as in "Total 100.00 20.00 120.00". */
 function crowdedBy(source: string, at: number): string | null {
   const lineEnd = source.indexOf("\n", at);
   const rest = source.slice(at, lineEnd < 0 ? undefined : lineEnd);
   for (const m of [...rest.matchAll(TOKEN)].slice(1)) {
     const next = rest.slice(m.index + m[0].length);
-    // "2 items" says what it counts. A number alone doesn't.
-    if (labelAt(source, at + m.index) === "" && !/^\s?\p{L}/u.test(next)) return trimToken(m[0]);
+    const own = labelAt(source, at + m.index);
+    // "2 items" says what it counts. A number alone, or with a currency, doesn't.
+    const counted = /^\s?\p{L}/u.test(next) && !MONEY_WORD.test(next);
+    if ((own === "" || LOCAL_MONEY.test(own)) && !counted) return trimToken(m[0]);
   }
   return null;
 }

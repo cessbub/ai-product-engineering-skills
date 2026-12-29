@@ -91,24 +91,6 @@ The same Claude becomes a different persona when it loads different skills. Ther
 
 Each persona also has a first question it asks and things it won't do. The data engineer won't test on a live database, and the discovery lead won't promise a date. They're all in [personas.md](skills/product-engineering-workflow/references/personas.md).
 
-### The product designer, up close
-
-This persona speaks for the person who'll use the product, from the first PRD to the last user test.
-
-| Step | What Claude does | What you have at the end |
-| --- | --- | --- |
-| **1. Understand** | Reads the evidence, and separates what's decided, learned and assumed | One real situation, with what it costs someone |
-| **2. Write the PRD** | Asks at most five questions, then writes requirements with a check and a source | What's in, what's out, and what happens when the AI is wrong |
-| **3. Map the journey** | Starts before the feature and ends after it | Where people are, and what goes wrong there |
-| **4. Write user stories** | Adds the moments people forget: the first time, a mistake, no permission, an unsure AI | Stories two people would build the same way |
-| **5. Plan UAT** | Turns stories into everyday situations, with tasks that don't give away the steps | Scenarios, who to invite, and a script for the session |
-| **6. Test with people** | Rehearses first, then helps you record what people did and said | A result with a real person's name on it |
-| **7. Connect the docs** | Links every requirement to its story and its test | A table that shows what nobody has covered |
-
-It won't invent what a user said, and it won't mark a test as passed that no person ran. A script checks both the links and the names.
-
-**The reviewer is the one persona that's a separate agent.** Whoever builds something tends to agree with themselves. The reviewer hasn't seen the work being done, and isn't given the tools to edit it.
-
 ---
 
 ## The handoff protocol

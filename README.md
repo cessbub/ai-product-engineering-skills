@@ -250,13 +250,26 @@ Skip the skills for a typo, a one-off script or a quick prototype with made-up d
 
 ---
 
-## Changing a skill
+## Contributing
 
-[CLAUDE.md](CLAUDE.md) has the rules for this repo. The short version:
+Contributions are welcome, and you don't have to write code. The most useful thing you can send is a time a skill got something wrong.
 
-1. Fix something that went wrong for real. Good advice alone doesn't qualify.
-2. Keep `SKILL.md` short, and give the reason for each rule.
-3. Add a test, then run both of these:
+| You have | Do this |
+| --- | --- |
+| A skill that gave a bad answer, or didn't load | [Open an issue](https://github.com/cessbub/ai-product-engineering-skills/issues/new) with what you typed, what happened and what you expected |
+| A script that said "nothing to fix" when something was wrong | Open an issue with a small made-up file that shows it |
+| A typo, or something that's hard to follow | Open a pull request |
+| An idea for a new skill | Open an issue first, and check [what's left out on purpose](docs/scope.md) |
+
+**Never share real client or customer data.** Swap names, numbers and documents for made-up ones, in the same format.
+
+### Sending a change
+
+1. Fork the repo and make a branch.
+2. Fix one thing that really went wrong. Good advice alone doesn't qualify, because Claude already knows most of it.
+3. Keep `SKILL.md` short, write it in your own words, and give the reason for each rule.
+4. If you changed a script, add a test that fails without your fix.
+5. Run these two:
 
 ```bash
 python3 -m unittest discover -s tests
@@ -265,6 +278,10 @@ python3 -m unittest discover -s tests
 ```bash
 node --test skills/document-extraction/assets/verify-extraction.test.ts
 ```
+
+6. Add a line to `CHANGELOG.md`, then open a pull request that says what went wrong and how you checked the fix.
+
+If AI helped you write it, that's fine. Read it all yourself first. [CLAUDE.md](CLAUDE.md) has the full rules, and Claude Code reads them by itself when you open the repo.
 
 ---
 

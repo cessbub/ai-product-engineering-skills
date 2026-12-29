@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.17.4, December 29, 2026
+
+- The README has a section on contributing.
+
 ## 0.17.3, December 29, 2026
 
 - Shorter README, catalog and test results.

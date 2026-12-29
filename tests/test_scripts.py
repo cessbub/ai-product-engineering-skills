@@ -53,7 +53,7 @@ class SkillFiles(unittest.TestCase):
         names = [p.name for p in SKILLS.iterdir() if p.is_dir()]
         for name in names:
             self.assertIn(f"](skills/{name}/SKILL.md)", readme)
-        self.assertEqual(len(names), 40, "update the number of skills in README.md, CLAUDE.md and marketplace.json")
+        self.assertEqual(len(names), 42, "update the number of skills in README.md, CLAUDE.md and marketplace.json")
         version = json.loads((ROOT / ".claude-plugin/plugin.json").read_text())["version"]
         self.assertIn(f"\n## {version}", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"))
         for link in re.findall(r"\]\((?!https?:)([^)#]+)\)", readme):
@@ -613,6 +613,80 @@ class DeliveryMetrics(ScriptTest):
         self.assertEqual(code, 1)
         self.assertIn("r1: released before its first commit", out)
         self.assertIn("r2: deployed needs a date, a time and a zone", out)
+
+
+class CheckChange(ScriptTest):
+    script = "ai-assisted-coding/scripts/check_change.py"
+
+    def git(self, *args):
+        subprocess.run(["git", "-C", str(self.repo), "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", *args], check=True, capture_output=True)
+
+    def put(self, name, text):
+        path = self.repo / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+
+    def start(self):
+        self.repo = self.dir / "repo"
+        self.repo.mkdir()
+        self.git("init", "-q", "-b", "main")
+        self.put("pay.py", "def pay(x):\n    return x\n")
+        self.put("tests/test_pay.py", "def test_pay():\n    assert pay(1) == 1\n    assert pay(2) == 2\n")
+        self.git("add", "-A")
+        self.git("commit", "-qm", "a")
+
+    def check(self, *args):
+        return self.run_script(self.script, "--repo", self.repo, *args)
+
+    def test_a_small_tested_change_is_quiet_and_not_called_good(self):
+        self.start()
+        self.assertEqual(self.check(), (0, "Nothing has changed.\n"))
+        self.put("pay.py", "def pay(x):\n    return x + 0\n")
+        self.put("tests/test_pay.py", "def test_pay():\n    assert pay(1) == 1\n    assert pay(2) == 2\n    assert pay(3) == 3\n")
+        code, out = self.check()
+        self.assertEqual(code, 0, out)
+        self.assertIn("2 files, 3 lines changed: 2 in code, 1 in tests", out)
+        self.assertIn("you still have to", out)
+
+    def test_finds_what_was_done_quietly_on_a_branch(self):
+        self.start()
+        self.git("checkout", "-qb", "feature")
+        self.put("tests/test_pay.py", "@pytest.mark.skip\ndef test_pay():\n    assert pay(1) == 1\n")
+        self.put("pay.py", "def pay(x):\n    try:\n        return x  # type: ignore\n    except ValueError:\n        pass\n")
+        self.git("commit", "-qam", "b")
+        self.put("package.json", '{"dependencies": {"left-padd": "1"}}\n')
+        self.put(".env", "KEY=1\n")
+        self.put(".env.example", "KEY=\n")
+        code, out = self.check("--base", "main")
+        self.assertEqual(code, 1)
+        for part in ("test_pay.py:1  a test was switched off", "test_pay.py  has fewer checks than before (1 removed, 0 added)", ".env  a settings file",
+                     "pay.py:3  a warning was silenced", "pay.py  an error is caught and ignored", "package.json  changed"):
+            self.assertIn(part, out)
+        self.assertNotIn(".env.example", out)
+
+    def test_size_and_missing_tests_leave_out_generated_files(self):
+        self.start()
+        self.put("big.py", "x = 1\n" * 450)
+        self.put("package-lock.json", "{}\n" * 5000)
+        out = self.check()[1]
+        self.assertIn("450 lines is a lot to review well", out)
+        self.assertIn("1 generated files not counted", out)
+        self.assertIn("Code changed and no test did", out)
+
+    def test_a_deleted_test_and_lines_that_look_like_headers(self):
+        self.start()
+        self.put("q.sql", "-- old\n")
+        self.git("add", "-A")
+        self.git("commit", "-qm", "c")
+        self.put("q.sql", "++ new\n")
+        (self.repo / "tests/test_pay.py").unlink()
+        out = self.check()[1]
+        self.assertIn("2 files, 5 lines changed: 2 in code, 3 in tests", out)
+        self.assertIn("a test file was deleted", out)
+
+    def test_says_when_it_cannot_run(self):
+        self.repo = self.dir
+        self.assertEqual(self.check()[0], 2)
 
 
 class ScanSkill(ScriptTest):

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.0, December 29, 2026
+
+- Two new skills: `ai-assisted-coding`, for working with a coding agent and staying responsible for the result, and `debugging`. With the skills already here, they cover 13 methods, from spec-driven development to rubber duck debugging. They haven't been tested on real tasks yet.
+- A script that measures a change and points at things agents do quietly, such as switching off a test or ignoring an error.
+- `teach-me-the-code` can be a rubber duck, and the `CLAUDE.md` template has a better start for "Done means".
+
 ## 0.12.0, December 29, 2026
 
 - Eighteen software engineering frameworks, from SOLID to SLOs, added to skills that were already here. No new skills, so nothing extra to choose from. The new parts haven't been tested on real tasks yet.

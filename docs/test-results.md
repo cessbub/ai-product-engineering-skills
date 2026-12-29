@@ -52,6 +52,10 @@ These ran on the [example projects](../examples/README.md), with no comparison r
 
 The models in those projects are stand-ins, so none of this shows how accurate a real one would be.
 
+## Not tested yet: the two skills added in 0.13.0
+
+`ai-assisted-coding` and `debugging` have never been run on a task, and have no test cases yet. The script in the first one has its own tests, which plant each problem in a practice repo.
+
 ## Not tested yet: the parts added in 0.12.0
 
 Eighteen software engineering frameworks went into eight skills that were already here: `technical-design`, `clean-code`, `testing-strategy`, `production-watch`, `ci-pipeline`, `security-check`, `incident-response` and `docs-system`. The new parts haven't been run on a task. The two new scripts have their own tests, and I checked their results against sums done by hand.

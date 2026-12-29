@@ -11,7 +11,7 @@ The skills added in 0.8.0 are an exception. I wanted whole workflows for six mor
 | Left out | Why | Where to look |
 |---|---|---|
 | Annotation apps, and judge prompts for every situation | The basics are in `llm-error-analysis` and `rag-architecture`. The people who teach this go deeper. | [ai-evals-course/evals-skills](https://github.com/ai-evals-course/evals-skills) |
-| Test-first coding, debugging, planning | Covered well already | [obra/superpowers](https://github.com/obra/superpowers) |
+| Automatic planning, with many agents working at once | `ai-assisted-coding` and `debugging` cover the basics, for one person at a time | [obra/superpowers](https://github.com/obra/superpowers) goes much further |
 | Spark, Kafka, dbt and warehouse guides | Each tool needs its own pack | [vaquarkhan/data-engineering-agent-skills](https://github.com/vaquarkhan/data-engineering-agent-skills) |
 | Billing, sign-in, email and launch | Belongs with a specific stack | [phuryn/product-engineering](https://github.com/phuryn/product-engineering) |
 | Connections to one company's servers, and paid review scrapers | The skills here use the access you already have | [addxai/enterprise-harness-engineering](https://github.com/addxai/enterprise-harness-engineering) |
@@ -121,3 +121,22 @@ Several skills use well-known frameworks for product and AI work. The explanatio
 | Principle of least privilege | Jerome Saltzer and Michael Schroeder, in 1975 | `security-check` |
 | DORA metrics | [The DORA research programme](https://dora.dev/guides/dora-metrics/) | `ci-pipeline` |
 | Root cause analysis | Common practice in safety and engineering | `incident-response`, and 5 Whys in `problem-framing` |
+
+### AI-assisted coding
+
+Some of these are established methods, and others are habits that people who code with AI agree on.
+
+| Framework or workflow | From | Here |
+|---|---|---|
+| Spec-driven development | Many people. GitHub's [Spec Kit](https://github.github.com/spec-kit/) is a well-known version with its own tools. | `ai-assisted-coding` |
+| Context engineering | Explained well in Anthropic's [article for agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) | `ai-assisted-coding`, `client-repo-setup` |
+| Plan, implement, verify | Close to the order in the [Claude Code docs](https://code.claude.com/docs/en/best-practices) | `ai-assisted-coding`, `ship-a-feature` |
+| Test-driven development, and red, green, refactor | Usually credited to Kent Beck | `testing-strategy` |
+| Human-in-the-loop | Common practice | `ai-assisted-coding` for code, `ai-approach` for products |
+| Small batches | Common practice, and part of DORA's research | `ai-assisted-coding` |
+| Systematic debugging | Common practice, with many versions | `debugging` |
+| Regression testing | Standard practice | `debugging`, `testing-strategy` |
+| Separate implementation and review | Common practice | `ai-assisted-coding`, `review-changes`, the `independent-reviewer` agent |
+| Definition of done | [The Scrum Guide](https://scrumguides.org/scrum-guide.html) | `ai-assisted-coding`, and the `CLAUDE.md` template |
+| Git worktrees | A feature of git | `ship-a-feature` |
+| Rubber duck debugging | A story in *The Pragmatic Programmer* by Andrew Hunt and David Thomas | `debugging`, `teach-me-the-code` |

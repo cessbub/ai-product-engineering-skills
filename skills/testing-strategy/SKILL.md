@@ -69,7 +69,7 @@ When an AI writes the code, agree on the tests first and don't let it change the
 
 Name it after what's true: "a member can't change someone else's booking". When it fails, the name should be enough.
 
-For a bug, first write the test that shows it. It stays.
+For a bug, first write the test that shows it. It stays, and so becomes a regression test: proof on every run that an old problem hasn't come back. `debugging` covers finding the cause.
 
 ## 7. Keep it healthy
 

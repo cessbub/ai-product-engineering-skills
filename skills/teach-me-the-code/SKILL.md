@@ -65,6 +65,8 @@ Give feedback on one thing at a time: what was clear, and what an expert would d
 
 For taking over or going on call, use drills: break something in a copy, give them the symptom, and let them find it. Put it back afterwards.
 
+If they'd rather talk it through alone, be the rubber duck. They explain the code line by line, and you only ask "what does this line do?" and "how do you know?". Note where they slow down, and go back there together afterwards.
+
 ## 7. Finish with what they can do
 
 Ask them to explain the whole thing in their own words, in about a minute. Then save `learning-notes.md`:

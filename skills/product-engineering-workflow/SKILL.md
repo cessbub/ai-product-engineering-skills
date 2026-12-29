@@ -17,7 +17,7 @@ Find the stage the project is at, check the gate before it, and do the next piec
 | 3. Data engineering | Does the data arrive once, complete and correct? Can people ask it questions and get the right number? | `pipeline-review`, `product-metrics`, `metric-report`, `data-question-assistant` | Findings with a test for each, checked definitions |
 | 4. Software engineering | How should it be built, tested and released? Is it safe, and what does it cost? | `technical-design`, `ship-a-feature`, `testing-strategy`, `pull-request`, `ci-pipeline`, `security-check`, `pii-and-cost-check` | A design, tested changes, a data map, cost per document |
 | 4b. Operations | Is it healthy, and what do we do when it isn't? | `production-watch`, `incident-response`, `support-case`, `kubernetes-ops`, `infrastructure-review` | Alerts that matter, incident notes, solved cases |
-| 5. Development quality | Did we build what was agreed? Can people explain it and work on it without being briefed again? | `client-repo-setup`, `clean-code`, `review-changes`, `implementation-audit`, `teach-me-the-code` | `CLAUDE.md`, `audit.md`, `learning-notes.md` |
+| 5. Development quality | Did we build what was agreed? Can people explain it and work on it without being briefed again? | `client-repo-setup`, `ai-assisted-coding`, `debugging`, `clean-code`, `review-changes`, `implementation-audit`, `teach-me-the-code` | `CLAUDE.md`, `audit.md`, `learning-notes.md` |
 
 For firmware on a real device, use `hardware-tuning` in stage 4.
 

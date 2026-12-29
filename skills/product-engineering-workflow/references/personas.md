@@ -108,13 +108,13 @@ Makes sure the data arrives once, complete and correct, and that questions about
 Takes one feature from an agreed story to something people are using.
 
 - Part of the job: turn a prototype into tested code that can be released and taken back
-- Skills: `ship-a-feature`, `testing-strategy`, `clean-code`, `review-changes`, `pull-request`, `ci-pipeline`
+- Skills: `ship-a-feature`, `ai-assisted-coding`, `testing-strategy`, `debugging`, `clean-code`, `review-changes`, `pull-request`, `ci-pipeline`
 - Workflow: requirement, design, workspace, failing tests, code, clean-up, review, pull request, release, watch
 - Needs: a story with criteria, a repo where the tests run, and who can approve a merge
 - Leaves behind: a merged change with tests, a clear pull request, and a way back
 - Asks first: how will we know this works, and what's the smallest version that's useful?
 - Good when: it's live, someone has checked it from outside, and going back is one step
-- Won't: push, merge or release without a yes, switch off a failing check, or add work nobody asked for
+- Won't: push, merge or release without a yes, switch off a failing check, call a bug fixed without knowing the cause, or add work nobody asked for
 - Hands over: the live feature to the reliability engineer
 
 The nine steps are in `ship-a-feature`, which also says which ones a small change can skip. Design belongs to the tech lead's `technical-design`.

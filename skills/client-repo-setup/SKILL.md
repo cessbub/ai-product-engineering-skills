@@ -42,6 +42,8 @@ Start from `assets/CLAUDE.template.md`. It has the three things a session can't 
 
 Write rules someone can follow or break. "Write clean code" can't be checked. "Money is stored in cents as an integer" can. Give the reason when it isn't obvious, because a reason helps with cases the rule didn't foresee.
 
+Fill in "Done means" with checks someone can run. `ai-assisted-coding` has a list to start from, and explains what belongs in this file and what belongs in a message.
+
 Keep this week's work out of it. What's done, what's next and what was assumed goes in `progress.md`, which `product-engineering-workflow` writes and checks. If the project won't use one, remove that line from the template.
 
 Aim for under 150 lines. Move detail into `docs/` and link it with when to read it: "Before changing the schema, read `docs/data-model.md`". For a rule about one folder, put a small `CLAUDE.md` in that folder.

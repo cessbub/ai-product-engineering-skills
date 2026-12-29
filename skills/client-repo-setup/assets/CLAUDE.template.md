@@ -45,7 +45,9 @@ Deliberate choices that can look like mistakes:
 
 ## Done means
 
-- [The checks that must pass, and what to report]
+- [The commands that must pass, with nothing switched off]
+- [New behaviour has a test, and someone has seen it work]
+- [Someone who didn't write it has reviewed it]
 
 ## Outside the repo
 

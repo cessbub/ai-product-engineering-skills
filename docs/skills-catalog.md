@@ -1,6 +1,6 @@
 # Skills catalog
 
-What each of the 40 skills does, what it needs, what it leaves behind, and what usually comes next. "Changes your code" means it edits or adds code as part of the job.
+What each of the 42 skills does, what it needs, what it leaves behind, and what usually comes next. "Changes your code" means it edits or adds code as part of the job.
 
 ## Product discovery
 
@@ -71,6 +71,8 @@ What each of the 40 skills does, what it needs, what it leaves behind, and what 
 | Skill | What it does | Start with | Leaves behind | Changes your code | Often next |
 |---|---|---|---|---|---|
 | [client-repo-setup](../skills/client-repo-setup/SKILL.md) | Writes a `CLAUDE.md` that matches the code, and sets safe permissions | A new or inherited repo | `CLAUDE.md`, `.claude/settings.json` | Only setup files | Any skill |
+| [ai-assisted-coding](../skills/ai-assisted-coding/SKILL.md) | How to build with a coding agent and stay responsible: spec, context, plan, small batches, limits, review, done | A task, and a repo Claude can work in | A one-page spec, a checked change | Yes | `review-changes` |
+| [debugging](../skills/debugging/SKILL.md) | Finds the cause with evidence, fixes it, and adds a test so it stays fixed | Something that fails | The cause, a small fix, a regression test | Yes | `review-changes` |
 | [clean-code](../skills/clean-code/SKILL.md) | Makes code easier to read and change, without changing what it does. Explains SOLID, KISS, DRY and YAGNI. | Code that works and is hard to follow | The same behaviour in clearer code | Yes, or a review only | `review-changes` |
 | [review-changes](../skills/review-changes/SKILL.md) | Reads a change before it's merged and says what would break | A branch, a pull request or a diff | A verdict and ranked findings | No | `pull-request` |
 | [implementation-audit](../skills/implementation-audit/SKILL.md) | Compares what was built with what was asked for | A spec and the code | `audit.json`, `audit.md` | No | Fix the gaps, then audit again |
@@ -90,6 +92,8 @@ The [independent-reviewer](../agents/independent-reviewer.md) agent answers "are
 |---|---|
 | A new client | `ai-opportunity-assessment`, `client-call-to-tickets`, `client-repo-setup`, then a build skill |
 | A new feature | `prd-writer`, `user-stories`, `ship-a-feature`, then `uat-scenarios` |
+| Working with a coding agent | `client-repo-setup`, `ai-assisted-coding`, `review-changes` |
+| A bug | `debugging`, `review-changes`, `pull-request` |
 | One change | `clean-code`, `review-changes`, `pull-request` |
 | Someone asks for a chatbot | `problem-framing`, `ai-opportunity-assessment`, `business-case` |
 | Too many ideas | `prioritize-work`, `prd-writer` |

@@ -42,10 +42,10 @@ Steps 7 and 8 change things other people see. Ask before pushing, opening a pull
 
 ## 4. While building
 
-- Commit small steps that work. Each should make sense alone.
+- Commit small steps that work. Each should make sense alone. `ai-assisted-coding` has a script that shows when a change is too big to review, or when tests were quietly switched off.
 - Change only what this feature needs. Write other problems down for later.
 - Once it works, tidy what you wrote with `clean-code`, before the review.
-- When you're stuck for the third time on one problem, stop. Say what you tried and which assumption might be wrong.
+- When you're stuck for the third time on one problem, stop. Say what you tried and which assumption might be wrong, then use `debugging`.
 - If the design turns out to be wrong, go back to step 2. Don't bend the code around it.
 
 To work on two features at once, or to free up disk space, read `references/parallel-work.md`.

@@ -21,6 +21,7 @@ Find your situation, and say the line next to it. Your own words work too. To as
 | When this happens | Say this | What you get |
 | --- | --- | --- |
 | You start or inherit a repo | "Set this repo up for Claude Code" | A `CLAUDE.md` that matches the code, and safe permissions |
+| Claude keeps going off track | "How should I work with Claude Code on this?" | A short spec, the right context, small batches, and what it may do alone |
 | You aren't sure how to build it | "How should we build this?" | A two-page design with real options and a test plan |
 | You have to explain a system on a whiteboard | "Talk me through a system design" | Eight steps in order, rough sums, and what people forget |
 | A story is ready to become real | "Build this feature end to end" | Nine steps from requirement to live, fewer for a small change |
@@ -38,6 +39,8 @@ Find your situation, and say the line next to it. Your own words work too. To as
 | --- | --- | --- |
 | You don't know what to test | "What should we test?" | The riskiest gaps first, and how to test the AI parts |
 | Someone keeps saying SOLID or DRY | "Does this follow SOLID?" | What each principle means for your code, and when to ignore it |
+| Something fails and you don't know why | "Debug this" | The cause with evidence, the smallest fix, and a test so it stays fixed |
+| You've been stuck for an hour | "Rubber duck this with me" | Questions that help you find it yourself |
 | It works, and nobody can read it | "Clean up this code" | Easier code that does the same thing, one tested step at a time |
 | Someone says it's 95% accurate | "Is that accuracy any good?" | What it misses, what it gets mixed up, and what a constant answer would score |
 | You want a second look before merging | "Review this diff before I merge" | What would break, for whom, and the smallest fix |

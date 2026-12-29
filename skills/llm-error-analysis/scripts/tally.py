@@ -20,40 +20,53 @@ SEVERITIES = {"high": 0, "medium": 1, "low": 2}
 
 def load(path):
     rows, problems, seen = [], [], set()
-    with open(path, encoding="utf-8") as f:
-        for n, line in enumerate(f, 1):
-            if not line.strip():
-                continue
-            try:
-                row = json.loads(line)
-            except json.JSONDecodeError as e:
-                problems.append(f"line {n}: not valid JSON ({e.msg})")
-                continue
-            if not isinstance(row, dict):
-                problems.append(f"line {n}: expected a JSON object")
-                continue
-            rid = str(row.get("id") or "").strip()
-            where = f"line {n} ({rid or 'no id'})"
-            if not rid:
-                problems.append(f"{where}: missing id")
-            elif rid in seen:
-                problems.append(f"{where}: id used twice")
-            seen.add(rid)
-            row["id"] = rid
-            if row.get("sample") not in SAMPLES:
-                problems.append(f"{where}: sample must be random or targeted")
-            if row.get("verdict") not in VERDICTS:
-                problems.append(f"{where}: verdict must be pass, fail or unsure")
-            if row.get("verdict") == "fail":
-                if not row.get("note"):
-                    problems.append(f"{where}: a failure needs a note")
-                if not row.get("type"):
-                    problems.append(f"{where}: a failure needs a type")
-                if row.get("cause") not in CAUSES:
-                    problems.append(f"{where}: cause must be one of {', '.join(sorted(CAUSES))}")
-                if row.get("severity") not in SEVERITIES:
-                    problems.append(f"{where}: severity must be high, medium or low")
-            rows.append(row)
+    try:
+        with open(path, encoding="utf-8") as f:
+            lines = f.read().split("\n")
+    except (OSError, UnicodeDecodeError) as e:
+        sys.exit(f"Can't read {path}: {e}")
+    for n, line in enumerate(lines, 1):
+        if not line.strip():
+            continue
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError as e:
+            problems.append(f"line {n}: not valid JSON ({e.msg})")
+            continue
+        if not isinstance(row, dict):
+            problems.append(f"line {n}: expected a JSON object")
+            continue
+        wrong = [k for k in ("id", "sample", "verdict", "note", "type", "cause", "severity", "judge")
+                 if row.get(k) is not None and not isinstance(row[k], str)]
+        if wrong:
+            problems.append(f"line {n}: {', '.join(wrong)} should be text")
+            continue
+        rid = str(row.get("id") or "").strip()
+        where = f"line {n} ({rid or 'no id'})"
+        if not rid:
+            problems.append(f"{where}: missing id")
+        elif rid in seen:
+            problems.append(f"{where}: id used twice")
+        seen.add(rid)
+        row["id"] = rid
+        if row.get("extra") not in (None, True, False):
+            problems.append(f"{where}: extra should be true or false")
+        elif row.get("extra") and row.get("verdict") != "fail":
+            problems.append(f"{where}: extra is only for a second failure in the same case")
+        if row.get("sample") not in SAMPLES:
+            problems.append(f"{where}: sample must be random or targeted")
+        if row.get("verdict") not in VERDICTS:
+            problems.append(f"{where}: verdict must be pass, fail or unsure")
+        if row.get("verdict") == "fail":
+            if not row.get("note"):
+                problems.append(f"{where}: a failure needs a note")
+            if not row.get("type"):
+                problems.append(f"{where}: a failure needs a type")
+            if row.get("cause") not in CAUSES:
+                problems.append(f"{where}: cause must be one of {', '.join(sorted(CAUSES))}")
+            if row.get("severity") not in SEVERITIES:
+                problems.append(f"{where}: severity must be high, medium or low")
+        rows.append(row)
     if not rows and not problems:
         problems.append("the file has no rows")
     if problems:
@@ -84,7 +97,13 @@ def fails(rows):
     return [r for r in rows if r["verdict"] == "fail"]
 
 
-def summary(rows):
+def cases(rows):
+    """One row per case. Extra failures in the same case don't count again."""
+    return [r for r in rows if not r.get("extra")]
+
+
+def summary(all_rows):
+    rows = cases(all_rows)
     rand = [r for r in rows if r["sample"] == "random"]
     targ = [r for r in rows if r["sample"] == "targeted"]
     unsure = [r["id"] for r in rows if r["verdict"] == "unsure"]
@@ -99,7 +118,7 @@ def summary(rows):
         print(f"Unsure, left out of the rates: {len(unsure)} ({', '.join(unsure)})")
 
     groups = defaultdict(list)
-    for r in fails(rows):
+    for r in fails(all_rows):
         groups[r["type"]].append(r)
     if not groups:
         return
@@ -190,11 +209,11 @@ def main():
     rows = load(a.labels)
     summary(rows)
     if a.by:
-        by_field(rows, a.by)
+        by_field(cases(rows), a.by)
     if a.before:
-        compare(load(a.before), rows)
+        compare(cases(load(a.before)), cases(rows))
     if a.judge:
-        judge(rows)
+        judge(cases(rows))
 
 
 if __name__ == "__main__":

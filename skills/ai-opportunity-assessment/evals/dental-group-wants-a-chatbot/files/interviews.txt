@@ -1,0 +1,24 @@
+Harrow Dental Group, 9 clinics. Notes from three days of visits, 1 to 3 December 2026.
+Typed up quickly. H = group director, M = clinic manager, R = receptionist, D = dentist, F = finance.
+
+H: Wants an AI chatbot on the website for patients. "Our competitor has one. I've told the board we'll have it by spring." Asked what patients would use it for: "Booking, questions, everything."
+
+M (Northgate clinic): Phones are busy in the morning. Phone system report for November, all clinics: 3,900 calls. 2,450 were to book, move or cancel. The booking software they pay for has online booking and text reminders with a reschedule link. Never switched on. "Nobody's had time to set it up."
+
+M: Every Friday each clinic manager fills in the activity report for head office. Takes about 2 hours. 9 clinics. Asked H what it's for. "I think the old operations director wanted it. I use the live dashboard."
+
+R (two receptionists, Northgate and Mill Lane): Type up referral letters to hospital specialists from the dentist's rough notes and the patient record. R1: "Twenty minutes, easily, half an hour if the notes are bad." M thought it was "five minutes, it's a template." Letters sent, from the document system: 610 in November across the group. The dentist reads and signs every letter. Takes them a minute or two.
+
+D (Mill Lane): "The letters go out late. Sometimes a week. I had a patient with a suspicious lesion wait nine days for the letter to leave the building." Would happily check a draft.
+
+F: Insurance claims get rejected. 1,150 sent in November, 14% rejected (claims portal export). Almost all because the treatment date or the policy number is missing. Someone fixes and resends each one, "ten minutes or so". The form lets you send it with those fields empty.
+
+H: Another idea from the board: AI looks at x-rays and decides which patients need to be seen urgently, "so we don't need a dentist to look at all of them". D was in the room and didn't say anything. Afterwards D said: "If that misses something, it's cancer, and nobody would know."
+
+M: Ordering gloves and supplies. One order a week per clinic, ten minutes. "It's a bit boring."
+
+D: Writes up notes after each appointment. 3 to 5 minutes, maybe 25 patients a day, 31 dentists. Tried a dictation product at a previous job and liked it. "It was made for dentists. It knew the words."
+
+H: Patient records are on the group's own servers. Doesn't know if patient data can go to an outside AI company. "Ask Lena, she does data protection." Lena was on leave.
+
+H: Budget is "sensible". No developers in house. One IT person, Tom, for all nine clinics.

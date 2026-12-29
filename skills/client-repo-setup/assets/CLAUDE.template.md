@@ -31,6 +31,12 @@ Deliberate choices that can look like mistakes:
 
 - [A rule the linter doesn't catch, with the reason if it isn't obvious]
 
+## Production
+
+- Runs on: [where, and whose account]
+- Deploy and go back: [the commands, or a link to the runbook]
+- When it breaks: [where the logs are, who gets the alert]
+
 ## Ask first
 
 - [Deploying, migrations on shared databases, sending messages, spending money]

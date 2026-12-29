@@ -27,26 +27,40 @@ def main():
     p.add_argument("--docs-per-month", type=int)
     a = p.parse_args()
 
-    with open(a.prices, encoding="utf-8") as f:
-        prices = json.load(f)
+    try:
+        with open(a.prices, encoding="utf-8") as f:
+            prices = json.load(f)
+        with open(a.calls, encoding="utf-8") as f:
+            lines = f.read().split("\n")
+    except json.JSONDecodeError as e:
+        sys.exit(f"{a.prices} is not valid JSON: line {e.lineno}, {e.msg}")
+    except (OSError, UnicodeDecodeError) as e:
+        sys.exit(f"Can't read a file: {e}")
+    if not isinstance(prices, dict) or not all(isinstance(p, dict) for p in prices.values()):
+        sys.exit(f"{a.prices} should hold one entry per model, as shown in the help")
+
     docs, bad = defaultdict(list), []
-    with open(a.calls, encoding="utf-8") as f:
-        for n, line in enumerate(f, 1):
-            if not line.strip():
-                continue
+    for n, line in enumerate(lines, 1):
+        if not line.strip():
+            continue
+        try:
             c = json.loads(line)
-            price = prices.get(c.get("model"))
-            if not c.get("doc"):
-                bad.append(f"line {n}: no doc")
-            elif not (number(c.get("input_tokens")) and number(c.get("output_tokens"))):
-                bad.append(f"line {n}: needs input_tokens and output_tokens")
-            elif not price or not (number(price.get("input")) and number(price.get("output"))):
-                bad.append(f"line {n}: no price for {c.get('model')}")
-            else:
-                cost = (c["input_tokens"] * price["input"] + c["output_tokens"] * price["output"]) / 1e6
-                docs[c["doc"]].append(cost)
+        except json.JSONDecodeError as e:
+            bad.append(f"line {n}: not valid JSON ({e.msg})")
+            continue
+        if not isinstance(c, dict) or not isinstance(c.get("doc"), str) or not c["doc"]:
+            bad.append(f'line {n}: needs a "doc" in text')
+            continue
+        price = prices.get(c["model"]) if isinstance(c.get("model"), str) else None
+        if not (number(c.get("input_tokens")) and number(c.get("output_tokens"))):
+            bad.append(f"line {n}: needs input_tokens and output_tokens")
+        elif not price or not (number(price.get("input")) and number(price.get("output"))):
+            bad.append(f"line {n}: no price for {c.get('model')}")
+        else:
+            cost = (c["input_tokens"] * price["input"] + c["output_tokens"] * price["output"]) / 1e6
+            docs[c["doc"]].append(cost)
     for name, price in prices.items():
-        if not price.get("source") or not price.get("checked"):
+        if not isinstance(price.get("source"), str) or not isinstance(price.get("checked"), str) or not price["source"]:
             bad.append(f"{name}: add the source link and the date you checked the price")
         elif price.get("input") == 0 and price.get("output") == 0:
             bad.append(f"{name}: both prices are 0")

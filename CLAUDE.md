@@ -1,6 +1,6 @@
 # AI product engineering skills
 
-A Claude Code plugin with seven skills for building AI products. People read the skills on GitHub as well as running them, so the writing matters as much as the scripts.
+A Claude Code plugin with eleven skills for building AI products. People read the skills on GitHub as well as running them, so the writing matters as much as the scripts.
 
 ## Business requirements
 
@@ -18,11 +18,12 @@ Each folder in `skills/` works by itself, because people copy single folders int
 | Skill | Instructions Claude follows | `skills/` |
 | Script | Counting and checking that shouldn't be left to the model | `scripts/` inside a skill |
 | Reference | Detail read only when needed | `references/` inside a skill |
-| Example project | Broken on purpose, for trying the skills | `examples/invoice-intake/` |
+| Example projects | Broken on purpose, for trying the skills | `examples/` |
 
 Deliberate choices that can look like mistakes:
 
-- The bugs in `examples/invoice-intake/` are planted. Don't fix them. The answer list is in `examples/README.md`.
+- The bugs in `examples/` are planted. Don't fix them. The answer lists are in `examples/README.md`.
+- `verify-extraction.ts` refuses layouts it isn't sure about. A false alarm costs a minute, and a wrong value that passes costs much more. Don't loosen it to make a case pass without adding cases that must still fail.
 - Scripts use the standard library only and run on Python 3.9, so a skill works on a new Mac with nothing installed.
 
 ## Commands
@@ -38,6 +39,7 @@ claude plugin validate .
 
 - Write for someone who has never done the task. Give the reason for a rule, because it helps with cases the rule didn't cover.
 - Keep `SKILL.md` under 200 lines. Move detail to `references/`.
+- A skill that builds or reviews something says what it takes to run in production: failures, alerts, limits, going back a version, and who looks after it.
 - Start a description with what the skill does, then the words people really type. No colon followed by a space inside it, since that breaks the YAML.
 - Don't write prices, limits or model names from memory. Tell the reader to look them up.
 - Examples in a skill must not match its test case, or the test gives away the answer.
@@ -46,5 +48,5 @@ claude plugin validate .
 ## Done means
 
 - The commands above pass
-- A changed script has a test in `tests/test_scripts.py`
+- A changed script has a test in `tests/test_scripts.py`, and a new one is added to `tests/test_bad_input.py`, which feeds damaged files to every script
 - The README table still matches the skills

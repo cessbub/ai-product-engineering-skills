@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: invoice-importer-go-live
+expected_outcome: |
+  Says not ready, shows evidence for each blocking line, and names the smallest set of fixes.
+context:
+  scaffold_script: place-files.sh

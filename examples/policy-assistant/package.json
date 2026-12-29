@@ -1,0 +1,11 @@
+{
+  "name": "policy-assistant",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "index": "node src/build-index.ts",
+    "ask": "node src/ask.ts",
+    "test": "node --test"
+  }
+}

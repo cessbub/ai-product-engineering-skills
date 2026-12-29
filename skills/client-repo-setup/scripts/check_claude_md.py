@@ -14,7 +14,8 @@ import sys
 
 SKIP = {".git", "node_modules", ".next", "dist", "build", ".venv", "venv", "worktrees"}
 MAX_LINES = 150
-KNOWN = r"md|mdx|json|jsonc|ts|tsx|js|jsx|mjs|cjs|mts|py|sql|ya?ml|toml|css|html|sh|txt|csv|jsonl|swift|kt|go|rs|rb|prisma|env|example|lock"
+KNOWN = r"md|mdx|json|jsonc|ts|tsx|js|jsx|mjs|cjs|mts|py|sql|ya?ml|toml|css|html|sh|txt|csv|jsonl|swift|kt|go|rs|rb|prisma|vue|svelte|astro|env|example|lock"
+RUN = rf"\b(?:node|python3?|bash|sh|tsx|bun)\s+(?:-\S+\s+)*([\w./-]+\.(?:{KNOWN}))(?=\s|$)"
 # Commands the package managers own, so they never appear in package.json scripts.
 BUILT_IN = {
     "install", "i", "ci", "add", "remove", "update", "exec", "dlx", "create", "init", "publish", "run", "test",
@@ -50,7 +51,17 @@ def looks_like_path(s):
     if re.search(r"[\s*{}<>$|=,;()\[\]`\"']", s) or "://" in s or s.startswith(("@", "-", "~", "/", "#")):
         return False
     s = re.sub(r":\d+(-\d+)?$", "", s)
+    if re.fullmatch(rf"\.(?!env)(?:{KNOWN})", s):  # a file type, such as .md
+        return False
     return bool(re.search(rf"\.({KNOWN})$", s)) or (s.endswith("/") and len(s) > 1)
+
+
+def missing_in_folder(s, folder, repo):
+    """A path with no extension, such as src/billing, whose first folder does exist."""
+    if "/" not in s or not re.fullmatch(r"[\w.-]+(/[\w.-]+)+", s) or "." in s.split("/")[-1]:
+        return False
+    return any(os.path.isdir(os.path.join(b, s.split("/")[0])) for b in (folder, repo)) and not any(
+        os.path.exists(os.path.join(b, s)) for b in (folder, repo))
 
 
 def exists(s, folder, repo, ignored):
@@ -94,6 +105,9 @@ def check(path, repo):
             if s not in seen and looks_like_path(s) and not exists(s, folder, repo, ignored):
                 seen.add(s)
                 problems.append(f"line {n}: {s} doesn't exist")
+            elif s not in seen and missing_in_folder(s, folder, repo):
+                seen.add(s)
+                problems.append(f"line {n}: {s} doesn't exist")
         for code in [line.split(" #")[0]] if in_code else spans:
             for m in re.finditer(r"\b(npm run|pnpm run|yarn run|bun run|pnpm|yarn)\s+([\w:.-]+)", code):
                 tool, name = m.groups()
@@ -103,16 +117,24 @@ def check(path, repo):
                 if m.group() not in seen:
                     seen.add(m.group())
                     problems.append(f'line {n}: no "{name}" script in package.json')
+            for m in re.finditer(r"\b(?:npm|pnpm|yarn|bun)\s+(start|test)\b", code):
+                if scripts is not None and m[1] not in scripts and m.group() not in seen and not m.group().startswith("bun"):
+                    seen.add(m.group())
+                    problems.append(f'line {n}: no "{m[1]}" script in package.json')
+            for s in re.findall(RUN, code):
+                if s not in seen and looks_like_path(s) and not exists(s, folder, repo, ignored):
+                    seen.add(s)
+                    problems.append(f"line {n}: {s} doesn't exist")
+            for s in code.split()[1:] if in_code else []:
+                if "/" in s and s not in seen and looks_like_path(s) and not exists(s, folder, repo, ignored):
+                    seen.add(s)
+                    notes.append(f"line {n}: {s} isn't there. Fine if the command creates it.")
         if not in_code and re.search(r"(?<!\!)\[[A-Za-z][^\]\[]*\](?![\[(:])", re.sub(r"`[^`]*`|- \[[ xX]\]", "", line)):
-            if re.search(r"^\s*(#|-|\||\[)", line):
+            if re.search(r"^\s*(#|-|\||\[)|^\s*[A-Z][\w ]{0,30}: \[", line):
                 problems.append(f"line {n}: looks like leftover template text: {line.strip()[:70]}")
         if in_code:
             if re.match(r"\s*\[[a-z][a-z ]*\](\s|$)", line):
                 problems.append(f"line {n}: looks like leftover template text: {line.strip()[:70]}")
-            for s in re.findall(rf"\b(?:node|python3?|bash|sh|tsx|bun)\s+(?:-\S+\s+)*([\w./-]+\.(?:{KNOWN}))(?=\s|$)", line):
-                if s not in seen and looks_like_path(s) and not exists(s, folder, repo, ignored):
-                    seen.add(s)
-                    problems.append(f"line {n}: {s} doesn't exist")
         if re.search(r"\b(TODO|TBD|FIXME)\b", line) and not in_code:
             notes.append(f"line {n}: unfinished: {line.strip()[:70]}")
     return problems, notes

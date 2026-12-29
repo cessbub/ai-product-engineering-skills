@@ -20,4 +20,6 @@ jobs:
       - run: node --test skills/document-extraction/assets/verify-extraction.test.ts
       - run: npm test
         working-directory: examples/invoice-intake
+      - run: npm test
+        working-directory: examples/policy-assistant
       - run: python skills/client-repo-setup/scripts/check_claude_md.py .

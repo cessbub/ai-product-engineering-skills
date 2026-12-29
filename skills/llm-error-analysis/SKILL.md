@@ -79,7 +79,7 @@ Write one JSON object per line to `labels.jsonl`:
 {"id": "r02", "sample": "random", "verdict": "fail", "note": "Swapped day and month; due date 15/04 shows day-first", "type": "swaps day and month", "cause": "instructions", "severity": "high"}
 ```
 
-`type`, `cause` and `severity` (`high`, `medium`, `low`) are for failures only. Judge severity by what happens downstream if nobody notices. If the files don't show that, call it an estimate in the report. Add fields such as `"vendor"` or `"language"` when you want to compare groups.
+`type`, `cause` and `severity` (`high`, `medium`, `low`) are for failures only. Judge severity by what happens downstream if nobody notices. If the files don't show that, call it an estimate in the report. When one case fails in two unrelated ways, give the second its own line with an id such as `r02-b` and `"extra": true`, so the case is counted once. Add fields such as `"vendor"` or `"language"` when you want to compare groups.
 
 Then run the script from this skill's folder, so the numbers come from the file instead of memory:
 
@@ -94,7 +94,7 @@ It checks the file, keeps random and targeted cases apart, and prints a likely r
 
 Rank by how often it happens in the random sample, how bad it is when it does, and how cheap the fix is. A rare failure that sends money to the wrong account beats a common one that adds a stray space. When frequency and severity point different ways, prefer the fix that others depend on, then the cheaper one. Name one first fix and say why.
 
-Try the cheap fixes first: missing or contradictory instructions, a schema that allows "not found", a validation check in code. If plain code can catch the failure at runtime (impossible dates, sums that don't add up, an ID with no matching label beside it), recommend that check whatever else you do. Test the idea on the known failures first: "the ID appears somewhere in the source" sounds safe, but it passes a customer number returned as a PO number.
+Try the cheap fixes first: missing or contradictory instructions, a schema that allows "not found", a validation check in code. If plain code can catch the failure at runtime (impossible dates, sums that don't add up, an ID with no matching label beside it), recommend that check whatever else you do. Test the idea on the known failures first: "the ID appears somewhere in the source" sounds safe, but it passes a customer number returned as a PO number. Describe the check in the report, and write the code only if the user wants it.
 
 Put the exact wording of any prompt change in the report. Propose fixes and wait for a yes before changing a production prompt or pipeline, unless the user already asked you to fix it.
 
@@ -126,6 +126,17 @@ python3 <skill-folder>/scripts/tally.py labels-after.jsonl --before labels.jsonl
 
 Report what got fixed and what newly broke. Keep some cases out of the prompt and out of your sight while fixing, because a prompt tuned on every case will look better than it is.
 
+### 9. Keep it working once it's live
+
+An eval set nobody runs goes stale, and live inputs drift away from the ones you tested. If the feature has real users, set up or recommend:
+
+- The evals run on every change to the prompt, model or code around it, and a drop below the agreed line blocks the release. The person who owns the feature sets that line.
+- Model versions are fixed by name where the provider allows it, so an update doesn't change results without a test.
+- A named person reads a random sample of live outputs each week, about 20 to start. Label them the same way, so the failure rate can be compared over time.
+- Cheap signals are watched daily, such as "not found" answers, failed checks, corrections by staff and complaints. A sudden change means read some outputs.
+- Every new kind of failure becomes an eval before it's fixed.
+- A bad release can be switched back in minutes, with the prompt and model kept together as one version.
+
 ## Report
 
 Write `report.md` for a reader with two minutes. Use this structure:
@@ -144,6 +155,9 @@ Write `report.md` for a reader with two minutes. Use this structure:
 
 ## Needs a person
 [Unsure cases, each as a question. Reference errors, each with the correct value.]
+
+## Keeping it working
+[What runs on each change, who reads the weekly sample, how to go back. Mark what exists and what's missing.]
 
 ## Limits
 [How many read, how they were picked, who labelled them, what was missing]

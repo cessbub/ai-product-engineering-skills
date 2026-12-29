@@ -64,6 +64,12 @@ class Tally(ScriptTest):
         self.assertEqual(code, 0)
         self.assertIn("random cases only: 1 of 2", out)
 
+    def test_a_second_failure_in_one_case_is_not_counted_twice(self):
+        rows = [self.fail, {**self.fail, "id": "a-b", "type": "other", "extra": True}]
+        out = self.run_script(self.script, self.write("l.jsonl", rows))[1]
+        self.assertIn("random cases only: 1 of 1", out)
+        self.assertIn("| other | 1 |", out)
+
     def test_rejects_a_failure_without_a_note(self):
         code, out = self.run_script(self.script, self.write("l.jsonl", [{**self.fail, "note": ""}]))
         self.assertEqual(code, 1)
@@ -114,6 +120,128 @@ class CheckTickets(ScriptTest):
     def test_warns_about_missing_minutes(self):
         call = self.write("call.txt", "[00:01:00] Ana: which ones are late\n[00:09:00] Ben: ok")
         self.assertIn("jumps from 00:01:00 to 00:09:00", self.run_script(self.script, self.write("t.json", self.ticket()), call)[1])
+
+
+class Assess(ScriptTest):
+    script = "ai-opportunity-assessment/scripts/assess.py"
+
+    def idea(self, **changes):
+        number = lambda low, high: {"low": low, "high": high, "basis": "said", "source": "Ana"}
+        return {
+            "id": "O1", "name": "Sort mail", "work_today": "w", "pain": "p", "evidence": ["Ana"], "approach": "ai",
+            "why_this_approach": "y", "if_wrong": "i", "first_test": "f", "effort": "weeks",
+            "ready": dict.fromkeys(["data_available", "allowed", "checkable", "mistakes_caught", "owner"], "yes"),
+            "volume_per_month": number(600, 1200), "minutes_each": number(4, 6), "share_handled": number(0.5, 0.75),
+            "check_minutes_each": number(1, 1.5), **changes,
+        }
+
+    def assess(self, *ideas):
+        return self.run_script(self.script, self.write("o.json", {"opportunities": list(ideas)}))
+
+    def test_hours_are_net_of_checking(self):
+        code, out = self.assess(self.idea())
+        self.assertEqual(code, 0)
+        self.assertIn("Ready to pilot", out)
+        self.assertIn("| 5 to 70 |", out)
+
+    def test_one_no_means_not_now(self):
+        ready = {**self.idea()["ready"], "owner": "no"}
+        out = self.assess(self.idea(ready=ready, ready_notes="Nobody has time"))[1]
+        self.assertIn("### Not now", out)
+        self.assertNotIn("Ready to pilot", out)
+
+    def test_refuses_a_number_with_no_source(self):
+        code, out = self.assess(self.idea(minutes_each={"low": 4, "high": 6, "basis": "said"}))
+        self.assertEqual(code, 1)
+        self.assertIn("minutes_each has no source", out)
+
+    def test_an_unknown_number_is_not_guessed(self):
+        out = self.assess(self.idea(volume_per_month=None))[1]
+        self.assertIn("can't size yet", out)
+        self.assertIn("missing: volume", out)
+
+    def test_a_bought_ai_product_is_checked_like_any_ai(self):
+        code, out = self.assess(self.idea(approach="buy", uses_ai=True, ready={}))
+        self.assertEqual(code, 1)
+        self.assertIn("ready.allowed", out)
+
+    def test_two_views_are_both_worked_out(self):
+        other = {"minutes_each": {"low": 1, "high": 1, "basis": "said", "source": "Ben"}}
+        out = self.assess(self.idea(other_view=other))[1]
+        self.assertIn("| 5 to 70 |", out)
+        self.assertIn("minutes each from Ben, it's -20 to -2 hours", out)
+
+    def test_does_not_replace_a_written_report(self):
+        report = self.write("a.md", "my words")
+        code, out = self.run_script(self.script, self.write("o.json", {"opportunities": [self.idea()]}), "--md", report)
+        self.assertEqual(code, 1)
+        self.assertEqual(pathlib.Path(report).read_text(), "my words")
+        tables = self.dir / "tables.md"
+        for _ in range(2):
+            ideas = self.write("o.json", {"opportunities": [self.idea()]})
+            self.assertEqual(self.run_script(self.script, ideas, "--md", tables)[0], 0)
+
+
+class CheckAudit(ScriptTest):
+    script = "implementation-audit/scripts/check_audit.py"
+
+    def audit(self, *extra_lines, **changes):
+        self.write("prd.md", "\n".join(["Members can have up to 5 holds.", *extra_lines]))
+        self.write("src/holds.ts", "one\ntwo\nif (active.length >= 3)\n")
+        entry = {
+            "id": "R1", "source": "prd.md", "text": "up to 5 holds", "status": "different", "gap": "It is 3",
+            "user_effect": "Refused early", "fix": "Use 5", "proof": {"how": "ran", "what": "4th hold refused"},
+            "evidence": [{"file": "src/holds.ts", "line": 3, "code": "active.length >= 3"}], **changes,
+        }
+        return self.run_script(self.script, self.write("a.json", {"sources": ["prd.md"], "requirements": [entry]}), "--repo", self.dir)
+
+    def test_accepts_a_real_quote_and_real_code(self):
+        self.assertEqual(self.audit()[0], 0)
+
+    def test_rejects_made_up_quotes_and_code(self):
+        self.assertIn("not in prd.md", self.audit(text="up to 9 holds")[1])
+        code, out = self.audit(evidence=[{"file": "src/holds.ts", "line": 3, "code": "active.length >= 5"}])
+        self.assertEqual(code, 1)
+        self.assertIn("doesn't have", out)
+
+    def test_met_needs_more_than_reading(self):
+        code, out = self.audit(status="met", proof={"how": "read", "what": "looks right"})
+        self.assertEqual(code, 1)
+        self.assertIn("met needs a proof", out)
+
+    def test_lists_requirements_that_were_skipped(self):
+        self.assertIn("prd.md line 2: Addresses must not be shown", self.audit("Addresses must not be shown.")[1])
+
+
+class RetrievalEval(ScriptTest):
+    script = "rag-architecture/scripts/retrieval_eval.py"
+
+    def evaluate(self, question, passages, *args):
+        q = self.write("q.jsonl", [{"id": "q1", **question}])
+        return self.run_script(self.script, q, self.write("r.jsonl", [{"id": "q1", "passages": passages}]), *args)
+
+    def test_every_needed_passage_has_to_arrive(self):
+        out = self.evaluate({"needs": ["a", "b"]}, ["a", "x", "b"], "--k", "2,3")[1]
+        self.assertIn("| all | 0 of 1 | 1 of 1 |", out)
+
+    def test_either_passage_will_do(self):
+        out = self.evaluate({"needs": [["a", "b"]]}, ["x", "b"], "--k", "2")[1]
+        self.assertIn("| all | 1 of 1 |", out)
+
+    def test_a_forbidden_passage_fails_at_any_rank(self):
+        code, out = self.evaluate({"needs": [], "forbidden": ["pay"]}, ["a", "b", "pay"], "--k", "1")
+        self.assertEqual(code, 1)
+        self.assertIn("pay at rank 3", out)
+
+    def test_a_renamed_passage_is_caught(self):
+        index = self.write("ids.txt", "a\nb\n")
+        code, out = self.evaluate({"needs": ["a"], "forbidden": ["old-pay"]}, ["a"], "--k", "1", "--index", index)
+        self.assertEqual(code, 1)
+        self.assertIn("old-pay", out)
+
+    def test_min_blocks_a_release(self):
+        self.assertEqual(self.evaluate({"needs": ["a"]}, ["x"], "--k", "1", "--min", "0.9")[0], 1)
+        self.assertEqual(self.evaluate({"needs": ["a"]}, ["a"], "--k", "1", "--min", "0.9")[0], 0)
 
 
 class ScanPii(ScriptTest):
@@ -167,12 +295,15 @@ class CheckClaudeMd(ScriptTest):
     def test_finds_missing_paths_and_scripts(self):
         self.write("package.json", {"scripts": {"test": "node --test"}})
         self.write("src/app.ts", "")
-        self.write("CLAUDE.md", "Start at `src/app.ts`, then `src/gone.ts`.\n\n```bash\nnpm run test\nnpm run deploy\nnode src/old.ts\n```\n")
+        self.write("CLAUDE.md", "Start at `src/app.ts`, then `src/gone.ts` and `src/lost`. Run `npm start`.\n\nGoal: [what they want]\n\n```bash\nnpm run test\nnpm run deploy\nnode src/old.ts\n```\n")
         code, out = self.run_script(self.script, self.dir)
         self.assertEqual(code, 1)
         self.assertIn("src/gone.ts doesn't exist", out)
         self.assertIn('no "deploy" script', out)
         self.assertIn("src/old.ts doesn't exist", out)
+        self.assertIn("src/lost doesn't exist", out)
+        self.assertIn('no "start" script', out)
+        self.assertIn("leftover template text: Goal:", out)
         self.assertNotIn("src/app.ts", out)
 
     def test_points_out_leftover_template_text(self):

@@ -61,7 +61,7 @@ One object. Leave out a list if it would be empty, except `tickets`.
 - `kind` is `stated` or `implied`. `priority` is `now`, `next` or `later`.
 - Dates look like `2026-10-30`. Work them out from the date of the call.
 - `blocked_by` means "can't be finished without". It can list tickets, client to-dos and questions. `assumptions` lists assumption ids.
-- Tickets, client to-dos, decisions and parked ideas each need evidence. For an `implied` ticket, quote the line that makes the work necessary. Questions can have evidence too, which helps when two people said different things.
+- Tickets, client to-dos, decisions and parked ideas each need evidence. For an `implied` ticket, quote the line that makes the work necessary. If you need something from the client that nobody mentioned, ask for it as a question. Questions can have evidence too, which helps when two people said different things.
 - `quote` is copied word for word, including the mistakes. Use `...` to skip words in the middle. Keep it short but long enough to find.
 - `at` is the time in the transcript. Leave it out if the transcript has no times.
 

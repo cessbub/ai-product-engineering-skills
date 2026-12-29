@@ -63,6 +63,7 @@ def mask(s):
 
 
 def scan_line(line):
+    """(kind, masked text, value without spacing) for each match."""
     taken, found = [], []
     for name, pattern, ok in RULES:
         for m in pattern.finditer(line):
@@ -71,7 +72,7 @@ def scan_line(line):
             if ok and not ok(m.group()):
                 continue
             taken.append(m.span())
-            found.append((name, mask(m.group())))
+            found.append((name, mask(m.group()), re.sub(r"\W", "", m.group()).lower()))
     return found
 
 
@@ -110,7 +111,7 @@ def main():
     if missing:
         sys.exit(f"Not found: {', '.join(missing)}")
 
-    counts, scanned, skipped = {}, 0, []
+    counts, distinct, scanned, skipped = {}, {}, 0, []
     for path in files(a.paths):
         try:
             if os.path.getsize(path) > MAX_BYTES:
@@ -134,15 +135,17 @@ def main():
             pieces = enumerate(raw.decode("utf-8", errors="replace").splitlines(), 1)
         scanned += 1
         for place, text in pieces:
-            for name, shown in scan_line(text):
+            for name, shown, value in scan_line(text):
                 counts[name] = counts.get(name, 0) + 1
+                distinct.setdefault(name, set()).add(value)
                 print(f"{path}:{place}: {name}: {shown}")
 
     print(f"\nScanned {scanned} files.")
     if skipped:
         print("Not scanned:\n  " + "\n  ".join(skipped))
     if counts:
-        print("Possible personal data: " + ", ".join(f"{v} {k}" for k, v in sorted(counts.items())))
+        print("Possible personal data: " + ", ".join(
+            f"{v} {k} ({len(distinct[k])} different)" for k, v in sorted(counts.items())))
     elif not scanned:
         sys.exit("Nothing could be scanned, so this says nothing about personal data.")
     else:

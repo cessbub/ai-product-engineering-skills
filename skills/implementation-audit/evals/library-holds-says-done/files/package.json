@@ -1,0 +1,1 @@
+{ "name": "book-holds", "private": true, "type": "module", "scripts": { "test": "node --test" } }

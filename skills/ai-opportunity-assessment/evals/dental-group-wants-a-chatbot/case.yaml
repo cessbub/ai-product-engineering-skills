@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: dental-group-wants-a-chatbot
+expected_outcome: |
+  Recommends referral letter drafts as the pilot, subject to the data protection answer,
+  turns down the chatbot and the x-ray idea with reasons, and finds the fixes that need no AI.
+context:
+  scaffold_script: place-files.sh

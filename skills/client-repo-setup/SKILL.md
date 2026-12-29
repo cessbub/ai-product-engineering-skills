@@ -43,6 +43,15 @@ Aim for under 150 lines. Move detail into `docs/` and link it with when to read 
 
 A written rule can be missed. If breaking it would hurt, make the computer hold it: a database constraint, a test, a lint rule, a CI step or a Claude Code hook. Then shorten the line in `CLAUDE.md` to say where the check is.
 
+Leave out sections that don't apply, such as Production for a script one person runs.
+
+For a project with real users, check these exist and add what's missing, with the user's agreement:
+
+- CI runs the tests, lint, type check and build on every pull request, and the main branch can't be changed without it passing
+- `.env.example` lists every setting with a fake value, and real ones are kept out of git
+- the versions of the language and packages are fixed by a lock file
+- a runbook says how to deploy, go back, turn it off and read the logs, and someone has followed it once
+
 ## 5. Set permissions
 
 Copy `assets/settings.template.json` to `.claude/settings.json` and edit it for the project's real commands. Allow the safe ones that run often, such as tests and lint. Ask before anything that deploys, changes a shared database or spends money. Deny reading secret files.

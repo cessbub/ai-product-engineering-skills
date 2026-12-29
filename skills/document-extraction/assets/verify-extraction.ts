@@ -1,22 +1,25 @@
 /**
  * Checks extracted fields against the text they came from.
  * No dependencies. Copy this file and its test into your project, then add your own rules.
+ *
+ * It is strict on purpose. When a layout is unclear it asks for a person, because a false alarm
+ * costs a minute and a wrong value that passes costs much more.
  */
 
+/** `value` is what the page shows. Convert dates and codes in your own code, after this check. */
 export type Field = { value: string | number | null; quote: string | null };
 
 export type FieldRule = {
   /** A null in this field sends the document to a person. */
   critical?: boolean;
-  /** One of these must be on the quoted line, or alone on the line above it. */
-  labels?: string[];
-  /** None of these may be there, such as "excl. VAT" for a total or "PO Box" for a PO number. */
-  notLabels?: string[];
   /**
-   * Set this when the value was rewritten and can't match the page, such as an ISO date.
-   * It turns off the value-in-quote test, so it needs a `check` that does the comparison.
+   * The label as printed, such as "Total due" or "PO". It has to be right before the value, or
+   * alone on the line above, and match in full: "Total" doesn't match "Total excl. VAT".
+   * Capitals, punctuation, currency and a closing "no." or "number" don't matter.
    */
-  rewritten?: boolean;
+  labels?: string[];
+  /** Allow the same label to appear with different values, as in a table. */
+  repeats?: boolean;
   /** Your own test, run on top of the others. Return a reason, or null when the field is fine. */
   check?: (field: Field, source: string) => string | null;
 };
@@ -24,98 +27,179 @@ export type FieldRule = {
 export type Issue = { field: string; reason: string };
 export type Result = { status: "ok" | "review"; issues: Issue[] };
 
-const tidy = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim();
+const CURRENCY = "AED|AUD|BRL|CAD|CHF|CNY|DKK|EUR|GBP|HKD|IDR|INR|JPY|KRW|MXN|MYR|NOK|NZD|PHP|PLN|SEK|SGD|THB|USD|VND|ZAR";
+/** An amount with its sign and currency: 1,200.00, -100, (45.50), GBP -100, 100.00 CR, .50 */
+const AMOUNT = new RegExp(
+  `(?:\\((?=[^()]*\\d[\\d.,']*\\))|(?<![\\p{L}\\p{N}])[-\\u2212](?=[\\d.\\p{Sc}]))?(?:(?:\\b(?:${CURRENCY})|\\p{Sc})\\s*[-\\u2212]?)?` +
+    `(?:\\d[\\d.,']*|(?<![\\d.])\\.\\d{1,2})(?:-(?![\\p{L}\\p{N}])|\\s?CR\\b)?`,
+  "gu",
+);
+/** Anything on the page that could be a value: 5512, OL-221, 1,200.00, 03/11/2026 */
+const TOKEN = /[\p{L}\p{N}.,'/_-]*\p{N}[\p{L}\p{N}.,'/_-]*/gu;
 
-/** Finds whole words and whole numbers only, so 55 isn't found inside 5512, or 31 inside 310.00. */
-function hasWhole(text: string, part: string): boolean {
-  const escaped = tidy(part).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  if (!escaped) return false;
-  return new RegExp(`(?<![\\p{L}\\p{N}]|\\p{N}[.,])${escaped}(?![\\p{L}\\p{N}]|[.,]\\p{N})`, "u").test(tidy(text));
+const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** Finds a whole piece of text, so 55 isn't found in 5512, or 5512 in 5512-B. */
+function findWhole(text: string, part: string): { start: number; end: number }[] {
+  const words = part.trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  const re = new RegExp(
+    `(?<![\\p{L}\\p{N}]|[\\p{L}\\p{N}][-/_.,])${words.map(escape).join("\\s+")}(?![\\p{L}\\p{N}]|[-/_.,][\\p{L}\\p{N}])`,
+    "giu",
+  );
+  return [...text.matchAll(re)].map((m) => ({ start: m.index, end: m.index + m[0].length }));
 }
 
-// A number with its sign and currency: 1,200.00, -100, (45.50), GBP -100, \u00a3-100.
-const NUMBER = /(?:(?<!\w)[-\u2212(]\s*)?(?:(?:\b[A-Z]{3}\s+|\p{Sc}\s*)[-\u2212(]?)?\d[\d.,]*/gu;
-const isNegative = (n: string) => /^\D*[-\u2212(]/.test(n);
-
-/** Reads 1,200.50, 1.200,50 and -100.00. Returns null when unclear, such as 1.200. */
+/** Reads 1,200.50, 1.200,50, 1,20,000.00 and -100. Returns null when unclear, such as 1.200 or 007. */
 export function readAmount(text: string): number | null {
-  const m = text.match(NUMBER)?.[0];
+  const m = [...text.matchAll(AMOUNT)][0]?.[0];
   if (!m) return null;
-  const raw = m.replace(/^[^\d]+/, "").replace(/[.,]+$/, "");
+  const raw = (m.match(/\.?\d[\d.,']*/)?.[0] ?? "").replace(/[.,']+$/, "");
   const decimal = raw.match(/[.,](\d{1,2})$/);
   const whole = decimal ? raw.slice(0, -decimal[0].length) : raw;
-  if (!decimal && (whole.match(/[.,]/g) ?? []).length === 1) return null;
-  if (!/^\d+$|^\d{1,3}([.,]\d{3})+$/.test(whole)) return null;
-  const amount = Number(whole.replace(/[.,]/g, "") + (decimal ? `.${decimal[1]}` : ""));
-  return isNegative(m) ? -amount : amount;
+  if (/^0\d/.test(whole)) return null;
+  if (!decimal && /^\d{1,3}[.,]\d{3}$/.test(whole)) return null;
+  if (whole && !/^\d+$|^\d{1,3}([.,']\d{3})+$|^\d{1,2}(,\d{2})+,\d{3}$/.test(whole)) return null;
+  const amount = Number(`${whole.replace(/[.,']/g, "") || "0"}${decimal ? `.${decimal[1]}` : ""}`);
+  const negative = /^\(|^\D*[-\u2212]|-$|CR$/.test(m);
+  return negative ? -amount : amount;
 }
 
-function valueInQuote(value: string | number, quote: string): boolean {
-  if (typeof value === "string") return hasWhole(quote, value);
-  return (quote.match(NUMBER) ?? []).some((n) => {
-    // An unclear number, such as 1,200, is read as thousands. Money has no three-digit decimals.
-    const read = readAmount(n) ?? Number(n.replace(/[^\d]/g, "")) * (isNegative(n) ? -1 : 1);
-    return Math.abs(read - value) < 0.005;
-  });
+/** The same, but reads 1,200 as thousands, since money has no three-digit decimals. */
+function readMoney(text: string): number | null {
+  const sure = readAmount(text);
+  if (sure !== null) return sure;
+  const m = text.match(/\d{1,3}[.,]\d{3}(?![\d.,]*\d)/);
+  return m && !/^0/.test(m[0]) ? readAmount(text.replace(m[0], m[0].replace(/[.,]/, ""))) : null;
 }
 
-/** Every place the quote appears, as the text a label could be in. */
-function labelText(field: Field, source: string): string[] {
-  const quote = field.quote ?? "";
-  if (quote.includes("\n")) return [quote];
-  const lines = source.split("\n");
-  return lines.flatMap((line, i) => {
-    if (!hasWhole(line, quote)) return [];
-    // The line above is a label only if this line has no words of its own apart from a currency
-    // code, and the line above has no number of its own.
-    const value = String(field.value);
-    const rest = (typeof field.value === "string" ? line.replace(value, "") : line.replace(/\d[\d.,]*/g, ""))
-      .replace(/\b[A-Z]{3}\b/g, "");
-    const above = lines[i - 1] ?? "";
-    return [/\p{L}/u.test(rest) || /\d/.test(above) ? line : `${above}\n${line}`];
-  });
+/** Where the value is in the text, as start positions. */
+function findValue(value: string | number, text: string): number[] {
+  if (typeof value === "string") return findWhole(text, value).map((f) => f.start);
+  return [...text.matchAll(AMOUNT)]
+    .filter((m) => {
+      const end = m.index + m[0].length;
+      const partOfMore = /[\p{L}\p{N}][-/_]?$/u.test(text.slice(0, m.index)) || /^[-/_]?[\p{L}\p{N}]/u.test(text.slice(end));
+      const amount = readMoney(m[0]);
+      return !partOfMore && amount !== null && Math.abs(amount - value) < 0.005;
+    })
+    .map((m) => m.index + m[0].search(/\.?\d/));
+}
+
+/** "P.O. No:" and "PO" both become "po". */
+const labelKey = (s: string) =>
+  s
+    .replace(new RegExp(`\\b(?:${CURRENCY})\\b|\\p{Sc}`, "gu"), " ")
+    .toLowerCase()
+    .replace(/(?<=\p{L})\.(?=\p{L}|\s|$|:)/gu, "")
+    .replace(/[^\p{L}\p{N}%]+/gu, " ")
+    .trim()
+    .replace(/\s+(?:no|nr|num|number)$/, "");
+
+/** The label that belongs to whatever starts at this position. */
+function labelAt(source: string, at: number): string {
+  const lineStart = source.lastIndexOf("\n", at - 1) + 1;
+  const before = source.slice(lineStart, at);
+  // A label starts after the last number, or after a gap between columns.
+  const cut = [...before.matchAll(/[\p{L}\p{N}.,'/_-]*\p{N}\S*|\s{2,}|\t|\|/gu)].at(-1);
+  const own = labelKey(cut ? before.slice(cut.index + cut[0].length) : before);
+  if (own || (cut && /\S/.test(before))) return own;
+  const above = source.slice(0, lineStart).split("\n").slice(0, -1).reverse();
+  const line = above.find((l) => labelKey(l));
+  return line && !/\p{N}/u.test(line) ? labelKey(line) : "";
+}
+
+const trimToken = (t: string) => t.replace(/^(?:[,'/_-]|\.(?!\d))+|[.,'/_-]+$/g, "");
+
+/** Every value on the page that has one of these labels. */
+function labelled(source: string, labels: string[]): string[] {
+  const wanted = new Set(labels.map(labelKey));
+  return [...source.matchAll(TOKEN)].filter((m) => wanted.has(labelAt(source, m.index))).map((m) => trimToken(m[0]));
 }
 
 export function missingPages(source: string): string | null {
-  const marks = [...source.matchAll(/page\s+(\d+)\s+of\s+(\d+)/gi)];
-  if (marks.length === 0) return null;
-  const total = Math.max(...marks.map((m) => Number(m[2])));
-  const seen = new Set(marks.map((m) => Number(m[1])));
+  const groups = new Map<number, Set<number>>();
+  for (const [, page, total] of source.matchAll(/\bpage\s+(\d{1,6})\s+of\s+(\d{1,6})\b/gi)) {
+    groups.set(Number(total), (groups.get(Number(total)) ?? new Set()).add(Number(page)));
+  }
+  // Text can mention another document's pages, so trust the count that appears most.
+  const [total, seen] = [...groups].sort((a, b) => b[1].size - a[1].size)[0] ?? [];
+  if (!total || !seen) return null;
+  if (total > 2000) return `the page count looks wrong (${total})`;
   const missing = Array.from({ length: total }, (_, i) => i + 1).filter((p) => !seen.has(p));
-  return missing.length ? `missing page ${missing.join(", ")} of ${total}` : null;
+  if (!missing.length) return null;
+  const more = missing.length > 5 ? ` and ${missing.length - 5} more` : "";
+  return `missing page ${missing.slice(0, 5).join(", ")}${more} of ${total}`;
 }
 
 export type DayOrder = "day-first" | "month-first";
-const SLASH_DATE = /(?<!\d)(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})(?!\d)/g;
+const SHORT_DATE = /(?<![\d/.-])(\d{1,2})([/.-])(\d{1,2})\2(\d{4})(?!\d)/g;
+const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 
 /** Works out the order from dates on the page that can only be read one way. */
 export function dayOrder(source: string): DayOrder | null {
   const found = new Set<DayOrder>();
-  for (const [, a, b] of source.matchAll(SLASH_DATE)) {
+  for (const [, a, , b] of source.matchAll(SHORT_DATE)) {
     if (Number(a) > 12 && Number(b) <= 12) found.add("day-first");
     if (Number(b) > 12 && Number(a) <= 12) found.add("month-first");
   }
-  return found.size === 1 ? [...found][0] : null;
+  return found.size === 1 ? ([...found][0] ?? null) : null;
 }
 
-/** Turns 03/04/2026 or 2026-04-03 into an ISO date. Returns null when it's unclear or impossible. */
+/**
+ * Turns 03/04/2026, 2026-04-03 or 3 April 2026 into an ISO date.
+ * Returns null when it's unclear, impossible, or has a two-digit year.
+ */
 export function readDate(text: string, order: DayOrder | null): string | null {
-  const iso = text.match(/(?<!\d)(\d{4})-(\d{2})-(\d{2})(?!\d)/);
-  let year: number, month: number, day: number;
-  if (iso) {
-    [year, month, day] = [Number(iso[1]), Number(iso[2]), Number(iso[3])];
-  } else {
-    const m = [...text.matchAll(SLASH_DATE)][0];
-    if (!m) return null;
-    const [a, b] = [Number(m[1]), Number(m[2])];
-    const use = dayOrder(m[0]) ?? (a === b ? "day-first" : order);
+  const iso = text.match(/(?<!\d)(\d{4})([/.-])(\d{1,2})\2(\d{1,2})(?!\d)/);
+  const named = text.match(/(?<!\d)(\d{1,2})(?:st|nd|rd|th)?\s+(\p{L}{3,9})\.?,?\s+(\d{4})(?!\d)/u);
+  const american = text.match(/(?<!\p{L})(\p{L}{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})(?!\d)/u);
+  const short = [...text.matchAll(SHORT_DATE)][0];
+  const month = (name?: string) => MONTHS.indexOf((name ?? "").slice(0, 3).toLowerCase()) + 1;
+  let y = 0, m = 0, d = 0;
+  if (iso) [y, m, d] = [Number(iso[1]), Number(iso[3]), Number(iso[4])];
+  else if (named && month(named[2])) [y, m, d] = [Number(named[3]), month(named[2]), Number(named[1])];
+  else if (american && month(american[1])) [y, m, d] = [Number(american[3]), month(american[1]), Number(american[2])];
+  else if (short) {
+    const [a, b] = [Number(short[1]), Number(short[3])];
+    const use = dayOrder(short[0]) ?? (a === b ? "day-first" : order);
     if (!use) return null;
-    year = Number(m[3]);
-    [day, month] = use === "day-first" ? [a, b] : [b, a];
+    [y, m, d] = use === "day-first" ? [Number(short[4]), b, a] : [Number(short[4]), a, b];
   }
-  const date = new Date(Date.UTC(year, month - 1, day));
-  if (date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return null;
-  return date.toISOString().slice(0, 10);
+  if (y < 1900 || y > 2199) return null;
+  const date = new Date(Date.UTC(y, m - 1, d));
+  return date.getUTCMonth() === m - 1 && date.getUTCDate() === d ? date.toISOString().slice(0, 10) : null;
+}
+
+function checkField(field: Field, rule: FieldRule, source: string): string[] {
+  const { value, quote } = field;
+  if (value === null || value === undefined) {
+    const seen = rule.labels ? labelled(source, rule.labels) : [];
+    if (seen.length) return [`not returned, but the page shows ${seen[0]}`];
+    return rule.critical ? ["not found"] : [];
+  }
+  if ((typeof value !== "string" && typeof value !== "number") || Number.isNaN(value)) return ["value isn't text or a number"];
+  if (typeof value === "string" && !value.trim()) return ["empty text, should be null"];
+  if (typeof quote !== "string" || !quote.trim()) return ["has a value but no quote"];
+  const places = findWhole(source, quote);
+  if (!places.length) return ["quote is not in the document"];
+
+  const starts = places.flatMap((p) => findValue(value, source.slice(p.start, p.end)).map((i) => p.start + i));
+  if (!starts.length) return ["value is not in its quote"];
+  const reasons: string[] = [];
+  if (rule.labels) {
+    const wanted = new Set(rule.labels.map(labelKey));
+    const prefixed = typeof value === "string" && rule.labels.some((l) => new RegExp(`^${escape(l)}[-_]?\\d`, "i").test(value));
+    if (!prefixed && !starts.some((s) => wanted.has(labelAt(source, s)))) {
+      reasons.push(`no label beside it (looked for ${rule.labels.join(", ")})`);
+    } else if (!rule.repeats) {
+      const same = (t: string) =>
+        typeof value === "number" ? Math.abs((readMoney(t) ?? NaN) - Math.abs(value)) < 0.005 : value.toLowerCase().includes(t.toLowerCase());
+      const other = labelled(source, rule.labels).find((t) => !same(t));
+      if (other) reasons.push(`the page also shows ${other} with that label`);
+    }
+  }
+  return reasons;
 }
 
 export function verify(
@@ -128,43 +212,21 @@ export function verify(
 
   const pages = missingPages(source);
   if (pages) add("document", pages);
-
+  if (typeof fields !== "object" || fields === null || Array.isArray(fields)) {
+    add("document", "the output isn't a set of fields");
+    return { status: "review", issues };
+  }
   for (const name of new Set([...Object.keys(rules), ...Object.keys(fields)])) {
-    const field = fields[name];
+    const field = Object.hasOwn(fields, name) ? fields[name] : undefined;
     const rule = rules[name] ?? {};
-    if (rule.rewritten && !rule.check) throw new Error(`${name}: a rewritten field needs a check`);
-    if (!field) {
+    if (typeof field !== "object" || field === null) {
       add(name, "missing from the output");
       continue;
     }
-    if (field.value === null) {
-      if (rule.critical) add(name, "not found");
-      continue;
-    }
-    if (typeof field.value === "string" && !field.value.trim()) {
-      add(name, "empty text, should be null");
-      continue;
-    }
-    if (!field.quote?.trim()) {
-      add(name, "has a value but no quote");
-      continue;
-    }
-    if (!hasWhole(source, field.quote)) {
-      add(name, "quote is not in the document");
-      continue;
-    }
-    if (!rule.rewritten && !valueInQuote(field.value, field.quote)) add(name, "value is not in its quote");
-    if (rule.labels || rule.notLabels) {
-      const places = labelText(field, source);
-      const { labels, notLabels } = rule;
-      const wrong = notLabels?.find((l) => places.some((p) => hasWhole(p, l)));
-      if (labels && !places.some((p) => labels.some((l) => hasWhole(p, l)))) {
-        add(name, `no label beside it (looked for ${labels.join(", ")})`);
-      }
-      if (wrong) add(name, `wrong label beside it (${wrong})`);
-    }
-    const reason = rule.check?.(field, source);
-    if (reason) add(name, reason);
+    const reasons = checkField(field, rule, source);
+    reasons.forEach((r) => add(name, r));
+    const own = !reasons.length && field.value !== null ? rule.check?.(field, source) : null;
+    if (own) add(name, own);
   }
   return { status: issues.length ? "review" : "ok", issues };
 }

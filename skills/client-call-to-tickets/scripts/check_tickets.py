@@ -77,10 +77,57 @@ def good_date(v):
         return False
 
 
-def check(data, text):
-    bad, ids = [], {}
+def check_shape(data):
+    """Wrong kinds of value, such as a number where text belongs."""
     if not isinstance(data, dict):
         return ["the file should hold one JSON object"]
+    bad = []
+
+    def text(owner, label, *fields):
+        for f in fields:
+            if owner.get(f) is not None and not isinstance(owner[f], str):
+                bad.append(f"{label}: {f} should be text")
+
+    def texts(owner, label, *fields):
+        for f in fields:
+            v = owner.get(f)
+            if v is not None and not (isinstance(v, list) and all(isinstance(x, str) for x in v)):
+                bad.append(f"{label}: {f} should be a list of text")
+
+    call = data.get("call")
+    if call is not None and not isinstance(call, dict):
+        bad.append("call should be an object")
+    elif call:
+        text(call, "call", "client", "date")
+    for name, (_, needed) in LISTS.items():
+        items = data.get(name)
+        if items is None:
+            continue
+        if not isinstance(items, list):
+            bad.append(f"{name} should be a list")
+            continue
+        for n, item in enumerate(items, 1):
+            label = f"{name} #{n}"
+            if not isinstance(item, dict):
+                bad.append(f"{label} should be an object")
+                continue
+            text(item, label, "id", "due", "owner", "kind", "priority", "replaces", *needed)
+            texts(item, label, "done_when", "not_included", "blocked_by", "assumptions")
+            quotes = item.get("evidence")
+            if quotes is None:
+                continue
+            if not isinstance(quotes, list) or not all(isinstance(q, dict) for q in quotes):
+                bad.append(f"{label}: evidence should be a list of objects")
+                continue
+            for q in quotes:
+                text(q, f"{label} evidence", "at", "who", "quote")
+    return bad
+
+
+def check(data, text):
+    bad, ids = check_shape(data), {}
+    if bad:
+        return bad
     if not data.get("tickets"):
         bad.append("there are no tickets")
     if not filled(data.get("summary")):
@@ -252,13 +299,15 @@ def main():
     p.add_argument("--md", help="write a readable version here")
     p.add_argument("--csv", help="write a CSV for a ticket tracker here")
     a = p.parse_args()
-    with open(a.tickets, encoding="utf-8") as f:
-        try:
+    try:
+        with open(a.tickets, encoding="utf-8") as f:
             data = json.load(f)
-        except json.JSONDecodeError as e:
-            sys.exit(f"{a.tickets} is not valid JSON: line {e.lineno}, {e.msg}")
-    with open(a.transcript, encoding="utf-8-sig", errors="replace") as f:
-        raw = f.read()
+        with open(a.transcript, encoding="utf-8-sig", errors="replace") as f:
+            raw = f.read()
+    except json.JSONDecodeError as e:
+        sys.exit(f"{a.tickets} is not valid JSON: line {e.lineno}, {e.msg}")
+    except (OSError, UnicodeDecodeError) as e:
+        sys.exit(f"Can't read a file: {e}")
     text = transcript_text(raw)
     for g in gaps(raw):
         print(f"Warning: the transcript jumps from {g}. Part of the call may be missing.")

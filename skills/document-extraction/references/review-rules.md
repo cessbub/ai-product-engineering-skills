@@ -9,7 +9,7 @@
 | Date | It's a real date, in a sensible range, and in order with the other dates |
 | Day and month both 12 or under | Another date on the page shows the format, or a person decides |
 | Money | Line items add up, tax adds up, and the currency is on the page |
-| Total | The label isn't "subtotal", "excl. tax" or "carried forward" |
+| Total | The label is the full one for the final amount, not "subtotal", "excl. tax" or "carried forward" |
 | Name | It matches a known customer or supplier, allowing for small spelling differences |
 | Whole document | All pages are there, it's the expected type, and it isn't a duplicate |
 
@@ -19,7 +19,7 @@ Send a document to a person when any of these is true:
 
 - A costly field failed a check or came back null
 - The document type wasn't recognised, or pages are missing
-- The model returned something that doesn't fit the schema after one retry
+- The model still returned something that doesn't fit the schema after the last try
 
 Also send a small random share of documents that passed everything. Without them, you only learn about mistakes your checks already catch.
 

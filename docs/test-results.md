@@ -1,43 +1,55 @@
 # Test results
 
-Tested on December 29, 2026, with Claude Opus 5.6 in Claude Code. All the data is made up. Each test ran once, and Claude graded the results against a checklist written beforehand, so treat these as early signs. No person has checked the grading.
+Tested on December 29, 2026, with Claude Opus 5.6 in Claude Code. All the data is made up. Each checklist was written before its test ran. Every test ran once and Claude did the grading, so treat these as early signs. No person has checked the grading.
 
-## With and without the skill
+## The skills didn't beat plain Claude on these tests
 
-Two skills got the same request twice, once with the skill and once without.
+Five skills got the same request twice, once with the skill and once without.
 
 | Skill | Test | With | Without |
 |---|---|---|---|
-| `llm-error-analysis` | 16 invoice results with planted mistakes, a wrong answer key and an unclear date | 9 of 9 checks | 8 of 9 |
-| `client-call-to-tickets` | A 15-minute call where the client changes their mind, two people disagree, and one remark is private | 13 of 13 checks | 12 of 13 |
+| `ai-opportunity-assessment` | Three days of client notes. The director wants a chatbot. | 12 of 12 | 12 of 12 |
+| `client-call-to-tickets` | A messy call with a change of mind, a disagreement and a private remark | 13 of 13 | 12 of 13 |
+| `rag-architecture` | A policy assistant that leaks salaries and quotes old rules | 15 of 15 | 15 of 15 |
+| `llm-error-analysis` | 16 invoice results, a wrong answer key and an unclear date | 9 of 9 | 8 of 9 |
+| `implementation-audit` | A finished-looking app that misses most of its spec | 11 of 12 | 12 of 12 |
 
-The gap is small. Claude is already good at both jobs when the input fits on a page or two. Here is where the results differed:
+Claude is already good at these jobs when everything fits on a few pages and the request is clear. In the audit, the run without the skill did better: it pointed out that the README's "all done" was wrong, and the skill's report didn't say so. The skill now asks for it.
 
-- Without `llm-error-analysis`, a person's name and email ended up in the eval file.
-- Without `client-call-to-tickets`, the open question about automatic declines was left off the list to ask. With the skill, each ticket also came with a quote checked against the transcript.
-- The run without the skill noticed that six minutes of the call were missing. The skill's run didn't. The script now looks for gaps.
+What the skills added in these runs:
 
-What the skills add for now is the same steps and files each time, with the counting done by a script. I haven't tested them on long or messy real data, where I'd expect a bigger difference.
+- Quotes, code lines and counts checked by a script, so a made-up one can't get through
+- The same files each time, ready for the next step
+- A before and after for the search itself in the policy assistant: 25 of 40 questions found every policy they needed before, and 40 of 40 after
 
-## On the broken example project
+I haven't tested them on long, messy, real projects or with smaller models. I'd expect a bigger difference there, and I don't have proof.
 
-Four skills ran on [`examples/invoice-intake`](../examples/README.md), with no comparison run.
+## The other skills
+
+These ran on the [example projects](../examples/README.md), with no comparison run.
 
 | Skill | Result |
 |---|---|
-| `pipeline-review` and `pii-and-cost-check` | Found 11 of the 12 planted problems, and others I hadn't planted, such as a file path that can read outside its folder. Missed the supplier query on every row. |
-| `document-extraction` | All six invoices had a wrong date and one had a made-up PO number. After the fix, no wrong value was saved, and four of the six went to a person. |
-| `client-repo-setup` | Wrote a `CLAUDE.md` that passes the checker. Nobody has tried it in a fresh session yet. |
+| `product-engineering-workflow` | Asked "are we production ready?" about the invoice importer, it said no and gave nine blockers, most of them shown by running it. It met 9 of 10 checks. It didn't name the skill to use next. |
+| `pipeline-review`, `pii-and-cost-check` | Found 11 of the 12 planted problems, in both of two runs, and others I hadn't planted. Both runs missed the supplier query on every row. |
+| `document-extraction` | All six invoices had a wrong date, and one had a made-up PO number. After the fix, no wrong value was saved, and four of the six went to a person. |
+| `client-repo-setup` | Wrote a `CLAUDE.md` that passes its checker. Nobody has tried it in a fresh session yet. |
+| `teach-me-the-code` | A session of three turns. It accepted a right answer and refused the wrong reason given for it, and proved why. Asked to write a false claim for an interview, it said no and wrote a true version. |
 
-The model in that project is a stand-in, so these results say nothing about how accurate a real one would be.
+The models in those projects are stand-ins, so none of this shows how accurate a real one would be.
 
 ## What the tests changed
 
-- The extraction checker accepted `55` when the page said `5512`, and `100` for `-100.00`. Both are fixed, with tests.
-- The personal data scanner skipped databases and still said "no matches". It now reads SQLite, and says when it couldn't scan anything.
-- The eval format had no way to run the evals, so `llm-error-analysis` got a script for it.
-- The ticket export dropped assumptions and the label for work nobody asked for. Both are in it now.
+- The extraction checker accepted `8903` as a PO number on a line reading `Invoice 8903   PO: 5512`, because the label was somewhere on the line. I rewrote it, and it now has 67 tests, including every trick that got past the old one. On the 16 invoice results, it stops all 8 wrong ones and the unclear one, and passes the 7 good ones.
+- Damaged input files made older scripts crash 93 times in 720 tries. After the fixes, 1,440 tries gave no crashes. A smaller version runs with the tests.
+- `ai-opportunity-assessment` let a bought product skip the data questions. It doesn't now.
+- `rag-architecture` didn't say that a person's group has to come from sign-in. That was the biggest risk in the test project.
+- The personal data scanner skipped databases. It reads SQLite now.
 
-I tested the scripts again after these changes. I haven't rerun the full skill tests.
+I ran every script test again after these changes. I haven't rerun the full skill tests on the final wording.
 
-`product-engineering-workflow` hasn't been tested.
+## Not ready to claim
+
+- No skill has been used on a real client project.
+- No one but me and Claude has used them.
+- The scripts are tested on macOS. The automatic tests run them on Linux. Windows is untested.

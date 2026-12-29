@@ -39,7 +39,18 @@ python3 <skill-folder>/scripts/scan_pii.py path/to/project path/to/job-output.lo
 
 If the project has no logs yet, run the job once on made-up data, save what it prints to a file, and scan that too. The script reads text files and SQLite databases. For any other database, export a sample first. It exits with 1 when it finds something, so it can be used in CI.
 
-It looks for emails, phone numbers, card numbers, bank accounts and common national IDs, and prints them masked. It finds patterns only, so it misses names, addresses and health details. A clean scan doesn't prove there's no personal data. Don't paste real matches into your report.
+It looks for emails, phone numbers, card numbers, bank accounts and common national IDs, and prints them masked. It finds patterns only, so it misses names, addresses, health details and your client's own customer numbers. A clean scan doesn't prove there's no personal data. Don't paste real matches into your report.
+
+### Check the doors
+
+- Keys and passwords: search the code, config, logs and git history. A key that was ever committed has to be replaced, because deleting it leaves it in the history.
+- Who can call it: every server route checks who's asking and that the record is theirs. Try it with another user's ID.
+- What reaches the browser: view the page source and network calls for keys, full records and hidden fields.
+- If something leaks: who is told, how access is cut, and how you'd find out what was taken.
+
+For a scheduled job with no web address, ask who can open the server, database, input folder and logs.
+
+For anything beyond this list, ask for a full security review.
 
 ### Fix in this order
 
@@ -97,8 +108,8 @@ A cap on retries, a maximum input and output size, a daily spending limit that s
 ```markdown
 # [Feature]: where the data goes and what it costs
 
-**Before real data goes in:** [the must-fix list, or "nothing found"]
-**Cost:** [per document, and per month at a stated volume], measured from [n] runs
+**Ready for real data?** [Yes, no, or yes once these are fixed]
+**Cost:** [per document, and per month at a stated volume], measured from [n] runs. Or: unknown, because [reason], and here's what to measure.
 
 ## Where personal data goes
 | Data | Place | Needed? | Kept for | Who can see it |
@@ -107,7 +118,7 @@ A cap on retries, a maximum input and output size, a daily spending limit that s
 [Ordered, with file and line]
 
 ## Cost
-[Table, assumptions, and what doubles it]
+[Table, assumptions, and what doubles it. Which limits and alerts exist, each with where it's set.]
 
 ## Questions for the client's compliance person
 

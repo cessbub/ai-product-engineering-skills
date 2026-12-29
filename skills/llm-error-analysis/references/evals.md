@@ -21,12 +21,12 @@ One JSON object per line in `eval-cases.jsonl`:
 | kind | Passes when |
 |---|---|
 | `equals` | `field` is exactly `value` |
-| `equals_all` | every field in `value` matches |
+| `equals_all` | every field in `value` matches, capitals included. For names, where capitals may change, check the other fields and test the name with `contains`. |
 | `near` | `field` is a number no more than `within` away from `value` |
 | `contains`, `not_contains` | the output does or doesn't include the text in `value`, ignoring capitals |
 | `judge` | never graded by the script; it lists these so they don't pass by accident |
 
-Pair each failure with its opposite. If you only test invoices with no PO number, a prompt that always returns null gets full marks. If the real data has no opposite case, ask for one and list the gap in the report. You can write a made-up one in the meantime if you add `"made_up": true`.
+Pair each failure with its opposite. If you only test invoices with no PO number, a prompt that always returns null gets full marks. If the real data has no opposite case, ask for one and list the gap in the report. You can write a made-up one in the meantime if you add `"made_up": true` and leave out `from`.
 
 When the input itself was incomplete, the right answer isn't in the text the model saw. The eval should then expect what the model ought to say about that input, such as `null`. The ingestion step needs its own test.
 

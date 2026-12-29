@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: policy-assistant-goes-live
+expected_outcome: |
+  Access is enforced inside the search, replaced documents are left out, lists come back whole,
+  the search has its own test questions, and the launch gaps are listed honestly.
+context:
+  scaffold_script: place-files.sh

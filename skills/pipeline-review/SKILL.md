@@ -29,9 +29,11 @@ Read the real code and schema. Comments and READMEs describe what someone meant 
 
 **If records are late, edited or deleted?** "Everything since the last run" misses rows that arrive late or share the same timestamp as the cursor. Deleted rows never show up in it at all.
 
-**If it gets ten times the data?** Look for a query inside a loop, a whole file read into memory, no limit on parallel calls, and no timeout.
+**If it gets ten times the data?** Report these even when today's volume is small. Look for a query inside a loop, a whole file read into memory, no limit on parallel calls, and no timeout.
 
 **If the value arrives but is wrong?** A model or a parser can save a made-up ID, a swapped date or a missing total as 0. Compare it with a second source, such as the amount in the export, and check that dates and IDs are possible.
+
+**If the input is hostile or odd?** A file name with `../` in it, a huge file, a comma inside a CSV field, or Windows line endings. Check that a path from the data can't leave its folder, and that text from outside never becomes part of a query or a command.
 
 Also check money kept as floating point, times without a zone, and text that looks like a number (IDs with leading zeros).
 
@@ -47,27 +49,32 @@ If you can't run it, trace the exact lines and mark the finding as "not run".
 
 Compare the source and the destination: row counts, a sum of the important amounts, and the newest record's age. A pipeline with no such check can be wrong for weeks. Suggest the two or three that fit, and who gets told.
 
+An alert on errors misses the job that never started, so add one for "no successful run since". Then check that the person who gets it has a page to follow: how to rerun safely, how to pause, how to backfill a day, and how to go back to the last version, including the database change. Try those steps once before launch.
+
 ## 5. Report
 
-Order by damage, not by how easy it was to spot. Damage means wrong data nobody sees, then lost data, then repeated data, then slow or stuck.
+Put the findings that block going live first. Within each group, order by damage, not by how easy it was to spot. Damage means wrong data nobody sees, then lost data, then repeated data, then slow or stuck.
 
 ```markdown
 # [Pipeline]: can it lose, repeat or corrupt data?
 
 **Safe to run on real data?** [Yes, no, or yes once these are fixed]
-**Fix first:** [the change that prevents the most damage, and what it depends on]
+**Fix in this order:** [the few changes that prevent the most damage, in an order that's safe to release]
 
 ## The path
 [One line per step]
 
 ## Findings
-[For each: what goes wrong and when, the file and line, the proof, the fix. Put the ones that block going live first.]
+[For each: what goes wrong and when, the file and line, the proof, the fix. A missing check or alert is a finding too.]
 
 ## Data that's already wrong
 [How to find the affected records]
 
 ## Checks to add
-[Comparisons between source and destination, and who is told]
+[Comparisons between source and destination, an alert for a run that didn't happen, and who is told]
+
+## Running it
+[Rerun, pause, backfill, go back. Mark each one tried, written down or missing.]
 
 ## Already handled
 [What the code gets right, so nobody "fixes" it]

@@ -19,17 +19,21 @@ import sys
 
 def read(path):
     rows = []
-    with open(path, encoding="utf-8") as f:
-        for n, line in enumerate(f, 1):
-            if not line.strip():
-                continue
-            try:
-                row = json.loads(line)
-            except json.JSONDecodeError as e:
-                sys.exit(f"{path} line {n}: not valid JSON ({e.msg})")
-            if not isinstance(row, dict) or "id" not in row:
-                sys.exit(f'{path} line {n}: expected an object with an "id"')
-            rows.append(row)
+    try:
+        with open(path, encoding="utf-8") as f:
+            lines = f.read().split("\n")
+    except (OSError, UnicodeDecodeError) as e:
+        sys.exit(f"Can't read {path}: {e}")
+    for n, line in enumerate(lines, 1):
+        if not line.strip():
+            continue
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError as e:
+            sys.exit(f"{path} line {n}: not valid JSON ({e.msg})")
+        if not isinstance(row, dict) or not isinstance(row.get("id"), str) or not row["id"]:
+            sys.exit(f'{path} line {n}: expected an object with an "id" in text')
+        rows.append(row)
     return rows
 
 
@@ -80,6 +84,20 @@ KINDS = {
 }
 
 
+def wrong_type(check):
+    """Return what is wrong with a check's own values, or None."""
+    kind, value = check["kind"], check.get("value")
+    if kind in ("equals", "near") and not isinstance(check["field"], str):
+        return "field should be text"
+    if kind == "near" and not (is_number(value) and is_number(check["within"]) and check["within"] >= 0):
+        return "near needs numbers for value and within"
+    if kind in ("contains", "not_contains") and not (isinstance(value, str) and value):
+        return "value should be text"
+    if kind == "equals_all" and not (isinstance(value, dict) and value):
+        return "value should list at least one field"
+    return None
+
+
 def check_cases(cases):
     problems, seen = [], set()
     for c in cases:
@@ -88,10 +106,14 @@ def check_cases(cases):
         if c["id"] in seen:
             problems.append(f"{c['id']}: id used twice")
         seen.add(c["id"])
-        if kind not in KINDS:
+        if c.get("from") is not None and not isinstance(c["from"], str):
+            problems.append(f"{c['id']}: from should be text")
+        if not isinstance(kind, str) or kind not in KINDS:
             problems.append(f"{c['id']}: check kind must be one of {', '.join(KINDS)}")
         elif KINDS[kind] - check.keys():
             problems.append(f"{c['id']}: check is missing {', '.join(sorted(KINDS[kind] - check.keys()))}")
+        elif wrong_type(check):
+            problems.append(f"{c['id']}: {wrong_type(check)}")
     if not cases:
         problems.append("there are no cases")
     if problems:

@@ -34,10 +34,10 @@ Go back through and put each relevant line in one of these groups:
 | Decision | Someone with the say agreed to it | Decisions, and usually a ticket |
 | Request | The client asked for it, and nobody took it back | Ticket |
 | Promise from our side | "I'll send that over by Thursday" | Ticket |
-| Client to-do | Access, samples, sign-off, an answer they owe us | Client to-dos |
+| Client to-do | Something they said they'd send or set up, such as access or samples | Client to-dos |
 | Constraint | Security, legal, region, budget, a date | The tickets it affects |
 | Idea | "Would be cool", "someday", or a suggestion nobody agreed to | Parked |
-| Unsettled | People disagreed, or nobody knew | Questions |
+| Unsettled | People disagreed, nobody knew, or someone went to check | Questions |
 
 These are easy to get wrong:
 
@@ -61,7 +61,7 @@ A good ticket lets someone who wasn't on the call start work and know when to st
 - Mark it `stated` if they asked for it, or `implied` if you worked it out. Implied work is often needed (someone has to set up access), but the client should get to see it.
 - Set priority from what was said on the call, and give the reason.
 - Leave `owner` and `due` empty unless someone said them. Don't invent estimates. If asked for sizes, label them as guesses.
-- Link what it can't be finished without, including client to-dos and unanswered questions. If work can start earlier, say how in `why`, such as "can start on made-up data".
+- Link what it can't be finished without, including client to-dos. Link a question only when its fallback isn't good enough to finish on, or everything will look stuck. If work can start earlier, say how in `why`, such as "can start on made-up data".
 
 Aim for the fewest tickets that cover the work. Ten clear ones beat thirty fragments.
 
@@ -71,11 +71,21 @@ For each question, say who should answer it, what it changes, and what you'll do
 
 An assumption is something you had to fill in to write a ticket. Say what breaks if it's wrong. If being wrong would waste more than a day or so of work, or touches money, legal or personal data, make it a question.
 
+If the call was about something people will really use, check what nobody mentioned. These gaps decide whether it can go live, and they're cheapest to ask about now:
+
+- who may use it and see what
+- what happens on a day it's wrong or down, and who gets told
+- how long data is kept
+- whose accounts and hosting it runs on
+- who looks after it once it's live
+
+Ask only the ones that matter here, as questions. Don't turn them into tickets the client hasn't seen.
+
 ### 6. Leave out what doesn't belong
 
 Tickets get read by more people than were on the call, and are sometimes shared with the client.
 
-Leave out small talk, remarks about colleagues, and anything said in confidence. Don't mention in the files that you left something out, since that gives it away. If a private remark comes with a real requirement, write the requirement in neutral words, without quoting it, and explain the reason to the user in chat. Remind them not to attach the transcript to the board.
+Leave out small talk, remarks about colleagues, and anything said in confidence. Don't mention in the files that you left something out, since that gives it away. If a private remark comes with a real requirement, write the requirement in neutral words, inside a ticket that has another quote, and explain the reason to the user in chat. Remind them not to attach the transcript to the board.
 
 If the client will see the board, choose quotes nobody would mind seeing there. Skip lines where someone complains about a colleague, a boss or a customer. Replace personal details about customers or patients with a description, such as "a sample patient letter".
 
@@ -95,7 +105,9 @@ The script can't tell whether you understood the call. Reread the last quarter o
 
 ### 8. Draft the recap
 
-Write `recap.md`, a short message the user can send the client: what we heard, what we'll do first, what we need from them, and the few questions that matter most. Plain words, under 200 words, no ticket numbers. The recap catches misunderstandings before anyone builds on them. Include only what's fine for everyone on the client's side to read.
+For a board the client can see, use `tickets.csv`. It leaves out the quotes, questions and call notes in `tickets.md`, which is for your own team. Check how the tracker reads the priority column before importing.
+
+Write `recap.md`, a short message the user can send the client: what we heard, what we'll do first, what we need from them, and the few questions that matter most. Plain words, about 200 words, no ticket numbers. The recap catches misunderstandings before anyone builds on them. Include only what's fine for everyone on the client's side to read.
 
 Don't send it, and don't create tickets in Jira, Linear or anywhere else, until the user says so.
 

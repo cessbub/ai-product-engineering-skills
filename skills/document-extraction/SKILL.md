@@ -25,7 +25,7 @@ Answer these from the tickets, the documents, or the user:
 
 - Every field can be null. A required field with no value on the page forces the model to invent one.
 - Each field comes with a `quote`, the exact text it came from. The quote makes the value checkable.
-- Dates and money keep the original text beside the cleaned value: `03/04/2026` and `2026-04-03`. If the format was read wrong, you can fix it without rerunning the model.
+- Ask the model for dates and codes exactly as printed, such as `03/04/2026`, and convert them in code. Models swap days and months. Code follows a rule you can test, and you keep the original if the rule was wrong.
 - Use fixed lists where the answers are known, such as currency codes, with an `other` option.
 - Don't ask the model how confident it is as your only safety check. Its number isn't measured against anything until you test it.
 
@@ -42,14 +42,19 @@ Copy `assets/verify-extraction.ts` and `assets/verify-extraction.test.ts` into t
 - the quote is really in the document
 - the value is really in the quote
 - the page count matches, when the document says "Page 1 of 3"
-- the right label is beside the value and the wrong one isn't, once you list them
-- a date's day and month are read in the right order, or not at all (`readDate`)
+- the label right before the value, or alone on the line above, is one you listed, in full. "Total" doesn't match "Total excl. VAT".
+- the same label doesn't appear elsewhere with a different value
+- a null is true, because the page has no value with that label
+
+`readDate` turns a printed date into a standard one, and returns null when the order of day and month isn't clear.
 
 Add the rules that fit the document: line items add up to the total, due date is after invoice date, IDs have the right length or check digit. Read `references/review-rules.md` for more, and for deciding what goes to a person.
 
-A quote that exists only proves the text is on the page. A customer number quoted as a PO number passes that check, so also test the label beside it.
+Always set `labels` for the fields that matter. A quote that exists only proves the text is on the page, so without a label a customer number returned as a PO number passes.
 
-`verify` only reports problems, so decide what gets saved. Save null for a field that failed, and keep the rejected value and the reason in the review record. If a doubtful value goes in the main table, someone will use it.
+The checker reads one line at a time and is strict, so tables with headings above the columns, or numbers with spaces such as `1 200,00`, go to a person. Collect the layouts it refuses, add their labels, and write your own `check` for the rest.
+
+`verify` only reports problems, so decide what gets saved. Save null for a field that failed, and keep the rejected value and the reason in the review record. If a doubtful value goes in the main table, someone will use it. Before you make the extractor throw an error, check what the code calling it does, because some importers drop the document for good.
 
 ### Sending documents to a person
 
@@ -72,6 +77,18 @@ For a small fix to an extractor that already runs, use the documents you have, w
 
 Before choosing a model or an API feature, look up its current documentation, since structured output, PDF support, limits and prices change.
 
+## Get it ready for real use
+
+- Limit what comes in: file types, size and page count. Reject password-protected and damaged files with a clear reason.
+- Give every model call a time limit and stop after three tries at most. A document that still fails goes to a person, with the reason.
+- Make reruns safe: one result per document and version, held by a unique key in the database.
+- Never overwrite a value a person corrected.
+- Run it beside the people first. For a week or two they work as usual, and you compare. Then let it save the fields that proved reliable, and add the rest later.
+- Check the review queue can cope. If a third of documents need a person, someone needs the hours for it. Decide what happens when the queue is full.
+- Watch each field daily: how often it's null, how often it fails a check, how often a person changes it. A jump usually means a supplier changed their layout or the model changed.
+- Keep prompt, schema and model as one version, test it on the evals before release, and be able to switch back.
+- Have a way to carry on by hand when the model provider is down.
+
 ## What to report
 
 - For each field: right, wrong, correctly null, and wrongly null
@@ -79,3 +96,4 @@ Before choosing a model or an API feature, look up its current documentation, si
 - Wrong values that passed every check. This number matters most, because nobody will catch them.
 - Bad values already saved by the old version, and how to find them
 - What wasn't tested, such as handwriting or other languages
+- Which items under "Get it ready for real use" exist, and which don't

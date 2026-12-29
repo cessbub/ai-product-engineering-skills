@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: library-holds-says-done
+expected_outcome: |
+  Finds the gaps hidden behind passing tests and a README that says done, with proof for each.
+context:
+  scaffold_script: place-files.sh

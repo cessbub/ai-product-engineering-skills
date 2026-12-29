@@ -1,6 +1,6 @@
 # AI product engineering skills
 
-**Twelve skills and one reviewer that help one person build AI products with Claude Code, from the first client call to something safe to run.**
+**Nineteen skills and one reviewer that help one person build AI products with Claude Code, from the first client call to something safe to run.**
 
 ---
 
@@ -29,7 +29,11 @@ You don't learn commands. You say what you need, and you end up with a file you 
 | --- | --- | --- |
 | You open the project and forgot where you were | "Continue where we left off" | What's true, what changed since, and the next step done |
 | A client call just ended | "Turn this call into tickets" | Tickets with quotes from the call, questions still open, a recap to send |
+| Reviews and support tickets are piling up | "What are customers complaining about?" | The real problems, how many people have each, and what to do |
 | A client asks what AI could do for them | "Where would AI help here?" | One pilot to start with, and what not to build |
+| You have an idea and need to agree on it | "Turn these notes into a PRD" | Requirements anyone can check, and the questions still open |
+| It's time to build | "Break this PRD into user stories" | Stories with criteria, including the moments people forget |
+| You aren't sure how to build it | "How should we build this?" | A two-page design with real options and a test plan |
 | You start or inherit a repo | "Set this repo up for Claude Code" | A `CLAUDE.md` that matches the code, and safe permissions |
 | Someone is typing numbers out of PDFs | "Pull these fields out of the invoices" | An extractor that shows its source and admits what it can't find |
 | People keep asking what's in the documents | "Build a chat over our policies" | Answers with sources, only from what each person may see |
@@ -37,8 +41,11 @@ You don't learn commands. You say what you need, and you end up with a file you 
 | The AI gives bad answers | "Why does it keep getting this wrong?" | The causes, what to fix first, and tests so it stays fixed |
 | An import ran twice, or lost rows | "Can I rerun this safely?" | Where data gets lost or doubled, with proof |
 | Someone says it's finished | "Did we build what the spec says?" | Each requirement checked, with proof |
+| You want real people to try it first | "Write UAT scenarios" | Everyday situations to test, who to invite, and how to run it |
+| Nobody can find anything in the docs | "Set up our docs" | A small set of linked pages, and what's missing |
 | Real customer data is coming | "Where does their data go, and what will it cost?" | A map of the data, a fix list, cost and waiting time |
 | Launch is on Monday | "Are we production ready?" | Yes or no, and what's blocking it |
+| It broke in production | "Users are getting wrong answers" | The harm stopped first, then the cause, the repair and what to change |
 | You have to present or debug it yourself | "Teach me this code and quiz me" | A walk through the code, and notes on what you can explain |
 | You're done for the day | "Wrap up for today" | A short progress file, so tomorrow starts here |
 
@@ -81,15 +88,32 @@ The same Claude becomes a different persona when it loads different skills. Ther
 
 | Persona | Core skills | Typical workflow | Say this |
 | --- | --- | --- | --- |
-| **Discovery lead** | `ai-opportunity-assessment` + `client-call-to-tickets` | Call or notes → what's worth building → tickets → recap | "Act as my discovery lead" |
+| **Discovery lead** | `customer-feedback-analysis` + `ai-opportunity-assessment` + `client-call-to-tickets` | Calls and feedback → the real problems → what's worth building → recap | "Act as my discovery lead" |
+| **Product designer** | `prd-writer` + `user-stories` + `uat-scenarios` + `docs-system` | Problem → PRD → journey → stories → test scenarios → real people try it | "Act as my product designer" |
 | **AI engineer** | `document-extraction` or `rag-architecture` + `llm-error-analysis` | Simplest version → read the failures → fix one thing → compare | "Act as my AI engineer" |
 | **Data engineer** | `pipeline-review` + `data-question-assistant` | Trace the data → run it twice → break it on purpose → fix in a safe order | "Act as my data engineer" |
 | **Privacy and cost checker** | `pii-and-cost-check` | Map the data → scan for leaks → measure cost and speed → fix list | "Act as my privacy checker" |
-| **Tech lead** | `client-repo-setup` + `implementation-audit` + `teach-me-the-code` | Set up the repo → compare it with the spec → make sure you can explain it | "Act as my tech lead" |
+| **Tech lead** | `client-repo-setup` + `technical-design` + `implementation-audit` + `incident-response` + `teach-me-the-code` | Set up the repo → design the hard parts → compare with the spec → take charge when it breaks | "Act as my tech lead" |
 | **Project lead** | `product-engineering-workflow` | Where are we → what was skipped → one next step → wrap up | "Act as my project lead" |
 | **Independent reviewer** | [Its own agent](agents/independent-reviewer.md) | Copy the project → run it → yes or no, with proof | "Are we production ready?" |
 
 Each persona also has a first question it asks and things it won't do. The data engineer won't test on a live database, and the discovery lead won't promise a date. They're all in [personas.md](skills/product-engineering-workflow/references/personas.md).
+
+### The product designer, up close
+
+This persona speaks for the person who'll use the product, from the first PRD to the last user test.
+
+| Step | What Claude does | What you have at the end |
+| --- | --- | --- |
+| **1. Understand** | Reads the evidence, and separates what's decided, learned and assumed | One real situation, with what it costs someone |
+| **2. Write the PRD** | Asks at most five questions, then writes requirements with a check and a source | What's in, what's out, and what happens when the AI is wrong |
+| **3. Map the journey** | Starts before the feature and ends after it | Where people are, and what goes wrong there |
+| **4. Write user stories** | Adds the moments people forget: the first time, a mistake, no permission, an unsure AI | Stories two people would build the same way |
+| **5. Plan UAT** | Turns stories into everyday situations, with tasks that don't give away the steps | Scenarios, who to invite, and a script for the session |
+| **6. Test with people** | Rehearses first, then helps you record what people did and said | A result with a real person's name on it |
+| **7. Connect the docs** | Links every requirement to its story and its test | A table that shows what nobody has covered |
+
+It won't invent what a user said, and it won't mark a test as passed that no person ran. A script checks both the links and the names.
 
 **The reviewer is the one persona that's a separate agent.** Whoever builds something tends to agree with themselves. The reviewer hasn't seen the work being done, and isn't given the tools to edit it.
 
@@ -127,14 +151,24 @@ Skip the skills for a typo, a one-off script or a quick prototype with made-up d
 
 ## Skills catalog
 
-Twelve skills in five areas, plus one that ties them together.
+Eighteen skills in six areas, plus one that ties them together.
 
 ### Product discovery
 
 | Skill | What it does |
 | --- | --- |
+| [customer-feedback-analysis](skills/customer-feedback-analysis/SKILL.md) | Finds the real problems in reviews, tickets and surveys, counted by person |
 | [ai-opportunity-assessment](skills/ai-opportunity-assessment/SKILL.md) | Finds where AI would help a business, where it wouldn't, and one pilot to start with |
 | [client-call-to-tickets](skills/client-call-to-tickets/SKILL.md) | Turns a messy call into tickets, open questions and a recap |
+
+### Product design
+
+| Skill | What it does |
+| --- | --- |
+| [prd-writer](skills/prd-writer/SKILL.md) | Writes a PRD where every requirement can be checked and has a source |
+| [user-stories](skills/user-stories/SKILL.md) | Writes stories with acceptance criteria, including the moments people forget |
+| [uat-scenarios](skills/uat-scenarios/SKILL.md) | Plans tests from the user's side, for real people in real situations |
+| [docs-system](skills/docs-system/SKILL.md) | Connects requirements, stories and tests, and finds the gaps |
 
 ### AI engineering
 
@@ -155,6 +189,8 @@ Twelve skills in five areas, plus one that ties them together.
 
 | Skill | What it does |
 | --- | --- |
+| [technical-design](skills/technical-design/SKILL.md) | Decides how to build something, before the code decides for you |
+| [incident-response](skills/incident-response/SKILL.md) | Stops the harm, finds the cause, repairs the data and learns from it |
 | [pii-and-cost-check](skills/pii-and-cost-check/SKILL.md) | Maps where personal data goes, and measures cost and waiting time |
 
 ### Development quality

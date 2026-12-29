@@ -1,8 +1,8 @@
 {
   "name": "ai-product-engineering-skills",
-  "version": "0.6.0",
-  "description": "A Claude Code workflow for building AI products: product discovery, AI engineering, data engineering, software engineering and development quality.",
+  "version": "0.7.0",
+  "description": "A Claude Code workflow for building AI products: product discovery, product design, AI engineering, data engineering, software engineering and development quality.",
   "author": { "name": "Cess", "url": "https://princessventures.com" },
   "license": "MIT",
-  "keywords": ["ai-engineering", "product-engineering", "evals", "rag", "text-to-sql", "data-pipelines", "claude-md"]
+  "keywords": ["ai-engineering", "product-engineering", "prd", "user-stories", "uat", "evals", "rag", "text-to-sql", "data-pipelines", "claude-md"]
 }

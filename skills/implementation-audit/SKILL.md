@@ -11,7 +11,7 @@ The usual traps are a function nobody calls, a setting nobody reads, a test that
 
 ## 1. Find out what was agreed
 
-Gather the PRD, tickets, later emails and decision notes. Work out which one wins when they disagree, usually the latest one the client agreed to. If you can't tell, that's a question, so don't pick one.
+Gather the PRD, user stories, tickets, later emails and decision notes. Work out which one wins when they disagree, usually the latest one the client agreed to. If you can't tell, that's a question, so don't pick one.
 
 Don't treat the code, the README or a status column as the requirement. They're claims to check.
 

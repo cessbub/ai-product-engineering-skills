@@ -1,0 +1,2 @@
+2026-12-28 16:20 UTC  v41  add a Spanish greeting
+2026-12-29 07:40 UTC  v42  new button colour in the inbox, no other changes

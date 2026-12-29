@@ -52,11 +52,19 @@ These ran on the [example projects](../examples/README.md), with no comparison r
 
 The models in those projects are stand-ins, so none of this shows how accurate a real one would be.
 
+## Not tested yet: the seven newest skills
+
+`prd-writer`, `user-stories`, `uat-scenarios`, `docs-system`, `customer-feedback-analysis`, `technical-design` and `incident-response` haven't had a full run. I started runs that cover them, and they were stopped before finishing. Three test cases with checklists are ready to run, in the `evals/` folders of `prd-writer`, `customer-feedback-analysis` and `incident-response`.
+
+What was checked: the two new scripts have their own tests, including one that stops an AI from marking a user test as passed. Plain Claude did finish the feedback and incident cases, and met all 22 checks, so those two skills have a high bar to beat.
+
 ## Do the everyday phrases work?
 
 A smaller model saw only the skill descriptions and 20 phrases: the 14 in the README, one more for the workflow skill, and 5 that need no skill, such as "fix the typo in the footer". It picked the right skill for all 15 and none for the other 5.
 
 The persona phrases took two tries. "Act as a careful teammate" matched nothing and "act as my project lead" was a weak guess, so I renamed the first one to tech lead and listed every persona in the description. Then all six worked, and "act like a pirate" still matched nothing. In one full run as the data engineer, Claude read only the skill it needed, tested on a copy, and answered the question without changing anything.
+
+With the seven newest skills and the product designer added, I tried again with 34 phrases. All 31 that need a skill reached the right one, and the 3 that don't matched nothing.
 
 This is a stand-in for real use. With many other plugins installed, Claude has more to choose from and may pick differently.
 

@@ -53,7 +53,7 @@ class SkillFiles(unittest.TestCase):
         names = [p.name for p in SKILLS.iterdir() if p.is_dir()]
         for name in names:
             self.assertIn(f"](skills/{name}/SKILL.md)", readme)
-        self.assertEqual(len(names), 12, "update the number of skills in README.md, CLAUDE.md and marketplace.json")
+        self.assertEqual(len(names), 19, "update the number of skills in README.md, CLAUDE.md and marketplace.json")
         version = json.loads((ROOT / ".claude-plugin/plugin.json").read_text())["version"]
         self.assertIn(f"\n## {version}", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"))
         for link in re.findall(r"\]\((?!https?:)([^)#]+)\)", readme):
@@ -333,6 +333,79 @@ class Assess(ScriptTest):
         for _ in range(2):
             ideas = self.write("o.json", {"opportunities": [self.idea()]})
             self.assertEqual(self.run_script(self.script, ideas, "--md", tables)[0], 0)
+
+
+class CheckDocs(ScriptTest):
+    script = "docs-system/scripts/check_docs.py"
+    prd = "".join(f"## {s}\n\nx\n\n" for s in ("Problem", "People", "Goals", "Not doing", "Risks", "Open questions")) + (
+        "## Requirements\n\n- R1 (must): Members can change a booking until noon\n  - Check: try at 11:59 and 12:01\n  - Source: Ana, 3 March\n")
+    stories = ("### US-1. Change a booking\n\nAs a member, I want to change a booking, so that I don't waste it.\n\nRequirements: R1\nPriority: must\n\n"
+               "- AC1: Given it's 11:59, when I change it, then I see the new time\n- AC2: Given it's 12:01, when I open it, then I see it's closed\n")
+    uat = ("### UAT-1. Plans change on the bus\n\nCovers: US-1 AC1, AC2\nPerson: a member\nSituation: on the bus\nTask: You can't make it. Sort it out.\n"
+           "Worked if: it's changed, and they're sure\nResult: not run\n")
+
+    def check(self, prd=None, stories=None, uat=None, readme="| [PRD](prd.md) | [S](user-stories.md) | [U](uat.md) |\n", *args):
+        for name, text in (("prd.md", prd or self.prd), ("user-stories.md", stories or self.stories), ("uat.md", uat or self.uat), ("README.md", readme)):
+            self.write(f"docs/{name}", text)
+        return self.run_script(self.script, self.dir / "docs", *args)
+
+    def test_a_connected_set_passes_and_makes_a_table(self):
+        code, out = self.check(None, None, None, "[a](prd.md) [b](user-stories.md) [c](uat.md)\n", "--md", self.dir / "table.md")
+        self.assertEqual(code, 0, out)
+        self.assertIn("Everything is connected", out)
+        self.assertIn("| must | US-1 | UAT-1 | not all run |", (self.dir / "table.md").read_text())
+
+    def test_finds_a_must_have_with_no_story_or_check(self):
+        code, out = self.check(self.prd + "- R2 (must): It feels easy\n  - Source: Assumed\n")
+        self.assertEqual(code, 1)
+        for part in ("R2 has no Check", "R2 (must) has no story", "R2 is only assumed", 'R2 says "easy"'):
+            self.assertIn(part, out)
+
+    def test_finds_criteria_in_the_wrong_form_and_broken_links_upwards(self):
+        out = self.check(None, self.stories.replace("Requirements: R1", "Requirements: R9").replace("- AC2: Given it's 12:01, when I open it, then I see it's closed", "- AC2: It works"))[1]
+        self.assertIn("US-1 points to R9", out)
+        self.assertIn("AC2 needs given, when and then", out)
+
+    def test_an_ai_cannot_pass_a_user_test(self):
+        passed = self.uat.replace("Result: not run", "Result: pass")
+        self.assertIn('no "Run by"', self.check(None, None, passed)[1])
+        out = self.check(None, None, passed + "Run by: Claude, 3 March\n")[1]
+        self.assertIn("That's a rehearsal", out)
+        self.assertIn("Tests run by a person: 0 of 1", out)
+        self.assertEqual(self.check(None, None, passed + "Run by: Ana Diaz, 3 March\n")[0], 0)
+
+    def test_finds_untested_criteria_and_missing_pages(self):
+        out = self.check(None, None, self.uat.replace("AC1, AC2", "AC1"), "[a](prd.md) [gone](old.md)\n")[1]
+        self.assertIn("US-1 has no test for AC2", out)
+        self.assertIn("old.md isn't there", out)
+        self.assertIn("uat.md isn't on the map", out)
+
+
+class CountThemes(ScriptTest):
+    script = "customer-feedback-analysis/scripts/count_themes.py"
+
+    def count(self, feedback, tags):
+        rows = [{"id": f"f{n}", "person": p, "source": "app", "text": t} for n, (p, t) in enumerate(feedback, 1)]
+        return self.run_script(self.script, self.write("f.jsonl", rows), self.write("t.jsonl", tags))
+
+    def test_counts_people_and_not_mentions(self):
+        tag = lambda n, theme: {"id": f"f{n}", "theme": theme, "hurt": "annoyed", "quote": "price"}
+        code, out = self.count([("p1", "price!"), ("p1", "PRICE"), ("p1", "the price"), ("p2", "price?")], [tag(n, "Costs too much") for n in range(1, 5)])
+        self.assertEqual(code, 0, out)
+        self.assertIn("| Costs too much | 2 | 4 | 0 | 0 | 2 |", out)
+        self.assertIn("p1 (3 times)", out)
+
+    def test_rejects_a_made_up_quote_and_an_unread_item(self):
+        code, out = self.count([("p1", "it broke"), ("p2", "ok")], [{"id": "f1", "theme": "Breaks", "hurt": "blocked", "quote": "it always breaks"}])
+        self.assertEqual(code, 1)
+        self.assertIn("not in the feedback", out)
+        self.assertIn("never labelled: f2", out)
+
+    def test_points_out_personal_details_and_thin_themes(self):
+        out = self.count([("p1", "call me on +44 7700 900123")], [{"id": "f1", "theme": "Wants a call", "hurt": "slowed", "quote": "call me"}])[1]
+        self.assertIn("May contain an email or phone number", out)
+        self.assertNotIn("900123", out)
+        self.assertIn("From one person only: Wants a call", out)
 
 
 class CheckProgress(ScriptTest):

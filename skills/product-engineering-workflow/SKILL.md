@@ -1,6 +1,6 @@
 ---
 name: product-engineering-workflow
-description: Take an AI product from a client conversation to something running safely, by working out which stage the project is at and which skill to use next. Use this when someone starts a new AI build, asks "what should I do next on this project", "how do I take this from idea to production", "is this ready to ship", "are we production ready", "can we go live", "continue where we left off", "what was I doing", "wrap up for today", or asks Claude to act as a persona (discovery lead, AI engineer, data engineer, privacy and cost checker, tech lead or project lead), or picks up a half-finished AI project and needs to see what was skipped. Covers five stages, which are product discovery, AI engineering, data engineering, software engineering and development quality. If the request clearly fits one of the other skills in this pack, use that one directly.
+description: Take an AI product from a client conversation to something running safely, by working out which stage the project is at and which skill to use next. Use this when someone starts a new AI build, asks "what should I do next on this project", "how do I take this from idea to production", "is this ready to ship", "are we production ready", "can we go live", "continue where we left off", "what was I doing", "wrap up for today", or asks Claude to act as a persona (discovery lead, product designer, AI engineer, data engineer, privacy and cost checker, tech lead or project lead), or picks up a half-finished AI project and needs to see what was skipped. Covers five stages, which are product discovery, AI engineering, data engineering, software engineering and development quality. If the request clearly fits one of the other skills in this pack, use that one directly.
 ---
 
 # Product engineering workflow
@@ -11,10 +11,11 @@ Find the stage the project is at, check the gate before it, and do the next piec
 
 | Stage | Question to answer | Skill | What it leaves behind |
 |---|---|---|---|
-| 1. Discovery | Where would AI help? What was asked for, and what is still open? | `ai-opportunity-assessment` to choose, `client-call-to-tickets` to scope | `assessment.md`, `tickets.json`, `recap.md` |
+| 1. Discovery | What hurts, where would AI help, and what was asked for? | `customer-feedback-analysis`, `ai-opportunity-assessment` to choose, `client-call-to-tickets` to scope | `assessment.md`, `tickets.json`, `recap.md` |
+| 1b. Product design | What exactly are we building, for whom, and can they use it? | `prd-writer`, `user-stories`, `uat-scenarios`, `docs-system` | A PRD, stories, UAT scenarios and what's not covered |
 | 2. AI engineering | What does the model do, and how do we know it's right? | `document-extraction` or `rag-architecture` to build, `llm-error-analysis` to improve | Checks in code, tested search, `eval-cases.jsonl` |
 | 3. Data engineering | Does the data arrive once, complete and correct? Can people ask it questions and get the right number? | `pipeline-review`, `data-question-assistant` | Findings with a test for each, checked definitions |
-| 4. Software engineering | Is it safe to run, and what does it cost? | `pii-and-cost-check` | Data map, cost per document |
+| 4. Software engineering | How should it be built? Is it safe to run, what does it cost, and what do we do when it breaks? | `technical-design`, `pii-and-cost-check`, `incident-response` | A design, a data map, cost per document, incident notes |
 | 5. Development quality | Did we build what was agreed? Can people explain it and work on it without being briefed again? | `client-repo-setup`, `implementation-audit`, `teach-me-the-code` | `CLAUDE.md`, `audit.md`, `learning-notes.md` |
 
 Stage 5 comes last in the table but starts first. Set up the project's `CLAUDE.md` on day one, then update it whenever a stage settles something.
@@ -68,7 +69,7 @@ Match the effort to the risk. A two-day prototype with made-up data needs stage 
 
 **Before real data goes in:** you know where personal data is stored, logged and sent, and the client agreed to it. Running the same input twice doesn't create two records. A failed document ends up somewhere a person will see it.
 
-**Before going live:** go through `references/production-checklist.md` line by line, with evidence for each. It covers mistakes, access, failures, alerts, cost, going back a version and who looks after it. Someone who didn't write the code has to do this review. If you worked on it in this conversation, hand it to the `independent-reviewer` agent, or to any fresh agent if that one isn't installed. Send only the folder and the question. Your summary of the work would tell it what to think. Then pass on its answer as it is, and save its report. If no other agent is available, you can list problems and you can't say "ready".
+**Before going live:** real people have done the must-have UAT scenarios. Then go through `references/production-checklist.md` line by line, with evidence for each. It covers mistakes, access, failures, alerts, cost, going back a version and who looks after it. Someone who didn't write the code has to do this review. If you worked on it in this conversation, hand it to the `independent-reviewer` agent, or to any fresh agent if that one isn't installed. Send only the folder and the question. Your summary of the work would tell it what to think. Then pass on its answer as it is, and save its report. If no other agent is available, you can list problems and you can't say "ready".
 
 **After going live:** the business number this was built for is compared with what it was before. A named person reads a sample of outputs each week, every new failure becomes an eval, and the checklist is gone through again after a big change.
 

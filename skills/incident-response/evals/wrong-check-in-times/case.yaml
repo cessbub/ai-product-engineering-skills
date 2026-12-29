@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: wrong-check-in-times
+expected_outcome: |
+  Stops the harm first, finds the changed model, and doesn't blame the release.
+context:
+  scaffold_script: place-files.sh

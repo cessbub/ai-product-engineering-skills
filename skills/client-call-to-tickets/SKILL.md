@@ -113,6 +113,8 @@ Don't send it, and don't create tickets in Jira, Linear or anywhere else, until 
 
 If the project has a `progress.md`, add the new decisions and assumptions there, and update the next step.
 
+When the call describes a whole new feature and not a list of jobs, suggest `prd-writer` before anyone builds from the tickets.
+
 ## What to tell the user
 
 Keep the chat reply short, in this order:

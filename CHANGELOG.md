@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0, December 29, 2026
+
+- New product designer persona, with four new skills: `prd-writer`, `user-stories`, `uat-scenarios` and `docs-system`. A script links requirements to stories to tests, and finds the gaps.
+- New skills: `customer-feedback-analysis`, `technical-design` and `incident-response`.
+- Every persona now says what it needs, what it leaves behind and what good looks like.
+
 ## 0.6.0, December 29, 2026
 
 - Agent personas: say "act as my data engineer" and Claude works in that role, with its own skills, first question and limits.

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: repair-cafe-from-notes
+expected_outcome: |
+  A PRD, stories and UAT scenarios that keep the safety decision with a person, and show what nobody has decided.
+context:
+  scaffold_script: place-files.sh

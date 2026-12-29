@@ -1,26 +1,43 @@
 # AI product engineering skills
 
-A reusable Claude Code workflow for building AI products, from the first client call to something safe to run. It has twelve skills across five areas: product discovery, AI engineering, data engineering, software engineering and development quality.
+Twelve skills that help one person build AI products with Claude Code, from the first client call to something safe to run.
 
-I made it because the model is rarely the only thing that breaks. The ticket was vague, the prompt had no way to say "not found", the import ran twice, or a log kept someone's bank details. Each skill looks for one of those problems and leaves behind a file or a test, so the next session doesn't start from zero.
+A skill is a set of instructions Claude reads when your task matches it. You don't learn commands. You say what you need, and Claude follows steps that have been written down and tested, then leaves you a file you can use.
 
-## The workflow
+I made these because the model is rarely the only thing that breaks. The ticket was vague, the prompt had no way to say "not found", the import ran twice, or a log kept someone's bank details.
 
-| Area | Skill | What you give it | What you get |
-| --- | --- | --- | --- |
-| Product discovery | [`ai-opportunity-assessment`](skills/ai-opportunity-assessment/SKILL.md) | Interview notes, or a list of AI ideas | Where AI helps, where it doesn't, and one pilot to start with |
-| Product discovery | [`client-call-to-tickets`](skills/client-call-to-tickets/SKILL.md) | A messy call transcript | Tickets backed by real quotes, open questions, a recap to send |
-| AI engineering | [`document-extraction`](skills/document-extraction/SKILL.md) | Documents and the fields you need | An extractor that quotes its source and can say "not found" |
-| AI engineering | [`rag-architecture`](skills/rag-architecture/SKILL.md) | Documents people ask questions about | A tested search, access rules, and answers with sources |
-| AI engineering | [`llm-error-analysis`](skills/llm-error-analysis/SKILL.md) | Real outputs from an AI feature | Why it fails, what to fix first, and evals |
-| Data engineering | [`pipeline-review`](skills/pipeline-review/SKILL.md) | An import, sync or scheduled job | Where it can lose, repeat or corrupt data, with proof |
-| Data engineering | [`data-question-assistant`](skills/data-question-assistant/SKILL.md) | A database people want to ask questions | Agreed definitions, limits the database enforces, and tested numbers |
-| Software engineering | [`pii-and-cost-check`](skills/pii-and-cost-check/SKILL.md) | A feature about to see real data | Where personal data goes, and the cost and waiting time per document |
-| Development quality | [`client-repo-setup`](skills/client-repo-setup/SKILL.md) | A new or inherited repo | A `CLAUDE.md` that matches the code, and permissions |
-| Development quality | [`implementation-audit`](skills/implementation-audit/SKILL.md) | A spec and the code | What was built, what's missing, and proof for each |
-| Development quality | [`teach-me-the-code`](skills/teach-me-the-code/SKILL.md) | Code you own but can't explain yet | A guided walk with questions, and notes on what you can explain |
+## How it helps day to day
 
-Not sure where to start? [`product-engineering-workflow`](skills/product-engineering-workflow/SKILL.md) reads the project, finds the first thing that was skipped, and names one next step. Ask it "are we production ready?" and it goes through a [31-point checklist](skills/product-engineering-workflow/references/production-checklist.md), with evidence for each point.
+| When this happens | Say this | What you get |
+| --- | --- | --- |
+| You open the project and forgot where you were | "Continue where we left off" | What's true, what changed since, and the next step done |
+| A client call just ended | "Turn this call into tickets" | Tickets with quotes from the call, questions still open, a recap to send |
+| A client asks what AI could do for them | "Where would AI help here?" | One pilot to start with, and what not to build |
+| You start or inherit a repo | "Set this repo up for Claude Code" | A `CLAUDE.md` that matches the code, and safe permissions |
+| Someone is typing numbers out of PDFs | "Pull these fields out of the invoices" | An extractor that shows its source and admits what it can't find |
+| People keep asking what's in the documents | "Build a chat over our policies" | Answers with sources, only from what each person may see |
+| People keep asking for numbers | "Let managers ask our database questions" | Agreed definitions, and answers tested against the right number |
+| The AI gives bad answers | "Why does it keep getting this wrong?" | The causes, what to fix first, and tests so it stays fixed |
+| An import ran twice, or lost rows | "Can I rerun this safely?" | Where data gets lost or doubled, with proof |
+| Someone says it's finished | "Did we build what the spec says?" | Each requirement checked, with proof |
+| Real customer data is coming | "Where does their data go, and what will it cost?" | A map of the data, a fix list, cost and waiting time |
+| Launch is on Monday | "Are we production ready?" | Yes or no, and what's blocking it |
+| You have to present or debug it yourself | "Teach me this code and quiz me" | A walk through the code, and notes on what you can explain |
+| You're done for the day | "Wrap up for today" | A short progress file, so tomorrow starts here |
+
+## What an answer looks like
+
+This is from a test on the [practice project](examples/README.md) in this repo, a small invoice importer whose own test passes. I shortened it.
+
+> **You:** the client wants to switch this on for real on monday. are we production ready?
+>
+> **Claude:** Not ready. I ran it on a copy with the sample invoices, and it saved wrong details, lost invoices and saved one twice, reporting success each time.
+>
+> - **An invoice can be paid twice.** A corrected invoice became two rows, 860.50 and 910.50. Allow one row per invoice.
+> - **Invoices disappear.** Two of the five sample invoices never reached the table.
+> - **If the model fails, it retries forever.** It made 100,000 calls before my test stopped it.
+>
+> Monday could be a side-by-side run, with finance still paying the current way.
 
 ## Install
 
@@ -28,47 +45,63 @@ In Claude Code:
 
 ```
 /plugin marketplace add cessbub/ai-product-engineering-skills
+```
+
+```
 /plugin install ai-product-engineering-skills@ai-product-engineering-skills
 ```
 
-If you've downloaded the repo, use the path to its folder in the first line instead.
+Start a new session, open a project, and say one of the lines from the table. If you're not sure which, ask "what should I do next on this project?" If Claude doesn't pick up a skill, name it: "use pipeline-review on this".
 
-Then ask in your own words, such as "turn this call into tickets" or "can I rerun this import safely?" To use one skill only, copy its folder into `.claude/skills/` in your project.
+To use one skill only, copy its folder from `skills/` into `.claude/skills/` in your project. The scripts need Python 3.9 or later. One checker is written in TypeScript and needs Node 24 or later. There's nothing else to install.
 
-The scripts need Python 3.9 or later. The extraction checker is TypeScript and needs Node 24 or later to run as is. Nothing else to install.
+## Two files keep the memory
 
-## Project-level CLAUDE.md files
+Claude forgets a conversation when it ends, so what matters goes in the project.
 
-The skills know how to do the work. They don't know your project. I use a `CLAUDE.md` file in each project to give Claude lasting context on three things:
+| File | What it holds | Start from |
+| --- | --- | --- |
+| `CLAUDE.md` | What stays true: the business requirements, the architecture and the coding conventions | [This template](skills/client-repo-setup/assets/CLAUDE.template.md) |
+| `progress.md` | What's happening now: the next step, what's done and how we know, what isn't working, what was decided, and what Claude assumed without asking | [This template](skills/product-engineering-workflow/assets/progress.template.md) |
 
-- Business requirements: who it's for, what must never happen, what's out of scope
-- Architecture: how data moves, and the choices that look odd but are deliberate
-- Coding conventions: the rules a linter won't catch
+I keep a `CLAUDE.md` in each project, so I don't explain the same things every session.
 
-`client-repo-setup` writes this file from what's in the repo, starting from [this template](skills/client-repo-setup/assets/CLAUDE.template.md). Its checker finds file paths and scripts the file mentions that no longer exist. This repo has [its own](CLAUDE.md).
+A script checks each file, because both go out of date. One finds files and commands that no longer exist. The other finds "done" items with no proof, and notes or commits newer than the file.
 
-## Built for production
+## The skills
 
-A demo and a product that people rely on need different things. Each skill that builds or reviews something also covers what happens when it fails, who gets told, what limits the cost, and how to go back to the last version. They ask for evidence, so "we have tests" counts as unknown until someone runs them.
+| Area | Skills |
+| --- | --- |
+| Product discovery | [`ai-opportunity-assessment`](skills/ai-opportunity-assessment/SKILL.md), [`client-call-to-tickets`](skills/client-call-to-tickets/SKILL.md) |
+| AI engineering | [`document-extraction`](skills/document-extraction/SKILL.md), [`rag-architecture`](skills/rag-architecture/SKILL.md), [`llm-error-analysis`](skills/llm-error-analysis/SKILL.md) |
+| Data engineering | [`pipeline-review`](skills/pipeline-review/SKILL.md), [`data-question-assistant`](skills/data-question-assistant/SKILL.md) |
+| Software engineering | [`pii-and-cost-check`](skills/pii-and-cost-check/SKILL.md) |
+| Development quality | [`client-repo-setup`](skills/client-repo-setup/SKILL.md), [`implementation-audit`](skills/implementation-audit/SKILL.md), [`teach-me-the-code`](skills/teach-me-the-code/SKILL.md) |
+| All of them | [`product-engineering-workflow`](skills/product-engineering-workflow/SKILL.md) picks the next step, saves progress, and runs the [31-point go-live check](skills/product-engineering-workflow/references/production-checklist.md) |
 
-I also compared the skills with 14 write-ups from teams at Uber, Dropbox, LinkedIn, Grab and others who run this at a large scale. [Field notes](docs/field-notes.md) shows what they found and what I changed because of it.
+They share a few habits:
 
-## Try it on a broken project
+- Scripts do the counting and checking. A quote in a ticket is looked up in the call, and a line of code in an audit is looked up in the repo.
+- Claude can say "I don't know". Unclear cases become questions for a person.
+- Nothing gets sent, deployed or deleted without your yes.
+- The session that wrote the code can't declare it ready.
 
-[Two small projects](examples/README.md) run offline, pass their tests, and are broken on purpose. One imports invoices, and it duplicates one and loses another. The other answers questions about company policies, and tells anyone who asks what people earn. Point the skills at them, then compare with the answer lists.
+## When you don't need this
 
-## Does it help?
+Skip it for a typo, a one-off script or a quick prototype with made-up data. Plain Claude is faster there.
 
-Not always. On short, tidy tests, Claude did about as well without them. What the skills add is a fixed set of steps, files you can reuse, and scripts that catch made-up quotes and wrong counts. Results and limits are in [docs/test-results.md](docs/test-results.md).
+It isn't always better on bigger tasks either. In short, tidy tests, Claude did about as well without the skills. What they add is the same steps each time, files you can hand to someone, and scripts that catch made-up quotes and wrong counts. The [test results](docs/test-results.md) include the runs where a skill made no difference or did worse.
 
-## How it's built
+## Read more
 
-- Scripts do the counting and checking. Every quote in a ticket is looked up in the transcript, every line of code in an audit is looked up in the repo, and every failure rate comes from a file.
-- Claude can say "I don't know". Unclear cases go to a person as a question.
-- Nothing gets sent, deployed or deleted without a yes.
-- The set stays small. [docs/scope.md](docs/scope.md) says what I left out, which repos I learned from, and where to go for more.
+- [Practice projects](examples/README.md): two small apps, broken on purpose, with answer lists
+- [Field notes](docs/field-notes.md): what teams at Uber, Dropbox, LinkedIn and others learned, and what I changed because of it
+- [Scope](docs/scope.md): what I left out, and the repos I learned from
+- [Changelog](CHANGELOG.md)
 
-## Checks
+## Changing a skill
+
+[CLAUDE.md](CLAUDE.md) has the rules for this repo. Run these before you commit:
 
 ```bash
 python3 -m unittest discover -s tests
@@ -78,6 +111,4 @@ python3 -m unittest discover -s tests
 node --test skills/document-extraction/assets/verify-extraction.test.ts
 ```
 
-## License
-
-[MIT](LICENSE)
+[MIT license](LICENSE)

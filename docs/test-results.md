@@ -4,7 +4,7 @@ Tested on December 29, 2026, with Claude Opus 5.6 in Claude Code. All the data i
 
 ## The skills didn't beat plain Claude on these tests
 
-Six skills got the same request twice, once with the skill and once without.
+Seven skills got the same request twice, once with the skill and once without.
 
 | Skill | Test | With | Without |
 |---|---|---|---|
@@ -13,6 +13,7 @@ Six skills got the same request twice, once with the skill and once without.
 | `rag-architecture` | A policy assistant that leaks salaries and quotes old rules | 15 of 15 | 15 of 15 |
 | `llm-error-analysis` | 16 invoice results, a wrong answer key and an unclear date | 9 of 9 | 8 of 9 |
 | `data-question-assistant` | A Slack bot that gets revenue wrong and shows managers other branches | 14 of 14 | 13 of 14 |
+| `product-engineering-workflow` | Back after a break, with a progress file that's out of date | 10 of 10 | 10 of 10 |
 | `implementation-audit` | A finished-looking app that misses most of its spec | 11 of 12 | 12 of 12 |
 
 Claude is already good at these jobs when everything fits on a few pages and the request is clear. In the audit, the run without the skill did better: it pointed out that the README's "all done" was wrong, and the skill's report didn't say so. The skill now asks for it. In the Slack bot test, both runs got every number right. The run without the skill didn't mention limits, alerts, or who deals with wrong answers.
@@ -38,6 +39,10 @@ These ran on the [example projects](../examples/README.md), with no comparison r
 | `teach-me-the-code` | A session of three turns. It accepted a right answer and refused the wrong reason given for it, and proved why. Asked to write a false claim for an interview, it said no and wrote a true version. |
 
 The models in those projects are stand-ins, so none of this shows how accurate a real one would be.
+
+## Do the everyday phrases work?
+
+A smaller model saw only the skill descriptions and 20 phrases: the 14 in the README, one more for the workflow skill, and 5 that need no skill, such as "fix the typo in the footer". It picked the right skill for all 15 and none for the other 5. This is a stand-in for real use. With many other plugins installed, Claude has more to choose from and may pick differently.
 
 ## What the tests changed
 

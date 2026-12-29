@@ -2,6 +2,8 @@
 
 [One or two sentences: what it does and who uses it.]
 
+Read `progress.md` first for where the work stands, and update it before you stop.
+
 ## Business requirements
 
 - Goal: [what the user or client is trying to get done]

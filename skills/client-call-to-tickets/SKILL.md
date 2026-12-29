@@ -111,6 +111,8 @@ Write `recap.md`, a short message the user can send the client: what we heard, w
 
 Don't send it, and don't create tickets in Jira, Linear or anywhere else, until the user says so.
 
+If the project has a `progress.md`, add the new decisions and assumptions there, and update the next step.
+
 ## What to tell the user
 
 Keep the chat reply short, in this order:

@@ -1,4 +1,5 @@
 """Runs each skill's script the way a user would. Standard library only."""
+import datetime
 import json
 import pathlib
 import re
@@ -46,6 +47,17 @@ class SkillFiles(unittest.TestCase):
             self.assertLessEqual(len(description), 1024, folder.name)
             # An unquoted ": " inside a one-line value isn't valid YAML.
             self.assertNotIn(": ", description, folder.name)
+
+    def test_readme_and_versions_match(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        names = [p.name for p in SKILLS.iterdir() if p.is_dir()]
+        for name in names:
+            self.assertIn(f"](skills/{name}/SKILL.md)", readme)
+        self.assertEqual(len(names), 12, "update the number of skills in README.md, CLAUDE.md and marketplace.json")
+        version = json.loads((ROOT / ".claude-plugin/plugin.json").read_text())["version"]
+        self.assertIn(f"\n## {version}", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"))
+        for link in re.findall(r"\]\((?!https?:)([^)#]+)\)", readme):
+            self.assertTrue((ROOT / link).exists(), link)
 
     def test_files_named_in_skills_exist(self):
         for skill in SKILLS.glob("*/SKILL.md"):
@@ -283,6 +295,39 @@ class Assess(ScriptTest):
         for _ in range(2):
             ideas = self.write("o.json", {"opportunities": [self.idea()]})
             self.assertEqual(self.run_script(self.script, ideas, "--md", tables)[0], 0)
+
+
+class CheckProgress(ScriptTest):
+    script = "product-engineering-workflow/scripts/check_progress.py"
+    good = "# Progress\n\nUpdated: {day}\nGoal: g\nStage: s\nNext step: Add the export\nWaiting on: nothing\n\n## Done\n\n- Works. Proof: `tests/a.py` passes\n"
+
+    def check(self, text, day=None):
+        self.write("progress.md", text.replace("{day}", day or datetime.date.today().isoformat()))
+        self.write("tests/a.py", "")
+        return self.run_script(self.script, self.dir)
+
+    def test_a_current_file_passes(self):
+        code, out = self.check(self.good)
+        self.assertEqual(code, 0, out)
+        self.assertIn("Next step: Add the export", out)
+        self.assertNotIn("FIX", out)
+        self.assertIn("Not a git repository", out)
+
+    def test_done_needs_proof_that_exists(self):
+        code, out = self.check(self.good + "- Evals written. Proof: `evals/cases.jsonl`\n- Trust me\n")
+        self.assertEqual(code, 1)
+        self.assertIn("the proof evals/cases.jsonl isn't there", out)
+        self.assertIn("no proof: - Trust me", out)
+
+    def test_newer_notes_are_pointed_out(self):
+        self.write("notes/2026-12-22-call.md", "")
+        self.assertIn("notes/2026-12-22-call.md", self.check(self.good, "2026-12-18")[1])
+
+    def test_an_unfilled_template_fails(self):
+        template = (SKILLS / "product-engineering-workflow/assets/progress.template.md").read_text(encoding="utf-8")
+        code, out = self.check(template)
+        self.assertEqual(code, 1)
+        self.assertIn('"Goal" is missing', out)
 
 
 class CheckAudit(ScriptTest):

@@ -18,7 +18,7 @@
 <rect x="120" y="272" width="520" height="86" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
 <text x="140" y="305" font-size="18" font-weight="700" fill="#1f2328" text-anchor="start">Skills</text>
 <text x="620" y="305" font-size="14" font-weight="400" fill="#57606a" text-anchor="end">Know-how, in plain text files</text>
-<text x="140" y="334" font-size="15" font-weight="400" fill="#1f2328" text-anchor="start">42 skills: the steps, the usual mistakes, what done means</text>
+<text x="140" y="334" font-size="15" font-weight="400" fill="#1f2328" text-anchor="start">44 skills: the steps, the usual mistakes, what done means</text>
 <path d="M380.0 358V394" stroke="#8c959f" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
 <text x="392.0" y="382" font-size="13" font-weight="400" fill="#57606a" text-anchor="start">runs</text>
 <rect x="120" y="396" width="520" height="86" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>

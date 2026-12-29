@@ -21,6 +21,8 @@ Find the stage the project is at, check the gate before it, and do the next piec
 
 For firmware on a real device, use `hardware-tuning` in stage 4.
 
+For the client side of any stage, use `client-engagement` for roles, decisions and risks, and `client-communication` for what you send them.
+
 Stage 5 comes last in the table but starts first. Set up the project's `CLAUDE.md` on day one, then update it whenever a stage settles something.
 
 ## Work as a persona

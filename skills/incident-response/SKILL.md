@@ -73,7 +73,7 @@ Turning it off doesn't undo what it did. Find every record, message, payment or 
 
 ## 6. Tell people
 
-Draft messages for the user to send. Never send them yourself.
+Draft messages for the user to send. Never send them yourself. `client-communication` helps with wording bad news.
 
 - Early, to people affected: what's happening, what to do meanwhile, when they'll hear more. No guesses about the cause.
 - When it's over: what happened, what it meant for them, what was put right, and what they need to do.

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 978" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
 <title id="t">How each agent helps build an AI product</title>
-<desc id="d">Five stages from top to bottom. Decide: discovery lead, product researcher, product designer. Prototype: tech lead, AI engineer. Harden: data engineer, software engineer, security checker. Then the independent reviewer says whether it is ready. Run: reliability engineer, support engineer. Learn: data analyst, AI engineer. What is learned leads back to Decide. The project lead keeps track through every stage.</desc>
+<desc id="d">Five stages from top to bottom. Decide: discovery lead, product researcher, product designer. Prototype: tech lead, AI engineer. Harden: data engineer, software engineer, security checker. Then the independent reviewer says whether it is ready. Run: reliability engineer, support engineer. Learn: data analyst, AI engineer. What is learned leads back to Decide. The project lead keeps track and keeps the client informed through every stage.</desc>
 <rect width="1000" height="978" fill="#ffffff"/>
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8c959f"/></marker><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#c2185b"/></marker></defs>
 <rect x="64" y="20" width="800" height="132" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
@@ -104,8 +104,10 @@
 <text x="932.0" y="112" font-size="13" font-weight="400" fill="#57606a" text-anchor="middle">Knows where</text>
 <text x="932.0" y="132" font-size="13" font-weight="400" fill="#57606a" text-anchor="middle">things stand</text>
 <text x="932.0" y="152" font-size="13" font-weight="400" fill="#57606a" text-anchor="middle">at every stage.</text>
-<text x="932.0" y="459.0" font-size="13" font-weight="400" fill="#57606a" text-anchor="middle">Names one</text>
-<text x="932.0" y="479.0" font-size="13" font-weight="400" fill="#57606a" text-anchor="middle">next step.</text>
+<text x="932.0" y="459.0" font-size="13" font-weight="400" fill="#57606a" text-anchor="middle">Keeps the</text>
+<text x="932.0" y="479.0" font-size="13" font-weight="400" fill="#57606a" text-anchor="middle">client informed,</text>
+<text x="932.0" y="499.0" font-size="13" font-weight="400" fill="#57606a" text-anchor="middle">and risks in</text>
+<text x="932.0" y="519.0" font-size="13" font-weight="400" fill="#57606a" text-anchor="middle">view.</text>
 <text x="932.0" y="866" font-size="13" font-weight="400" fill="#57606a" text-anchor="middle">Writes it down,</text>
 <text x="932.0" y="886" font-size="13" font-weight="400" fill="#57606a" text-anchor="middle">so tomorrow</text>
 <text x="932.0" y="906" font-size="13" font-weight="400" fill="#57606a" text-anchor="middle">starts here.</text>

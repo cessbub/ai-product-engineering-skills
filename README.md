@@ -1,6 +1,6 @@
 # AI product engineering skills
 
-**42 skills and one reviewer that help one person build AI products with Claude Code, from the first client call to something safe to run.**
+**44 skills and one reviewer that help one person build AI products with Claude Code, from the first client call to something safe to run.**
 
 ---
 
@@ -40,7 +40,7 @@ An AI product engineer takes an idea from the first client conversation to somet
 | **Make the demo safe to run** | Software engineer, independent reviewer | It has tests, a way back, and a yes from someone who didn't build it. |
 | **Own security, reliability and cost** | Security and privacy checker, reliability engineer | No customer can open another customer's file, and you know what each document costs. |
 | **Measure real use**, then improve | Data analyst, AI engineer, support engineer | Half the people stop at the upload step, so that's what you fix next. |
-| **Be the person clients talk to**, and write things down | Discovery lead, tech lead, project lead | After a long call, you send a clear recap and a list of tickets. |
+| **Be the person clients talk to**, and write things down | Project lead, discovery lead, tech lead | You tell the client about a delay the same day, with a new date and what you need from them. |
 
 You still talk to the client, make the decisions and say yes before anything goes out. A hardware engineer joins if the product runs on a device.
 
@@ -97,7 +97,7 @@ The same Claude becomes a different persona when it loads different skills. Ther
 | **Hardware engineer** | `hardware-tuning` + `ci-pipeline` + `testing-strategy` | Tune → flash → measure → analyse → repeat until it passes | "Act as my hardware engineer" |
 | **Security and privacy checker** | `security-check` + `pii-and-cost-check` | List what's worth stealing → try to reach it → map the data → measure cost → fix list | "Act as my security checker" |
 | **Tech lead** | `client-repo-setup` + `technical-design` + `implementation-audit` + `teach-me-the-code` | Set up the repo → design the hard parts → compare with the spec → explain it | "Act as my tech lead" |
-| **Project lead** | `product-engineering-workflow` | Where are we → what was skipped → one next step → wrap up | "Act as my project lead" |
+| **Project lead** | `product-engineering-workflow` + `client-engagement` + `client-communication` | Who decides → what could go wrong → where are we → one next step → update the client | "Act as my project lead" |
 | **Independent reviewer** | [Its own agent](agents/independent-reviewer.md) | Copy the project → run it → yes or no, with proof | "Are we production ready?" |
 
 Each persona also has a first question it asks and things it won't do. The data engineer won't test on a live database, and the discovery lead won't promise a date. They're all in [personas.md](skills/product-engineering-workflow/references/personas.md).
@@ -154,7 +154,7 @@ Skip the skills for a typo, a one-off script or a quick prototype with made-up d
 
 ## Skills catalog
 
-41 skills in seven areas, plus one that ties them together. The [full catalog](docs/skills-catalog.md) says what each one does, what it needs, which files it leaves behind and what usually comes next.
+43 skills in eight areas, plus one that ties them together. The [full catalog](docs/skills-catalog.md) says what each one does, what it needs, which files it leaves behind and what usually comes next.
 
 | Area | Skills |
 | --- | --- |
@@ -165,6 +165,7 @@ Skip the skills for a typo, a one-off script or a quick prototype with made-up d
 | **Software engineering** | [technical-design](skills/technical-design/SKILL.md), [ship-a-feature](skills/ship-a-feature/SKILL.md), [testing-strategy](skills/testing-strategy/SKILL.md), [pull-request](skills/pull-request/SKILL.md), [ci-pipeline](skills/ci-pipeline/SKILL.md), [security-check](skills/security-check/SKILL.md), [pii-and-cost-check](skills/pii-and-cost-check/SKILL.md), [hardware-tuning](skills/hardware-tuning/SKILL.md) |
 | **Operations** | [production-watch](skills/production-watch/SKILL.md), [incident-response](skills/incident-response/SKILL.md), [support-case](skills/support-case/SKILL.md), [kubernetes-ops](skills/kubernetes-ops/SKILL.md), [infrastructure-review](skills/infrastructure-review/SKILL.md) |
 | **Development quality** | [client-repo-setup](skills/client-repo-setup/SKILL.md), [ai-assisted-coding](skills/ai-assisted-coding/SKILL.md), [debugging](skills/debugging/SKILL.md), [clean-code](skills/clean-code/SKILL.md), [review-changes](skills/review-changes/SKILL.md), [implementation-audit](skills/implementation-audit/SKILL.md), [teach-me-the-code](skills/teach-me-the-code/SKILL.md) |
+| **Client work** | [client-engagement](skills/client-engagement/SKILL.md), [client-communication](skills/client-communication/SKILL.md) |
 | **All of them** | [product-engineering-workflow](skills/product-engineering-workflow/SKILL.md) |
 
 `product-engineering-workflow` also runs the [31-point go-live check](skills/product-engineering-workflow/references/production-checklist.md).

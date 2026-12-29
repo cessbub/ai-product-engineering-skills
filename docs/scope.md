@@ -140,3 +140,17 @@ Some of these are established methods, and others are habits that people who cod
 | Definition of done | [The Scrum Guide](https://scrumguides.org/scrum-guide.html) | `ai-assisted-coding`, and the `CLAUDE.md` template |
 | Git worktrees | A feature of git | `ship-a-feature` |
 | Rubber duck debugging | A story in *The Pragmatic Programmer* by Andrew Hunt and David Thomas | `debugging`, `teach-me-the-code` |
+
+### Client communication and ownership
+
+| Framework | From | Here |
+|---|---|---|
+| STAR | [DDI](https://www.ddi.com/solutions/behavioral-interviewing/star-method), who date it to 1974 | `client-communication` |
+| SCQA, the Pyramid Principle and MECE | Barbara Minto, from [her time at McKinsey](https://www.mckinsey.com/alumni/news-and-events/global-news/alumni-news/barbara-minto-mece-i-invented-it-so-i-get-to-say-how-to-pronounce-it) | `client-communication` |
+| BLUF | [Writing rules in the US military](https://en.wikipedia.org/wiki/BLUF_(communication)) | `client-communication` |
+| RACI | Common practice | `client-engagement` |
+| DACI | Usually credited to Intuit. [Atlassian's page](https://www.atlassian.com/team-playbook/plays/daci) explains it well. | `client-engagement` |
+| RAID log | Common practice in project management | `client-engagement` |
+| OODA loop | [John Boyd](https://fs.blog/john-boyd-ooda-loop/), a US Air Force colonel | `client-engagement` |
+| Pre-mortem | Gary Klein, in Harvard Business Review, September 2007 | `client-engagement` |
+| Post-mortem | An old practice. The version without blame is explained in [Google's book on site reliability](https://sre.google/sre-book/postmortem-culture/). | `client-engagement`, and `incident-response` for production |

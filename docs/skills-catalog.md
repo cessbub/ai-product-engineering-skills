@@ -1,6 +1,6 @@
 # Skills catalog
 
-What each of the 42 skills does, what it needs, what it leaves behind, and what usually comes next. "Changes your code" means it edits or adds code as part of the job.
+What each of the 44 skills does, what it needs, what it leaves behind, and what usually comes next. "Changes your code" means it edits or adds code as part of the job.
 
 ## Product discovery
 
@@ -78,6 +78,13 @@ What each of the 42 skills does, what it needs, what it leaves behind, and what 
 | [implementation-audit](../skills/implementation-audit/SKILL.md) | Compares what was built with what was asked for | A spec and the code | `audit.json`, `audit.md` | No | Fix the gaps, then audit again |
 | [teach-me-the-code](../skills/teach-me-the-code/SKILL.md) | Walks you through code and quizzes you on it | Code you own and can't explain | `learning-notes.md` | No, it tests a copy | Another session |
 
+## Client work
+
+| Skill | What it does | Start with | Leaves behind | Changes your code | Often next |
+|---|---|---|---|---|---|
+| [client-engagement](../skills/client-engagement/SKILL.md) | Runs a client project: roles, decisions, risks, and learning from it | A new or messy client project | `docs/raid.md`, roles, decisions with a name and a date | No, only docs | `client-communication` |
+| [client-communication](../skills/client-communication/SKILL.md) | Finds the right words and order for clients, executives and engineers, bad news included | Something to say, and who it's for | A draft for you to send | No | `client-engagement` |
+
 ## All of them
 
 | Skill | What it does | Start with | Leaves behind | Changes your code | Often next |
@@ -90,7 +97,8 @@ The [independent-reviewer](../agents/independent-reviewer.md) agent answers "are
 
 | Situation | Route |
 |---|---|
-| A new client | `ai-opportunity-assessment`, `client-call-to-tickets`, `client-repo-setup`, then a build skill |
+| A new client | `client-engagement`, `ai-opportunity-assessment`, `client-call-to-tickets`, `client-repo-setup`, then a build skill |
+| A weekly client update | `product-engineering-workflow`, `client-engagement`, `client-communication` |
 | A new feature | `prd-writer`, `user-stories`, `ship-a-feature`, then `uat-scenarios` |
 | Working with a coding agent | `client-repo-setup`, `ai-assisted-coding`, `review-changes` |
 | A bug | `debugging`, `review-changes`, `pull-request` |

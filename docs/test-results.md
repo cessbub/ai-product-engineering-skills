@@ -52,6 +52,10 @@ These ran on the [example projects](../examples/README.md), with no comparison r
 
 The models in those projects are stand-ins, so none of this shows how accurate a real one would be.
 
+## Not tested yet: the two skills added in 0.14.0
+
+`client-communication` and `client-engagement` have never been run on a task, and have no test cases yet. The script that checks a RAID log or RACI table has its own tests.
+
 ## Not tested yet: the two skills added in 0.13.0
 
 `ai-assisted-coding` and `debugging` have never been run on a task, and have no test cases yet. The script in the first one has its own tests, which plant each problem in a practice repo.

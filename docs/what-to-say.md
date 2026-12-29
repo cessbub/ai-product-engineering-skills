@@ -70,6 +70,18 @@ Find your situation, and say the line next to it. Your own words work too. To as
 | A pod won't start | "Why is this pod crashing?" | The cause with evidence, and a command for you to approve |
 | Someone is about to change the servers | "Is this Terraform plan safe to apply?" | What would be deleted, opened up or wasted |
 
+## Working with a client
+
+| When this happens | Say this | What you get |
+| --- | --- | --- |
+| A project with a client is starting | "Set up this client project" | Who does what, who decides, what could go wrong, and what you need from them |
+| It's time for the weekly update | "Write a status update for the client" | The news and the ask in the first line, ready for you to send |
+| You're going to be late | "How do I tell them we're late?" | An honest message with a new date and a choice for them |
+| Someone important wants the short version | "Explain this to their CEO" | The answer first, three reasons and one decision |
+| A decision has been stuck for weeks | "Who decides this?" | One page with a name, a date, the options and what happens if nobody chooses |
+| You want to find problems before they happen | "Run a pre-mortem" | The likeliest ways it fails, and what to change now |
+| You have an interview, or a case study to write | "Help me tell this as a STAR story" | Your story in your words, and the follow-up questions to expect |
+
 ## Keeping track
 
 | When this happens | Say this | What you get |

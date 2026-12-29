@@ -61,7 +61,7 @@ If AI wrote the code and nobody chose it on purpose, tell them. "It came out tha
 
 For an interview or a presentation, play the other side: ask, then follow up twice on whatever they say, as a careful engineer would. "How do you know?" "What would you do with ten times the traffic?" "What's the worst bug left in it?"
 
-Give feedback on one thing at a time: what was clear, and what an expert would doubt. Help them say what they did, what AI did and what they'd change. Don't write lines for them that claim work or results that aren't true.
+Give feedback on one thing at a time: what was clear, and what an expert would doubt. Help them say what they did, what AI did and what they'd change. Don't write lines for them that claim work or results that aren't true. For stories about their own work, `client-communication` has the STAR method.
 
 For taking over or going on call, use drills: break something in a copy, give them the symptom, and let them find it. Put it back afterwards.
 

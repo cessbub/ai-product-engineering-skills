@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.14.0, December 29, 2026
+
+- Two new skills for working with clients: `client-communication` covers BLUF, the Pyramid Principle, SCQA, MECE, STAR and hard messages. `client-engagement` covers RACI, DACI, a RAID log, pre-mortems, the OODA loop and post-mortems. They haven't been tested on real tasks yet.
+- A script that checks a RAID log or RACI table for missing owners, passed dates and work with two people in charge.
+- The project lead now looks after the client side too.
+
 ## 0.13.0, December 29, 2026
 
 - Two new skills: `ai-assisted-coding`, for working with a coding agent and staying responsible for the result, and `debugging`. With the skills already here, they cover 13 methods, from spec-driven development to rubber duck debugging. They haven't been tested on real tasks yet.

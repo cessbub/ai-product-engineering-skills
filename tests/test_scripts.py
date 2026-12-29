@@ -53,7 +53,7 @@ class SkillFiles(unittest.TestCase):
         names = [p.name for p in SKILLS.iterdir() if p.is_dir()]
         for name in names:
             self.assertIn(f"](skills/{name}/SKILL.md)", readme)
-        self.assertEqual(len(names), 42, "update the number of skills in README.md, CLAUDE.md and marketplace.json")
+        self.assertEqual(len(names), 44, "update the number of skills in README.md, CLAUDE.md and marketplace.json")
         version = json.loads((ROOT / ".claude-plugin/plugin.json").read_text())["version"]
         self.assertIn(f"\n## {version}", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"))
         for link in re.findall(r"\]\((?!https?:)([^)#]+)\)", readme):
@@ -687,6 +687,42 @@ class CheckChange(ScriptTest):
     def test_says_when_it_cannot_run(self):
         self.repo = self.dir
         self.assertEqual(self.check()[0], 2)
+
+
+class CheckRaid(ScriptTest):
+    script = "client-engagement/scripts/check_raid.py"
+    issues = "## Issues\n\n| ID | What's wrong | Harm now | Next step | Owner | Date | Status |\n|---|---|---|---|---|---|---|\n"
+
+    def check(self, text):
+        return self.run_script(self.script, self.write("r.md", text), "--today", "2026-03-12")
+
+    def test_the_template_and_a_tidy_log_pass(self):
+        template = (SKILLS / "client-engagement/assets/raid.template.md").read_text(encoding="utf-8")
+        self.assertEqual(self.check(template)[0], 0)
+        code, out = self.check(self.issues + "| I1 | No access | Delay | Call Leo | Ana Sandoval | 2026-04-01 | open |\n")
+        self.assertEqual(code, 0, out)
+        self.assertIn("ask yourself what's missing", out)
+
+    def test_finds_missing_shared_and_late_owners(self):
+        code, out = self.check(self.issues + "| I1 | No access | Delay | [next] | Ana and Ben | 2026-03-09 | open |\n| I2 | x | y | z | the team | soon | open |\n| I3 | x | | | | | closed |\n")
+        self.assertEqual(code, 1)
+        for part in ('I1: "Next step" is empty', "I1 has more than one owner", "I1 is 3 days overdue", '"the team" isn\'t a person', "I2: the date should look like"):
+            self.assertIn(part, out)
+        self.assertNotIn("I3", out)
+
+    def test_a_raci_table_has_one_person_accountable(self):
+        code, out = self.check("| Work | Ana | Leo |\n|---|---|---|\n| Access | A, R | C |\n| Tests | A | A |\n| Data | R | X |\n")
+        self.assertEqual(code, 1)
+        for part in ("Tests: 2 people are accountable (Ana, Leo)", "Tests: nobody is doing it", "Data: nobody is accountable", "Data: X isn't one of"):
+            self.assertIn(part, out)
+        self.assertNotIn("Access:", out)
+
+    def test_a_file_with_nothing_to_check_is_not_a_pass(self):
+        self.assertEqual(self.check("# Notes\n\n| a | b |\n|---|---|\n| 1 | 2 |\n")[0], 1)
+
+    def test_a_missing_column_is_named_and_does_not_crash(self):
+        out = self.check("## Risks\n\n| ID | Owner |\n|---|---|\n| R1 |\n")[1]
+        self.assertIn("no column called What could happen", out)
 
 
 class ScanSkill(ScriptTest):

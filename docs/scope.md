@@ -4,6 +4,8 @@
 
 A skill has to fix something that went wrong in a real or test session, or that teams running these systems describe in [field notes](field-notes.md). It also has to leave a file or a check behind. Good advice alone doesn't qualify, since Claude already knows most of it.
 
+The skills added in 0.8.0 are an exception. I wanted whole workflows for six more roles, so they came from a list of topics and not from failures. They still have to earn their place, and [test results](test-results.md) says which ones haven't been tested.
+
 ## What I left out
 
 | Left out | Why | Where to look |
@@ -12,9 +14,9 @@ A skill has to fix something that went wrong in a real or test session, or that 
 | Test-first coding, debugging, planning | Covered well already | [obra/superpowers](https://github.com/obra/superpowers) |
 | Spark, Kafka, dbt and warehouse guides | Each tool needs its own pack | [vaquarkhan/data-engineering-agent-skills](https://github.com/vaquarkhan/data-engineering-agent-skills) |
 | Billing, sign-in, email and launch | Belongs with a specific stack | [phuryn/product-engineering](https://github.com/phuryn/product-engineering) |
-| Kubernetes, Grafana, GitLab, Terraform and paid review scrapers | Needs a company's own systems | [addxai/enterprise-harness-engineering](https://github.com/addxai/enterprise-harness-engineering) |
-| A fixed set of stages for every feature | Too heavy for everyday changes | [hujianbest/harness-flow](https://github.com/hujianbest/harness-flow), or [mattpocock/skills](https://github.com/mattpocock/skills), which it's based on |
-| A full security review | `pii-and-cost-check` covers personal data and cost only | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) has a security skill |
+| Connections to one company's servers, and paid review scrapers | The skills here use the access you already have | [addxai/enterprise-harness-engineering](https://github.com/addxai/enterprise-harness-engineering) |
+| A fixed set of stages for every feature | Too heavy for everyday changes, so `ship-a-feature` picks a size first | [hujianbest/harness-flow](https://github.com/hujianbest/harness-flow), or [mattpocock/skills](https://github.com/mattpocock/skills), which it's based on |
+| A penetration test | `security-check` finds common holes, and doesn't replace a specialist | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) has a security skill too |
 
 ## What I learned from other repos
 
@@ -23,8 +25,34 @@ I read these in December 2026 and wrote everything here from scratch.
 - [phuryn/product-engineering](https://github.com/phuryn/product-engineering) has one entry point that says where the work stands and what comes next. That shaped `product-engineering-workflow`. It also has a public list of rejected ideas, which is where this page comes from. Its rule that a fresh session reviews the code is now one of the gates.
 - [ai-evals-course/evals-skills](https://github.com/ai-evals-course/evals-skills), and [Hamel Husain's earlier version](https://github.com/hamelsmu/evals-skills), have a person read the outputs first and write what they saw before guessing why. I added both to `llm-error-analysis`.
 - My own [grounded-assistant](https://github.com/cessbub/grounded-assistant) is where most of `rag-architecture` comes from: test questions before tuning, a separate test half, and checking the search before the answers.
-- [addxai/enterprise-harness-engineering](https://github.com/addxai/enterprise-harness-engineering) explains its layers, treats roles as one agent with different skills, and has a clear catalog. That shaped [how it works](how-it-works.md) and the [catalog](skills-catalog.md). I went the other way for one role, and made the reviewer a separate agent. Seven more skills started from topics in its catalog, and were written from scratch: `prd-writer`, `user-stories`, `uat-scenarios`, `docs-system`, `customer-feedback-analysis`, `technical-design` and `incident-response`. The idea of marking what a person decided comes from its document writing skill.
+- [addxai/enterprise-harness-engineering](https://github.com/addxai/enterprise-harness-engineering) explains its layers, treats roles as one agent with different skills, and has a clear catalog. That shaped [how it works](how-it-works.md) and the [catalog](skills-catalog.md). I went the other way for one role, and made the reviewer a separate agent. Seven more skills started from topics in its catalog, and were written from scratch: `prd-writer`, `user-stories`, `uat-scenarios`, `docs-system`, `customer-feedback-analysis`, `technical-design` and `incident-response`. The idea of marking what a person decided comes from its document writing skill. In 0.8.0 I covered the rest of its catalog the same way, as the table below shows.
 - [hujianbest/harness-flow](https://github.com/hujianbest/harness-flow) saves progress to a file so a new session can continue, lists what the agent assumed, and doesn't let the session that wrote something approve it. All three are now in `product-engineering-workflow`. Its README also shows what to say for each situation, and ours does now.
 - [tw93/Waza](https://github.com/tw93/Waza) stays at eight skills on purpose, and asks for a real failure before changing one.
 - [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) keeps test cases for its skills in the repo.
 - [vaquarkhan/data-engineering-agent-skills](https://github.com/vaquarkhan/data-engineering-agent-skills) includes examples you can run, which is why there's a broken project to try.
+
+## Their catalog and this one
+
+Every topic in the [enterprise-harness-engineering](https://github.com/addxai/enterprise-harness-engineering) README, and where to find it here. The topics are theirs and the text is mine. Theirs go deeper on one company's setup.
+
+| Their skill | Here |
+|---|---|
+| dev-workflow | `ship-a-feature` |
+| architect | `technical-design` |
+| story-craftsman | `user-stories` |
+| doc-writing | `prd-writer`, `docs-system` |
+| uat-story-writer | `uat-scenarios` |
+| testing-strategy, mock-engine | `testing-strategy` |
+| code-review | `review-changes` |
+| code-submit, gitlab-mr | `pull-request` |
+| gitlab-ci, embed-ci-setup | `ci-pipeline` |
+| multi-worktree-dev, clean-cache | `ship-a-feature`, in its page on parallel work |
+| sentry, sentry-onboarding, grafana, prometheus | `production-watch` |
+| k8s-ops, argocd | `kubernetes-ops` |
+| sre-agent | `incident-response`, `production-watch` |
+| terraform-audit | `infrastructure-review` |
+| security-compliance-review, local-security-check, trufflehog-cli | `security-check` |
+| voc-analysis, market-analysis | `customer-feedback-analysis`, `market-analysis` |
+| datahub-schema-search, superset, dagster | `metric-report`, and `pipeline-review` for the jobs |
+| troubleshooting, cs-workspace, sla-alert-analysis | `support-case` |
+| firmware-build, instrument-ops | `hardware-tuning` |

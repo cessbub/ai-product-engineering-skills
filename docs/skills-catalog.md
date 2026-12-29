@@ -1,60 +1,78 @@
 # Skills catalog
 
-What each skill needs, what it leaves behind, and what usually comes next. "Changes your code" means it edits or adds code as part of the job.
+What each of the 32 skills does, what it needs, what it leaves behind, and what usually comes next. "Changes your code" means it edits or adds code as part of the job.
 
 ## Product discovery
 
-| Skill | Start with | Leaves behind | Changes your code | Often next |
-|---|---|---|---|---|
-| [customer-feedback-analysis](../skills/customer-feedback-analysis/SKILL.md) | Reviews, support tickets, survey answers | Problems with counts and quotes, `feedback-tags.jsonl` | No | `prd-writer` |
-| [ai-opportunity-assessment](../skills/ai-opportunity-assessment/SKILL.md) | Interview notes, a process, a list of AI ideas | `assessment.md`, `opportunities.json` | No | `client-call-to-tickets` |
-| [client-call-to-tickets](../skills/client-call-to-tickets/SKILL.md) | A call transcript or messy notes | `tickets.md`, `tickets.csv`, `recap.md` | No | `prd-writer` for something new |
+| Skill | What it does | Start with | Leaves behind | Changes your code | Often next |
+|---|---|---|---|---|---|
+| [customer-feedback-analysis](../skills/customer-feedback-analysis/SKILL.md) | Finds the real problems in reviews, tickets and surveys, counted by person | Reviews, support tickets, survey answers | Problems with counts and quotes, `feedback-tags.jsonl` | No | `prd-writer` |
+| [market-analysis](../skills/market-analysis/SKILL.md) | Compares you with what people could use in its place | A decision, and links to the alternatives | A report with a source for every fact | No | `prd-writer` |
+| [ai-opportunity-assessment](../skills/ai-opportunity-assessment/SKILL.md) | Finds where AI would help a business, where it wouldn't, and one pilot to start with | Interview notes, a process, a list of AI ideas | `assessment.md`, `opportunities.json` | No | `client-call-to-tickets` |
+| [client-call-to-tickets](../skills/client-call-to-tickets/SKILL.md) | Turns a messy call into tickets, open questions and a recap | A call transcript or messy notes | `tickets.md`, `tickets.csv`, `recap.md` | No | `prd-writer` for something new |
 
 ## Product design
 
-| Skill | Start with | Leaves behind | Changes your code | Often next |
-|---|---|---|---|---|
-| [prd-writer](../skills/prd-writer/SKILL.md) | An idea, notes, a call or a messy PRD | A PRD where each requirement has a check and a source | No | `user-stories` |
-| [user-stories](../skills/user-stories/SKILL.md) | A PRD, or a feature someone described | `docs/product/user-stories.md` | No | `uat-scenarios` and `technical-design` |
-| [uat-scenarios](../skills/uat-scenarios/SKILL.md) | Stories, and a few real people | `docs/product/uat.md`, a script for the session | No | `prd-writer`, with what you learned |
-| [docs-system](../skills/docs-system/SKILL.md) | A project whose docs are missing or scattered | A map, and `docs/product/traceability.md` | No, only docs | Whichever page is missing |
+| Skill | What it does | Start with | Leaves behind | Changes your code | Often next |
+|---|---|---|---|---|---|
+| [prd-writer](../skills/prd-writer/SKILL.md) | Writes a PRD where every requirement can be checked and has a source | An idea, notes, a call or a messy PRD | A PRD where each requirement has a check and a source | No | `user-stories` |
+| [user-stories](../skills/user-stories/SKILL.md) | Writes stories with acceptance criteria, including the moments people forget | A PRD, or a feature someone described | `docs/product/user-stories.md` | No | `uat-scenarios` and `technical-design` |
+| [uat-scenarios](../skills/uat-scenarios/SKILL.md) | Plans tests from the user's side, for real people in real situations | Stories, and a few real people | `docs/product/uat.md`, a script for the session | No | `prd-writer`, with what you learned |
+| [docs-system](../skills/docs-system/SKILL.md) | Connects requirements, stories and tests, and finds the gaps | A project whose docs are missing or scattered | A map, and `docs/product/traceability.md` | No, only docs | Whichever page is missing |
 
 ## AI engineering
 
-| Skill | Start with | Leaves behind | Changes your code | Often next |
-|---|---|---|---|---|
-| [document-extraction](../skills/document-extraction/SKILL.md) | Documents, and the fields you need | An extractor, `verify-extraction.ts` | Yes | `llm-error-analysis` |
-| [rag-architecture](../skills/rag-architecture/SKILL.md) | Documents people ask about | A tested search, `questions.jsonl` | Yes | `llm-error-analysis` |
-| [llm-error-analysis](../skills/llm-error-analysis/SKILL.md) | Real outputs, with their inputs | `labels.jsonl`, `eval-cases.jsonl`, `report.md` | Asks first | Whichever skill built the feature |
+| Skill | What it does | Start with | Leaves behind | Changes your code | Often next |
+|---|---|---|---|---|---|
+| [document-extraction](../skills/document-extraction/SKILL.md) | Pulls fields out of documents, with a source for each value | Documents, and the fields you need | An extractor, `verify-extraction.ts` | Yes | `llm-error-analysis` |
+| [rag-architecture](../skills/rag-architecture/SKILL.md) | Answers questions from documents, with access rules and a tested search | Documents people ask about | A tested search, `questions.jsonl` | Yes | `llm-error-analysis` |
+| [llm-error-analysis](../skills/llm-error-analysis/SKILL.md) | Reads real AI outputs to find why they fail, and turns failures into tests | Real outputs, with their inputs | `labels.jsonl`, `eval-cases.jsonl`, `report.md` | Asks first | Whichever skill built the feature |
 
 ## Data engineering
 
-| Skill | Start with | Leaves behind | Changes your code | Often next |
-|---|---|---|---|---|
-| [pipeline-review](../skills/pipeline-review/SKILL.md) | An import, sync or scheduled job | A report with proof for each finding | No, it tests a copy | `pii-and-cost-check` |
-| [data-question-assistant](../skills/data-question-assistant/SKILL.md) | A database, and the questions people ask | Agreed definitions, `questions.jsonl` | Yes | `pii-and-cost-check` |
+| Skill | What it does | Start with | Leaves behind | Changes your code | Often next |
+|---|---|---|---|---|---|
+| [pipeline-review](../skills/pipeline-review/SKILL.md) | Finds where an import or sync can lose, repeat or corrupt data | An import, sync or scheduled job | A report with proof for each finding | No, it tests a copy | `pii-and-cost-check` |
+| [metric-report](../skills/metric-report/SKILL.md) | Answers a business question with a checked number and one chart | A question, and read-only access or an export | A one-page report and the saved query | No | `pipeline-review` if the data looks wrong |
+| [data-question-assistant](../skills/data-question-assistant/SKILL.md) | Lets people ask a database questions and get the right number | A database, and the questions people ask | Agreed definitions, `questions.jsonl` | Yes | `pii-and-cost-check` |
 
 ## Software engineering
 
-| Skill | Start with | Leaves behind | Changes your code | Often next |
-|---|---|---|---|---|
-| [technical-design](../skills/technical-design/SKILL.md) | Stories that are ready to build | A two-page design, with options and a test plan | No | A build skill |
-| [incident-response](../skills/incident-response/SKILL.md) | Something live that's broken | `incident.md`, and the evidence | Only after your yes | `llm-error-analysis` or `pipeline-review` |
-| [pii-and-cost-check](../skills/pii-and-cost-check/SKILL.md) | A feature about to see real data | A data map, a fix list, `prices.json` | No | `product-engineering-workflow` |
+| Skill | What it does | Start with | Leaves behind | Changes your code | Often next |
+|---|---|---|---|---|---|
+| [technical-design](../skills/technical-design/SKILL.md) | Decides how to build something, before the code decides for you | Stories that are ready to build | A two-page design, with options and a test plan | No | A build skill |
+| [ship-a-feature](../skills/ship-a-feature/SKILL.md) | Takes one feature through nine steps, from requirement to live | A story or ticket | A live feature, with tests | Yes | `production-watch` |
+| [testing-strategy](../skills/testing-strategy/SKILL.md) | Decides what to test, at which level, and with which stand-ins | Stories, or code with few tests | A test plan, and the tests that matter first | Yes, tests | `ci-pipeline` |
+| [pull-request](../skills/pull-request/SKILL.md) | Commits, writes the description, and gets it ready to merge | Finished work on a branch | A pull or merge request that can be merged | Yes, to fix checks | `ci-pipeline` |
+| [ci-pipeline](../skills/ci-pipeline/SKILL.md) | Sets up automatic checks and releases in GitHub Actions or GitLab | Commands that work on your computer | A pipeline, and a way back | Yes, pipeline files | `production-watch` |
+| [security-check](../skills/security-check/SKILL.md) | Finds how an app, a change or a downloaded skill could be misused | Code you own, or a skill to install | Findings with proof and fixes | No | `pii-and-cost-check` |
+| [pii-and-cost-check](../skills/pii-and-cost-check/SKILL.md) | Maps where personal data goes, and measures cost and waiting time | A feature about to see real data | A data map, a fix list, `prices.json` | No | `product-engineering-workflow` |
+| [hardware-tuning](../skills/hardware-tuning/SKILL.md) | Tunes firmware on a real device, one measured change at a time | A board, its datasheet and an instrument | A tuning log and tested settings | Yes | `ci-pipeline` |
+
+## Operations
+
+| Skill | What it does | Start with | Leaves behind | Changes your code | Often next |
+|---|---|---|---|---|---|
+| [production-watch](../skills/production-watch/SKILL.md) | Sets up and reads errors, speed, cost and alerts | A live product, or one about to be | Alerts with an owner, a health report | Yes, for tracking | `incident-response` |
+| [incident-response](../skills/incident-response/SKILL.md) | Stops the harm, finds the cause, repairs the data and learns from it | Something live that's broken | `incident.md`, and the evidence | Only after your yes | `llm-error-analysis` or `pipeline-review` |
+| [support-case](../skills/support-case/SKILL.md) | Works one customer problem from first message to solved | A ticket, and logs | A reply, a diagnosis, a note for engineering | No | `customer-feedback-analysis` |
+| [kubernetes-ops](../skills/kubernetes-ops/SKILL.md) | Finds out why something in a cluster isn't running | Access to the cluster | The cause with evidence, a command to approve | No, and asks before changing the cluster | `production-watch` |
+| [infrastructure-review](../skills/infrastructure-review/SKILL.md) | Checks Terraform, Helm and Docker files before they're applied | A plan, or the files | Findings, worst first | No | `ci-pipeline` |
 
 ## Development quality
 
-| Skill | Start with | Leaves behind | Changes your code | Often next |
-|---|---|---|---|---|
-| [client-repo-setup](../skills/client-repo-setup/SKILL.md) | A new or inherited repo | `CLAUDE.md`, `.claude/settings.json` | Only setup files | Any skill |
-| [implementation-audit](../skills/implementation-audit/SKILL.md) | A spec and the code | `audit.json`, `audit.md` | No | Fix the gaps, then audit again |
-| [teach-me-the-code](../skills/teach-me-the-code/SKILL.md) | Code you own and can't explain | `learning-notes.md` | No, it tests a copy | Another session |
+| Skill | What it does | Start with | Leaves behind | Changes your code | Often next |
+|---|---|---|---|---|---|
+| [client-repo-setup](../skills/client-repo-setup/SKILL.md) | Writes a `CLAUDE.md` that matches the code, and sets safe permissions | A new or inherited repo | `CLAUDE.md`, `.claude/settings.json` | Only setup files | Any skill |
+| [review-changes](../skills/review-changes/SKILL.md) | Reads a change before it's merged and says what would break | A branch, a pull request or a diff | A verdict and ranked findings | No | `pull-request` |
+| [implementation-audit](../skills/implementation-audit/SKILL.md) | Compares what was built with what was asked for | A spec and the code | `audit.json`, `audit.md` | No | Fix the gaps, then audit again |
+| [teach-me-the-code](../skills/teach-me-the-code/SKILL.md) | Walks you through code and quizzes you on it | Code you own and can't explain | `learning-notes.md` | No, it tests a copy | Another session |
 
 ## All of them
 
-| Skill | Start with | Leaves behind | Changes your code | Often next |
-|---|---|---|---|---|
-| [product-engineering-workflow](../skills/product-engineering-workflow/SKILL.md) | "What's next?", "continue", "are we ready?" | `progress.md`, `production-review.md` | Only when you say continue | The skill it names |
+| Skill | What it does | Start with | Leaves behind | Changes your code | Often next |
+|---|---|---|---|---|---|
+| [product-engineering-workflow](../skills/product-engineering-workflow/SKILL.md) | Picks the next step, saves progress, runs the go-live check, and holds the personas | "What's next?", "continue", "are we ready?" | `progress.md`, `production-review.md` | Only when you say continue | The skill it names |
 
 The [independent-reviewer](../agents/independent-reviewer.md) agent answers "are we ready?" and "did we build it?" for work done in the same conversation. It uses the workflow and audit skills, and changes nothing.
 
@@ -63,8 +81,12 @@ The [independent-reviewer](../agents/independent-reviewer.md) agent answers "are
 | Situation | Route |
 |---|---|
 | A new client | `ai-opportunity-assessment`, `client-call-to-tickets`, `client-repo-setup`, then a build skill |
-| A new feature | `prd-writer`, `user-stories`, `technical-design`, a build skill, then `uat-scenarios` |
+| A new feature | `prd-writer`, `user-stories`, `ship-a-feature`, then `uat-scenarios` |
+| One change | `review-changes`, `pull-request` |
 | Deciding what to fix | `customer-feedback-analysis`, `prd-writer`, `user-stories` |
 | A feature that gives bad answers | `llm-error-analysis`, the skill that built it, then `llm-error-analysis` again to compare |
-| Something broke | `incident-response`, the skill that built it, then a new test |
-| Going live | `pipeline-review`, `pii-and-cost-check`, `implementation-audit`, then "are we production ready?" |
+| Something broke | `incident-response`, `kubernetes-ops` if it runs in a cluster, the fix, then `production-watch` for a better alert |
+| A customer has a problem | `support-case`, then `incident-response` if others have it too |
+| Someone wants a number | `metric-report`, then `data-question-assistant` if they keep asking |
+| Entering a market | `market-analysis`, `customer-feedback-analysis`, `prd-writer` |
+| Going live | `pipeline-review`, `security-check`, `pii-and-cost-check`, `implementation-audit`, then "are we production ready?" |

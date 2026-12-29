@@ -1,0 +1,79 @@
+# Starting points
+
+Replace the commands with the project's own, and check the current versions of actions and images before using them.
+
+## GitHub Actions
+
+```yaml
+name: checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+```
+
+Run evals only when something they depend on changes, by adding `paths` to a separate workflow, such as `prompts/**` and `evals/**`.
+
+## GitLab CI
+
+```yaml
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+default:
+  image: node:24
+  interruptible: true
+  timeout: 10 minutes
+  cache:
+    key:
+      files: [package-lock.json]
+    paths: [.npm/]
+
+test:
+  script:
+    - npm ci --cache .npm --prefer-offline
+    - npm run lint
+    - npm test
+
+deploy:
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: manual
+  environment: production
+  interruptible: false
+  script:
+    - ./scripts/deploy.sh
+```
+
+Prefer `rules` to `only` and `except`. The deploy job turns `interruptible` off, so a new push can't cancel a release halfway. Use `extends` or `include` when two jobs share more than a few lines.
+
+## Firmware
+
+The same order works for code that runs on a device:
+
+1. Build in a fixed container, so everyone uses the same compiler.
+2. Run static analysis and treat new warnings as errors.
+3. Run logic tests on the build machine, with the hardware layer replaced by a stand-in.
+4. Report the size of the firmware and fail if it's over the limit.
+5. Save the firmware file with its version, so what you flash is what was tested.
+6. If a device is connected to a runner, flash it and run a short check. Allow one job at a time, because there's one device.

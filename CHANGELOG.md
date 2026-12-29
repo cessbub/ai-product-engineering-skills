@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.0, December 29, 2026
+
+- Six new personas: software engineer, reliability engineer, data analyst, support engineer, product researcher and hardware engineer.
+- Thirteen new skills: `ship-a-feature`, `testing-strategy`, `review-changes`, `pull-request`, `ci-pipeline`, `production-watch`, `kubernetes-ops`, `infrastructure-review`, `security-check`, `metric-report`, `support-case`, `market-analysis` and `hardware-tuning`. They haven't been tested on real tasks yet.
+- A script that points at hidden characters and risky commands in a skill before you install it.
+- The privacy checker now covers security too, and incidents moved from the tech lead to the reliability engineer.
+- The README groups everyday situations by what you're doing.
+
 ## 0.7.0, December 29, 2026
 
 - New product designer persona, with four new skills: `prd-writer`, `user-stories`, `uat-scenarios` and `docs-system`. A script links requirements to stories to tests, and finds the gaps.

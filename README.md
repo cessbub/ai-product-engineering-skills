@@ -1,6 +1,6 @@
 # AI product engineering skills
 
-**Nineteen skills and one reviewer that help one person build AI products with Claude Code, from the first client call to something safe to run.**
+**32 skills and one reviewer that help one person build AI products with Claude Code, from the first client call to something safe to run.**
 
 ---
 
@@ -25,27 +25,62 @@ You don't learn commands. You say what you need, and you end up with a file you 
 
 ## How it helps day to day
 
+### Deciding what to build
+
 | When this happens | Say this | What you get |
 | --- | --- | --- |
-| You open the project and forgot where you were | "Continue where we left off" | What's true, what changed since, and the next step done |
-| A client call just ended | "Turn this call into tickets" | Tickets with quotes from the call, questions still open, a recap to send |
 | Reviews and support tickets are piling up | "What are customers complaining about?" | The real problems, how many people have each, and what to do |
+| You need to know what else people could use | "How do we compare with our competitors?" | What to match, where you could win, what to leave alone |
 | A client asks what AI could do for them | "Where would AI help here?" | One pilot to start with, and what not to build |
+| A client call just ended | "Turn this call into tickets" | Tickets with quotes from the call, questions still open, a recap to send |
 | You have an idea and need to agree on it | "Turn these notes into a PRD" | Requirements anyone can check, and the questions still open |
 | It's time to build | "Break this PRD into user stories" | Stories with criteria, including the moments people forget |
-| You aren't sure how to build it | "How should we build this?" | A two-page design with real options and a test plan |
+
+### Building it
+
+| When this happens | Say this | What you get |
+| --- | --- | --- |
 | You start or inherit a repo | "Set this repo up for Claude Code" | A `CLAUDE.md` that matches the code, and safe permissions |
+| You aren't sure how to build it | "How should we build this?" | A two-page design with real options and a test plan |
+| A story is ready to become real | "Build this feature end to end" | Nine steps from requirement to live, fewer for a small change |
 | Someone is typing numbers out of PDFs | "Pull these fields out of the invoices" | An extractor that shows its source and admits what it can't find |
 | People keep asking what's in the documents | "Build a chat over our policies" | Answers with sources, only from what each person may see |
 | People keep asking for numbers | "Let managers ask our database questions" | Agreed definitions, and answers tested against the right number |
-| The AI gives bad answers | "Why does it keep getting this wrong?" | The causes, what to fix first, and tests so it stays fixed |
-| An import ran twice, or lost rows | "Can I rerun this safely?" | Where data gets lost or doubled, with proof |
+| Settings on a real device need tuning | "Tune this until it passes" | One measured change at a time, with a log and safe limits |
+
+### Checking and releasing it
+
+| When this happens | Say this | What you get |
+| --- | --- | --- |
+| You don't know what to test | "What should we test?" | The riskiest gaps first, and how to test the AI parts |
+| You want a second look before merging | "Review this diff before I merge" | What would break, for whom, and the smallest fix |
+| The work is done, and not merged | "Open a PR for this" | A clear description, and help until it can be merged |
+| Checks are still done by hand | "Set up CI" | Automatic tests and releases, with a way back |
+| You're about to install something, or go live | "Is this secure?" | How it could be misused, with proof |
 | Someone says it's finished | "Did we build what the spec says?" | Each requirement checked, with proof |
 | You want real people to try it first | "Write UAT scenarios" | Everyday situations to test, who to invite, and how to run it |
-| Nobody can find anything in the docs | "Set up our docs" | A small set of linked pages, and what's missing |
 | Real customer data is coming | "Where does their data go, and what will it cost?" | A map of the data, a fix list, cost and waiting time |
 | Launch is on Monday | "Are we production ready?" | Yes or no, and what's blocking it |
+
+### Running it
+
+| When this happens | Say this | What you get |
+| --- | --- | --- |
+| You'd like to hear about problems before customers do | "What should we alert on?" | A few alerts someone will act on |
 | It broke in production | "Users are getting wrong answers" | The harm stopped first, then the cause, the repair and what to change |
+| One customer is stuck | "Look into this ticket" | The cause, a reply to send, and a note for engineering |
+| Someone wants last week's numbers | "Show me last week's active users" | A checked number, one chart and a short report |
+| The AI gives bad answers | "Why does it keep getting this wrong?" | The causes, what to fix first, and tests so it stays fixed |
+| An import ran twice, or lost rows | "Can I rerun this safely?" | Where data gets lost or doubled, with proof |
+| A pod won't start | "Why is this pod crashing?" | The cause with evidence, and a command for you to approve |
+| Someone is about to change the servers | "Is this Terraform plan safe to apply?" | What would be deleted, opened up or wasted |
+
+### Keeping track
+
+| When this happens | Say this | What you get |
+| --- | --- | --- |
+| You open the project and forgot where you were | "Continue where we left off" | What's true, what changed since, and the next step done |
+| Nobody can find anything in the docs | "Set up our docs" | A small set of linked pages, and what's missing |
 | You have to present or debug it yourself | "Teach me this code and quiz me" | A walk through the code, and notes on what you can explain |
 | You're done for the day | "Wrap up for today" | A short progress file, so tomorrow starts here |
 
@@ -90,10 +125,16 @@ The same Claude becomes a different persona when it loads different skills. Ther
 | --- | --- | --- | --- |
 | **Discovery lead** | `customer-feedback-analysis` + `ai-opportunity-assessment` + `client-call-to-tickets` | Calls and feedback → the real problems → what's worth building → recap | "Act as my discovery lead" |
 | **Product designer** | `prd-writer` + `user-stories` + `uat-scenarios` + `docs-system` | Problem → PRD → journey → stories → test scenarios → real people try it | "Act as my product designer" |
+| **Product researcher** | `customer-feedback-analysis` + `market-analysis` + `user-stories` | Collect feedback → find what hurts → compare with competitors → trend report | "Act as my product researcher" |
+| **Software engineer** | `ship-a-feature` + `testing-strategy` + `review-changes` + `pull-request` + `ci-pipeline` | Requirement → design → code → test → pull request → release | "Act as my software engineer" |
 | **AI engineer** | `document-extraction` or `rag-architecture` + `llm-error-analysis` | Simplest version → read the failures → fix one thing → compare | "Act as my AI engineer" |
 | **Data engineer** | `pipeline-review` + `data-question-assistant` | Trace the data → run it twice → break it on purpose → fix in a safe order | "Act as my data engineer" |
-| **Privacy and cost checker** | `pii-and-cost-check` | Map the data → scan for leaks → measure cost and speed → fix list | "Act as my privacy checker" |
-| **Tech lead** | `client-repo-setup` + `technical-design` + `implementation-audit` + `incident-response` + `teach-me-the-code` | Set up the repo → design the hard parts → compare with the spec → take charge when it breaks | "Act as my tech lead" |
+| **Data analyst** | `metric-report` + `data-question-assistant` | "Last week's active users" → find the table → SQL → chart → report | "Act as my data analyst" |
+| **Reliability engineer (SRE)** | `production-watch` + `incident-response` + `kubernetes-ops` + `infrastructure-review` | Alert → how bad is it → root cause → fix → tell people | "Act as my SRE" |
+| **Support engineer** | `support-case` + `customer-feedback-analysis` | Device offline → search the logs → root cause → diagnosis → update the ticket | "Act as my support engineer" |
+| **Hardware engineer** | `hardware-tuning` + `ci-pipeline` + `testing-strategy` | Tune → flash → measure → analyse → repeat until it passes | "Act as my hardware engineer" |
+| **Security and privacy checker** | `security-check` + `pii-and-cost-check` | List what's worth stealing → try to reach it → map the data → measure cost → fix list | "Act as my security checker" |
+| **Tech lead** | `client-repo-setup` + `technical-design` + `implementation-audit` + `teach-me-the-code` | Set up the repo → design the hard parts → compare with the spec → explain it | "Act as my tech lead" |
 | **Project lead** | `product-engineering-workflow` | Where are we → what was skipped → one next step → wrap up | "Act as my project lead" |
 | **Independent reviewer** | [Its own agent](agents/independent-reviewer.md) | Copy the project → run it → yes or no, with proof | "Are we production ready?" |
 
@@ -151,63 +192,20 @@ Skip the skills for a typo, a one-off script or a quick prototype with made-up d
 
 ## Skills catalog
 
-Eighteen skills in six areas, plus one that ties them together.
+31 skills in seven areas, plus one that ties them together. The [full catalog](docs/skills-catalog.md) says what each one does, what it needs, which files it leaves behind and what usually comes next.
 
-### Product discovery
-
-| Skill | What it does |
+| Area | Skills |
 | --- | --- |
-| [customer-feedback-analysis](skills/customer-feedback-analysis/SKILL.md) | Finds the real problems in reviews, tickets and surveys, counted by person |
-| [ai-opportunity-assessment](skills/ai-opportunity-assessment/SKILL.md) | Finds where AI would help a business, where it wouldn't, and one pilot to start with |
-| [client-call-to-tickets](skills/client-call-to-tickets/SKILL.md) | Turns a messy call into tickets, open questions and a recap |
+| **Product discovery** | [customer-feedback-analysis](skills/customer-feedback-analysis/SKILL.md), [market-analysis](skills/market-analysis/SKILL.md), [ai-opportunity-assessment](skills/ai-opportunity-assessment/SKILL.md), [client-call-to-tickets](skills/client-call-to-tickets/SKILL.md) |
+| **Product design** | [prd-writer](skills/prd-writer/SKILL.md), [user-stories](skills/user-stories/SKILL.md), [uat-scenarios](skills/uat-scenarios/SKILL.md), [docs-system](skills/docs-system/SKILL.md) |
+| **AI engineering** | [document-extraction](skills/document-extraction/SKILL.md), [rag-architecture](skills/rag-architecture/SKILL.md), [llm-error-analysis](skills/llm-error-analysis/SKILL.md) |
+| **Data engineering** | [pipeline-review](skills/pipeline-review/SKILL.md), [metric-report](skills/metric-report/SKILL.md), [data-question-assistant](skills/data-question-assistant/SKILL.md) |
+| **Software engineering** | [technical-design](skills/technical-design/SKILL.md), [ship-a-feature](skills/ship-a-feature/SKILL.md), [testing-strategy](skills/testing-strategy/SKILL.md), [pull-request](skills/pull-request/SKILL.md), [ci-pipeline](skills/ci-pipeline/SKILL.md), [security-check](skills/security-check/SKILL.md), [pii-and-cost-check](skills/pii-and-cost-check/SKILL.md), [hardware-tuning](skills/hardware-tuning/SKILL.md) |
+| **Operations** | [production-watch](skills/production-watch/SKILL.md), [incident-response](skills/incident-response/SKILL.md), [support-case](skills/support-case/SKILL.md), [kubernetes-ops](skills/kubernetes-ops/SKILL.md), [infrastructure-review](skills/infrastructure-review/SKILL.md) |
+| **Development quality** | [client-repo-setup](skills/client-repo-setup/SKILL.md), [review-changes](skills/review-changes/SKILL.md), [implementation-audit](skills/implementation-audit/SKILL.md), [teach-me-the-code](skills/teach-me-the-code/SKILL.md) |
+| **All of them** | [product-engineering-workflow](skills/product-engineering-workflow/SKILL.md) |
 
-### Product design
-
-| Skill | What it does |
-| --- | --- |
-| [prd-writer](skills/prd-writer/SKILL.md) | Writes a PRD where every requirement can be checked and has a source |
-| [user-stories](skills/user-stories/SKILL.md) | Writes stories with acceptance criteria, including the moments people forget |
-| [uat-scenarios](skills/uat-scenarios/SKILL.md) | Plans tests from the user's side, for real people in real situations |
-| [docs-system](skills/docs-system/SKILL.md) | Connects requirements, stories and tests, and finds the gaps |
-
-### AI engineering
-
-| Skill | What it does |
-| --- | --- |
-| [document-extraction](skills/document-extraction/SKILL.md) | Pulls fields out of documents, with a source for each value |
-| [rag-architecture](skills/rag-architecture/SKILL.md) | Answers questions from documents, with access rules and a tested search |
-| [llm-error-analysis](skills/llm-error-analysis/SKILL.md) | Reads real AI outputs to find why they fail, and turns failures into tests |
-
-### Data engineering
-
-| Skill | What it does |
-| --- | --- |
-| [pipeline-review](skills/pipeline-review/SKILL.md) | Finds where an import or sync can lose, repeat or corrupt data |
-| [data-question-assistant](skills/data-question-assistant/SKILL.md) | Lets people ask a database questions and get the right number |
-
-### Software engineering
-
-| Skill | What it does |
-| --- | --- |
-| [technical-design](skills/technical-design/SKILL.md) | Decides how to build something, before the code decides for you |
-| [incident-response](skills/incident-response/SKILL.md) | Stops the harm, finds the cause, repairs the data and learns from it |
-| [pii-and-cost-check](skills/pii-and-cost-check/SKILL.md) | Maps where personal data goes, and measures cost and waiting time |
-
-### Development quality
-
-| Skill | What it does |
-| --- | --- |
-| [client-repo-setup](skills/client-repo-setup/SKILL.md) | Writes a `CLAUDE.md` that matches the code, and sets safe permissions |
-| [implementation-audit](skills/implementation-audit/SKILL.md) | Compares what was built with what was asked for |
-| [teach-me-the-code](skills/teach-me-the-code/SKILL.md) | Walks you through code and quizzes you on it |
-
-### All of them
-
-| Skill | What it does |
-| --- | --- |
-| [product-engineering-workflow](skills/product-engineering-workflow/SKILL.md) | Picks the next step, saves progress, and runs the [31-point go-live check](skills/product-engineering-workflow/references/production-checklist.md) |
-
-The [full catalog](docs/skills-catalog.md) adds what each skill needs, which files it leaves behind and what usually comes next.
+`product-engineering-workflow` also runs the [31-point go-live check](skills/product-engineering-workflow/references/production-checklist.md).
 
 ---
 
@@ -247,7 +245,7 @@ Copy its folder from `skills/` into `.claude/skills/` in your project. The revie
 
 ### What you need
 
-Python 3.9 or later for the scripts. One checker is written in TypeScript and needs Node 24 or later. There's nothing else to install.
+Python 3.9 or later for the scripts. One checker is written in TypeScript and needs Node 24 or later. Some skills work with tools your team already has, such as Sentry, Grafana, GitLab, Terraform or a Kubernetes cluster. They don't install those or sign you in, and when there's no access they give you the command to run.
 
 ---
 

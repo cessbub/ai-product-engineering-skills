@@ -1,0 +1,86 @@
+---
+name: testing-strategy
+description: Decide what to test, at which level and with what, then write the tests that matter first, including stand-ins for services you don't control and how normal tests and AI evals fit together. Use this for "what should we test", "write a test plan", "our tests are slow or flaky", "how do I test something that calls an LLM", "set up mocks", "we have no tests", "is our coverage good enough", or before building something risky. For tests with real people use uat-scenarios, and for scoring AI outputs use llm-error-analysis.
+---
+
+# Testing strategy
+
+Catch each kind of mistake once, at the cheapest place that can catch it.
+
+Coverage says which lines ran. It doesn't say whether anything was checked. A useful suite is one where you'd believe a green run enough to release.
+
+## 1. List what could hurt
+
+From the stories and the code, write down what would be worst if it broke: money, permissions, lost or doubled data, the main journey, promises to a client. Test those first and hardest. A settings page nobody opens can wait.
+
+## 2. See what's there
+
+Run the suite. Note how long it takes, what fails and what's skipped. Then check whether the tests can fail: change a rule in the code on a copy and see if one goes red. If nothing does, that rule isn't tested, whatever the coverage says.
+
+## 3. Choose the level
+
+| Level | Use it for | Keep it |
+|---|---|---|
+| Unit | Rules, sums, dates, edges | Milliseconds each. Most of your tests. |
+| Integration, with the real database | Saving, permissions, unique rules, migrations | Seconds. Every place data is written. |
+| Contract, with stand-ins for other services | Timeouts, errors, odd replies, retries | One set for each service |
+| End to end, in a browser or on a device | The two to five journeys that matter most | Few, because they're slow and break easily |
+| Evals | Anything a model wrote or decided | Scored over many cases, with a line it mustn't drop below |
+| UAT | Whether real people can do it | Before launch, run by people |
+
+Put each criterion at the lowest level that can prove it. If a browser test finds a rule bug, add a unit test for the rule.
+
+## 4. Test features that use a model
+
+Keep the model out of most tests. Give the code a stand-in and test what happens when the model:
+
+- answers well
+- answers in the wrong format, or with nothing
+- is slow, times out, or returns an error
+- says something the code must refuse
+
+Those are normal tests, and they're quick and free. Whether the real model answers well is a job for evals. They cost money and vary, so run them when a prompt, model or index changes, and compare scores. Don't assert the exact wording.
+
+## 5. Make stand-ins you can trust
+
+- Use the real thing when it's cheap to run locally, such as a database in Docker.
+- For services you don't control, record a few real replies, remove personal data, and replay them. Include the ugly ones.
+- Check a stand-in against the real service now and then. A stand-in that's out of date makes tests pass while the product is broken.
+- Give each test its own data, and create it inside the test. Shared data is the usual reason tests fail at random.
+- Fix the clock and random numbers in tests that depend on them.
+
+One command should start everything a new person needs, and tell them when it's ready.
+
+## 6. Write them
+
+For each criterion: write the test, watch it fail for the right reason, make it pass, then tidy. A test that has never failed might not be able to.
+
+Name it after what's true: "a member can't change someone else's booking". When it fails, the name should be enough.
+
+For a bug, first write the test that shows it. It stays.
+
+## 7. Keep it healthy
+
+- A test that fails at random is worse than none, because people learn to ignore red. Find the cause, or take it out and write down what's no longer covered.
+- Run quick tests on every change, and the slow ones before merging. Run a handful of the most important ones right after a release.
+- When something breaks in production, ask which level should have caught it, and add it there.
+- Delete tests that check how the code is written. They break with every tidy-up and find nothing.
+
+## The plan
+
+```markdown
+# Test plan: [feature]
+
+**Worst things that could happen:** [list]
+
+| Requirement or risk | Level | Test | Exists? |
+|---|---|---|---|
+
+**Stand-ins:** [service, and how it's kept true]
+**Runs when:** [every change, before merge, after release]
+**Not tested, and why:** [list]
+```
+
+## What to tell the user
+
+The riskiest thing with no test, what you'd write first, how long the suite takes, and what still isn't covered. Don't lead with a coverage number.

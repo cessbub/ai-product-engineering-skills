@@ -52,7 +52,11 @@ These ran on the [example projects](../examples/README.md), with no comparison r
 
 The models in those projects are stand-ins, so none of this shows how accurate a real one would be.
 
-## Not tested yet: the seven newest skills
+## Not tested yet: the 13 skills added in 0.8.0
+
+`ship-a-feature`, `testing-strategy`, `review-changes`, `pull-request`, `ci-pipeline`, `production-watch`, `kubernetes-ops`, `infrastructure-review`, `security-check`, `metric-report`, `support-case`, `market-analysis` and `hardware-tuning` have never been run on a task, and have no test cases yet. The phrase test below doesn't include them either. The script in `security-check` has its own tests. Nothing here was tried on a real cluster, cloud account or device.
+
+## Not tested yet: the seven skills added in 0.7.0
 
 `prd-writer`, `user-stories`, `uat-scenarios`, `docs-system`, `customer-feedback-analysis`, `technical-design` and `incident-response` haven't had a full run. I started runs that cover them, and they were stopped before finishing. Three test cases with checklists are ready to run, in the `evals/` folders of `prd-writer`, `customer-feedback-analysis` and `incident-response`.
 
@@ -64,7 +68,7 @@ A smaller model saw only the skill descriptions and 20 phrases: the 14 in the RE
 
 The persona phrases took two tries. "Act as a careful teammate" matched nothing and "act as my project lead" was a weak guess, so I renamed the first one to tech lead and listed every persona in the description. Then all six worked, and "act like a pirate" still matched nothing. In one full run as the data engineer, Claude read only the skill it needed, tested on a copy, and answered the question without changing anything.
 
-With the seven newest skills and the product designer added, I tried again with 34 phrases. All 31 that need a skill reached the right one, and the 3 that don't matched nothing.
+With the seven skills from 0.7.0 and the product designer added, I tried again with 34 phrases. All 31 that need a skill reached the right one, and the 3 that don't matched nothing.
 
 This is a stand-in for real use. With many other plugins installed, Claude has more to choose from and may pick differently.
 

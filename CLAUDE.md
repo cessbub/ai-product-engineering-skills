@@ -1,6 +1,6 @@
 # AI product engineering skills
 
-A Claude Code plugin with nineteen skills for building AI products. People read the skills on GitHub as well as running them, so the writing matters as much as the scripts.
+A Claude Code plugin with 32 skills for building AI products. People read the skills on GitHub as well as running them, so the writing matters as much as the scripts.
 
 ## Business requirements
 

@@ -1,6 +1,6 @@
 ---
 name: product-engineering-workflow
-description: Take an AI product from a client conversation to something running safely, by working out which stage the project is at and which skill to use next. Use this when someone starts a new AI build, asks "what should I do next on this project", "how do I take this from idea to production", "is this ready to ship", "are we production ready", "can we go live", "continue where we left off", "what was I doing", "wrap up for today", or asks Claude to act as a persona (discovery lead, product designer, AI engineer, data engineer, privacy and cost checker, tech lead or project lead), or picks up a half-finished AI project and needs to see what was skipped. Covers five stages, which are product discovery, AI engineering, data engineering, software engineering and development quality. If the request clearly fits one of the other skills in this pack, use that one directly.
+description: Take an AI product from a client conversation to something running safely, by working out which stage the project is at and which skill to use next. Use this when someone starts a new AI build, asks "what should I do next on this project", "how do I take this from idea to production", "are we production ready", "can we go live", "continue where we left off", "what was I doing" or "wrap up for today", or picks up a half-finished project and needs to see what was skipped. Also use it when someone says "act as my" followed by a role, such as discovery lead, product researcher, product designer, tech lead, software engineer, AI engineer, data engineer, data analyst, reliability engineer or SRE, support engineer, hardware engineer, security and privacy checker or project lead. If the request clearly fits one of the other skills in this pack, use that one directly.
 ---
 
 # Product engineering workflow
@@ -11,12 +11,15 @@ Find the stage the project is at, check the gate before it, and do the next piec
 
 | Stage | Question to answer | Skill | What it leaves behind |
 |---|---|---|---|
-| 1. Discovery | What hurts, where would AI help, and what was asked for? | `customer-feedback-analysis`, `ai-opportunity-assessment` to choose, `client-call-to-tickets` to scope | `assessment.md`, `tickets.json`, `recap.md` |
+| 1. Discovery | What hurts, where would AI help, and what was asked for? | `customer-feedback-analysis`, `market-analysis`, `ai-opportunity-assessment` to choose, `client-call-to-tickets` to scope | `assessment.md`, `tickets.json`, `recap.md` |
 | 1b. Product design | What exactly are we building, for whom, and can they use it? | `prd-writer`, `user-stories`, `uat-scenarios`, `docs-system` | A PRD, stories, UAT scenarios and what's not covered |
 | 2. AI engineering | What does the model do, and how do we know it's right? | `document-extraction` or `rag-architecture` to build, `llm-error-analysis` to improve | Checks in code, tested search, `eval-cases.jsonl` |
-| 3. Data engineering | Does the data arrive once, complete and correct? Can people ask it questions and get the right number? | `pipeline-review`, `data-question-assistant` | Findings with a test for each, checked definitions |
-| 4. Software engineering | How should it be built? Is it safe to run, what does it cost, and what do we do when it breaks? | `technical-design`, `pii-and-cost-check`, `incident-response` | A design, a data map, cost per document, incident notes |
-| 5. Development quality | Did we build what was agreed? Can people explain it and work on it without being briefed again? | `client-repo-setup`, `implementation-audit`, `teach-me-the-code` | `CLAUDE.md`, `audit.md`, `learning-notes.md` |
+| 3. Data engineering | Does the data arrive once, complete and correct? Can people ask it questions and get the right number? | `pipeline-review`, `metric-report`, `data-question-assistant` | Findings with a test for each, checked definitions |
+| 4. Software engineering | How should it be built, tested and released? Is it safe, and what does it cost? | `technical-design`, `ship-a-feature`, `testing-strategy`, `pull-request`, `ci-pipeline`, `security-check`, `pii-and-cost-check` | A design, tested changes, a data map, cost per document |
+| 4b. Operations | Is it healthy, and what do we do when it isn't? | `production-watch`, `incident-response`, `support-case`, `kubernetes-ops`, `infrastructure-review` | Alerts that matter, incident notes, solved cases |
+| 5. Development quality | Did we build what was agreed? Can people explain it and work on it without being briefed again? | `client-repo-setup`, `review-changes`, `implementation-audit`, `teach-me-the-code` | `CLAUDE.md`, `audit.md`, `learning-notes.md` |
+
+For firmware on a real device, use `hardware-tuning` in stage 4.
 
 Stage 5 comes last in the table but starts first. Set up the project's `CLAUDE.md` on day one, then update it whenever a stage settles something.
 

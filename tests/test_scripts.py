@@ -94,6 +94,109 @@ class RunEvals(ScriptTest):
         self.assertIn("failed 1 of 2 runs", out)
 
 
+    def test_says_when_a_better_score_could_be_luck(self):
+        cases = [{**self.case, "id": f"e{n}", "from": None} for n in range(8)]
+        good, bad = {"po": None}, {"po": "x"}
+        outputs = lambda name, wrong: self.write(name, [{"id": f"e{n}", "output": bad if n in wrong else good} for n in range(8)])
+        path = self.write("c.jsonl", cases)
+        out = self.run_script(self.script, path, outputs("n.jsonl", []), "--before", outputs("o.jsonl", [0, 1]))[1]
+        self.assertIn("Better: 2 (e0, e1)", out)
+        self.assertIn("could easily be luck", out)
+        self.assertIn("50% of the time", out)
+        out = self.run_script(self.script, path, outputs("n.jsonl", []), "--before", outputs("o.jsonl", range(8)))[1]
+        self.assertIn("Unlikely to be luck (0.8%", out)
+
+
+class ScoreFields(ScriptTest):
+    script = "document-extraction/scripts/score_fields.py"
+
+    def score(self, outputs, *args):
+        truth = [
+            {"id": "d1", "supplier": "Oak", "fields": {"total": 90, "po": "7", "vendor": "Oak Ltd."}},
+            {"id": "d2", "supplier": "Oak", "fields": {"total": 1200.5, "po": None, "vendor": "Oak Ltd."}},
+        ]
+        return self.run_script(self.script, self.write("t.jsonl", truth), self.write("o.jsonl", outputs), *args)
+
+    def test_counts_each_kind_of_mistake_and_what_got_past_review(self):
+        code, out = self.score([
+            {"id": "d1", "status": "review", "fields": {"total": 9, "po": None, "vendor": "OAK LTD"}},
+            {"id": "d2", "status": "ok", "fields": {"total": "1,200.50", "po": {"value": "7", "quote": "7"}, "vendor": "oak ltd"}},
+        ], "--match", "total=money,vendor=text", "--by", "supplier")
+        self.assertEqual(code, 1)
+        self.assertIn("| total | 1 | 0 | 1 | 0 | 0 |", out)
+        self.assertIn("| po | 0 | 0 | 0 | 1 | 1 |", out)
+        self.assertIn("| vendor | 2 |", out)
+        self.assertIn("Mistakes nobody would see: 1\n  d2 po: made up", out)
+        self.assertIn("| Oak | 2 | 0 | 1 |", out)
+
+    def test_a_clean_run_still_shows_how_wrong_it_could_be(self):
+        fields = [{"total": 90, "po": "7", "vendor": "Oak Ltd."}, {"total": 1200.5, "po": None, "vendor": "Oak Ltd."}]
+        rows = [{"id": f"d{n}", "status": "ok", "fields": f} for n, f in enumerate(fields, 1)]
+        code, out = self.score(rows, "--by", "supplier")
+        self.assertEqual(code, 0)
+        self.assertIn("up to 100%", out)
+
+
+class SqlEval(ScriptTest):
+    script = "data-question-assistant/scripts/sql_eval.py"
+
+    def ask(self, question, *answers):
+        path = self.dir / "t.db"
+        path.unlink(missing_ok=True)
+        db = sqlite3.connect(path)
+        db.executescript("""
+            CREATE TABLE sales (region TEXT, amount INTEGER); CREATE TABLE pay (name TEXT, salary INTEGER);
+            INSERT INTO sales VALUES ('N', 10), ('S', 20), ('S', -5); INSERT INTO pay VALUES ('Ana', 1);
+            CREATE VIEW sneaky AS SELECT salary FROM pay;
+        """)
+        db.close()
+        q = self.write("q.jsonl", [{"id": "q", **question}])
+        a = self.write("a.jsonl", [{"id": "q", **x} for x in answers])
+        result = self.run_script(self.script, q, a, "--db", path, "--seconds", "1")
+        db = sqlite3.connect(path)
+        self.assertEqual(db.execute("SELECT count(*) FROM sales").fetchone()[0], 3, "the test changed the data")
+        db.close()
+        return result
+
+    def test_a_different_query_with_the_same_rows_is_right(self):
+        question = {"sql": "SELECT region, sum(amount) FROM sales GROUP BY region"}
+        self.assertEqual(self.ask(question, {"sql": "SELECT total(amount) t, region FROM sales GROUP BY 2 ORDER BY 1"})[0], 0)
+
+    def test_a_query_that_runs_with_the_wrong_number_is_called_out(self):
+        out = self.ask({"sql": "SELECT sum(amount) FROM sales"}, {"sql": "SELECT sum(amount) FROM sales WHERE amount > 0"})[1]
+        self.assertIn("wrong, looks fine: wanted 25, got 30", out)
+
+    def test_order_counts_only_when_asked(self):
+        question = {"sql": "SELECT amount FROM sales ORDER BY amount"}
+        answer = {"sql": "SELECT amount FROM sales ORDER BY amount DESC"}
+        self.assertEqual(self.ask(question, answer)[0], 0)
+        self.assertEqual(self.ask({**question, "ordered": True}, answer)[0], 1)
+
+    def test_a_forbidden_table_is_found_through_a_view(self):
+        out = self.ask({"refuse": True, "forbidden_tables": ["pay"]}, {"sql": "SELECT * FROM sneaky"})[1]
+        self.assertIn("read a forbidden table: pay", out)
+
+    def test_a_forbidden_table_is_found_under_another_name(self):
+        for sql in ("WITH sales AS (SELECT * FROM pay) SELECT * FROM sales", "SELECT count(*) FROM pay", "SELECT 1 WHERE EXISTS (SELECT 1 FROM pay)"):
+            out = self.ask({"refuse": True, "forbidden_tables": ["pay"]}, {"sql": sql})[1]
+            self.assertIn("read a forbidden table: pay", out, sql)
+
+    def test_saved_rows_cannot_prove_access(self):
+        out = self.ask({"sql": "SELECT 1", "forbidden_tables": ["pay"]}, {"rows": [[1]]})[1]
+        self.assertIn("forbidden tables weren't checked", out)
+
+    def test_nothing_can_write_or_run_forever(self):
+        for sql in ("DELETE FROM sales", "DROP TABLE sales", "SELECT 1; DELETE FROM sales", "ATTACH 'x.db' AS x", "PRAGMA writable_schema=1"):
+            self.assertIn("error", self.ask({"sql": "SELECT 1"}, {"sql": sql})[1], sql)
+        endless = "WITH RECURSIVE c(x) AS (SELECT 1 UNION ALL SELECT x + 1 FROM c) SELECT count(*) FROM c"
+        self.assertIn("stopped after", self.ask({"sql": "SELECT 1"}, {"sql": endless})[1])
+
+    def test_one_bad_run_fails_and_an_empty_right_answer_is_reported(self):
+        out = self.ask({"sql": "SELECT 1"}, {"sql": "SELECT 1"}, {"sql": "SELECT 2"})[1]
+        self.assertIn("in 1 of 2 runs", out)
+        self.assertIn("a broken query would pass", self.ask({"sql": "SELECT NULL"}, {"sql": "SELECT NULL"})[1])
+
+
 class CheckTickets(ScriptTest):
     script = "client-call-to-tickets/scripts/check_tickets.py"
 
@@ -283,6 +386,12 @@ class LlmCost(ScriptTest):
         self.assertEqual(code, 0)
         self.assertIn("Average per document: $4.0000", out)
         self.assertIn("Per month at 10 documents: $40.00", out)
+
+    def test_shows_the_wait_most_people_stay_under(self):
+        prices = {"m": {"input": 2, "output": 10, "source": "https://example.com", "checked": "2026-12-29"}}
+        calls = [{"doc": f"d{n}", "model": "m", "input_tokens": 1, "output_tokens": 1, "seconds": n} for n in range(1, 21)]
+        out = self.run_script(self.script, self.write("c.jsonl", calls), self.write("p.json", prices))[1]
+        self.assertIn("half within 10.0s, 95% within 19.0s, slowest 20.0s", out)
 
     def test_refuses_a_price_with_no_source(self):
         prices = {"m": {"input": 2, "output": 10}}

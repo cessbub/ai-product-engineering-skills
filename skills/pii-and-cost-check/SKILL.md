@@ -75,7 +75,7 @@ If no real model is connected yet, the cost is unknown. Say so, give the formula
 Save one line per model call:
 
 ```json
-{"doc": "inv-001", "model": "model-name", "input_tokens": 5200, "output_tokens": 640}
+{"doc": "inv-001", "model": "model-name", "input_tokens": 5200, "output_tokens": 640, "seconds": 4.1}
 ```
 
 Look up today's prices on the provider's pricing page and write them in `prices.json`, per million tokens. Don't use remembered prices. The script refuses zeros and prices with no source.
@@ -88,11 +88,11 @@ Look up today's prices on the provider's pricing page and write them in `prices.
 python3 <skill-folder>/scripts/llm_cost.py calls.jsonl prices.json --docs-per-month 1500
 ```
 
-It prints the average, the most expensive document, calls per document and a monthly figure. Cached, batch and image prices can differ, so add them by hand if the project uses them. Add the other costs beside it: file reading or OCR, hosting, storage, and the time people spend on review, which is often the largest.
+It prints the average, the most expensive document, calls per document and a monthly figure. With `seconds`, it also shows how long half and 95% of documents take. Agree a limit for the 95% figure, because an average hides the people who wait longest. Cached, batch and image prices can differ, so add them by hand if the project uses them. Add the other costs beside it: file reading or OCR, hosting, storage, and the time people spend on review, which is often the largest.
 
 ### Look for waste
 
-- Work repeated on documents that haven't changed
+- Work repeated on documents that haven't changed. Store the result of each step, such as extracted text and embeddings, so a second question or a new prompt doesn't pay for the first steps again.
 - Retries with no limit, or a retry on an error that will never succeed
 - The whole document sent when one page is needed
 - A long fixed prompt sent each time without caching

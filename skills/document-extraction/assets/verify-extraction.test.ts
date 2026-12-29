@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { dayOrder, missingPages, readAmount, readDate, verify, type Field, type FieldRule } from "./verify-extraction.ts";
+import { cleanText, dayOrder, missingPages, readAmount, readDate, verify, type Field, type FieldRule } from "./verify-extraction.ts";
 
 const one = (value: unknown, quote: unknown, source: string, rule: FieldRule = {}) =>
   verify({ f: { value, quote } as Field }, source, { f: rule }).issues.map((i) => i.reason);
@@ -108,6 +108,13 @@ test("reads dates only when they are clear and possible", () => {
     ["0026-01-01", null, null], ["no date", "day-first", null],
   ];
   for (const [text, order, want] of cases) assert.equal(readDate(text, order), want, text);
+});
+
+test("removes hidden characters and keeps normal text", () => {
+  const hidden = "Total: 9\u200b0.00\u0008\u202e" + String.fromCodePoint(0xe0041, 0xe0042);
+  assert.deepEqual(cleanText(hidden), { text: "Total: 90.00", removed: 5 });
+  const normal = "Caf\u00e9 \u20b11,200.00\tPO 5\r\nT\u1ed5ng \ud83c\udf53";
+  assert.deepEqual(cleanText(normal), { text: normal.replace("\r\n", "\n"), removed: 0 });
 });
 
 test("finds missing pages", () => {

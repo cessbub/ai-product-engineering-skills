@@ -22,7 +22,8 @@
 ```
 
 - Repeat an id to record several runs. A question is right only when every run is.
-- If the assistant ran the query elsewhere, save what came back: `{"id": "q1", "rows": [[412]]}`.
+- If the assistant ran the query elsewhere, save what came back: `{"id": "q1", "rows": [[412]]}`. The script can't see which tables were read, so it warns when `forbidden_tables` wasn't checked. Test access where the query runs.
+- For questions that depend on who's asking, write one line per person, such as `q1-leeds` and `q1-finance`, each with its own right answer.
 - `{"id": "q1", "error": "timeout"}` records a run that failed.
 
 ## How rows are compared

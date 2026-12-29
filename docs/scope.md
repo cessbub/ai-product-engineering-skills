@@ -2,7 +2,7 @@
 
 ## What belongs here
 
-A skill has to fix something that went wrong in a real or test session, and leave a file or a check behind. Good advice alone doesn't qualify, since Claude already knows most of it.
+A skill has to fix something that went wrong in a real or test session, or that teams running these systems describe in [field notes](field-notes.md). It also has to leave a file or a check behind. Good advice alone doesn't qualify, since Claude already knows most of it.
 
 ## What I left out
 

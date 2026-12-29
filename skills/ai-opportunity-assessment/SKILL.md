@@ -83,7 +83,7 @@ Before anyone builds, test the risky part on about 20 real examples, by hand, in
 
 Write the pilot down with:
 
-- the number it should change, and today's value
+- the number it should change, and today's value, measured before anything is built. It's hard to get afterwards, and without it nobody can say if this worked.
 - the result that means carry on, and the result that means stop
 - who uses it, who checks it, and for how long
 - what happens on a day it doesn't work

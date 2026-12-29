@@ -202,6 +202,10 @@ def main():
     print(f"\n{total['right']} of {len(questions)} right. {total['wrong, looks fine']} wrong with nothing to show it.")
     if notes:
         print("\nTo read:\n  " + "\n  ".join(notes))
+    unseen = [q["id"] for q in questions if q.get("forbidden_tables")
+              and any(r.get("rows") is not None and not (r.get("sql") and a.db) for r in runs.get(q["id"], []))]
+    if unseen:
+        print("\nOnly saved rows for " + ", ".join(unseen) + ", so forbidden tables weren't checked. Test access where the query runs.")
     if empty:
         print("\nThe right answer is empty for " + ", ".join(empty) + ", so a broken query would pass. Change the test data.")
     if max((len(v) for v in runs.values()), default=0) < 2:

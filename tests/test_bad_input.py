@@ -49,6 +49,11 @@ def scripts():
     ideas = examples("ai-opportunity-assessment/references/format.md")[0]
     audit = examples("implementation-audit/references/format.md")[0]
     questions, results = examples("rag-architecture/references/design-choices.md")
+    asked, _ = examples("data-question-assistant/references/format.md")
+    asked = [{"id": q["id"], "rows": [[1, "a"]]} if "sql" in q else q for q in asked]
+    answered = [{"id": "q1", "rows": [[1, "a"]]}, {"id": "q2", "error": "timeout"}, {"id": "q3", "refused": True}]
+    truth = [{"id": "a", "supplier": "s", "fields": {"total": 5, "po": None}}]
+    read = [{"id": "a", "status": "ok", "fields": {"total": {"value": 5, "quote": "5"}, "po": None}}]
     labels = [
         {"id": "a", "sample": "random", "verdict": "fail", "note": "n", "type": "t", "cause": "model", "severity": "low", "judge": "fail"},
         {"id": "b", "sample": "random", "verdict": "pass", "judge": "pass"},
@@ -64,6 +69,8 @@ def scripts():
     return {
         "client-call-to-tickets/scripts/check_tickets.py": [ticket, "a call"],
         "ai-opportunity-assessment/scripts/assess.py": [ideas],
+        "data-question-assistant/scripts/sql_eval.py": [asked, answered],
+        "document-extraction/scripts/score_fields.py": [truth, read],
         "implementation-audit/scripts/check_audit.py": [audit],
         "rag-architecture/scripts/retrieval_eval.py": [questions, results],
         "llm-error-analysis/scripts/tally.py": [labels],

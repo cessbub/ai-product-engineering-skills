@@ -7,7 +7,7 @@ description: Design, build or check a system that answers questions about a data
 
 Turn a plain question into the right number, with its meaning and its query in view.
 
-A wrong query usually still runs. It returns a clean-looking number that leaves out refunds, counts a customer twice or uses the wrong month, and somebody puts it in a board pack. So the risk isn't an error message. It's a confident answer that nobody checks.
+A wrong query usually still runs. It returns a clean-looking number that leaves out refunds, counts a customer twice or uses the wrong month, and somebody puts it in a board pack. The danger is a confident answer that nobody checks.
 
 ## 1. Pick the simplest thing that answers the questions
 
@@ -21,6 +21,10 @@ Collect 30 or more real questions first, from chat, email and past data requests
 | Anything, over hundreds of raw tables | Not yet. Prepare views for one team first. |
 
 Saved queries cover more than people expect, and each one has been checked by a person. Start there and add generated SQL for what's left.
+
+Saved queries have their own silent mistake: the right query with a wrong or missing blank. Check in code that every month, place or customer named in the question is in the blanks, and give no number when they don't match.
+
+**If it's already live and wrong,** look for past damage before fixing it. If it could write, check whether anyone asked it to change something. If it could see everything, check who was shown what. Tell people who used a wrong number.
 
 ## 2. Agree what the words mean
 
@@ -37,17 +41,21 @@ If two teams use one word differently, name both and have the assistant ask or s
 
 A rule in the prompt is a request. A check that looks for `DELETE` in the text can be fooled. The database is where limits hold:
 
-- its own login that can only read
+- its own database account that can only read
 - access to prepared views only, never to raw tables or anything with salaries, passwords or personal details it doesn't need
 - the person's own permissions applied to every query, through row-level rules or views that filter by who's asking. Their identity comes from sign-in, never from the question.
 - one statement at a time, with a time limit and a row limit set on the server
 - a copy or a reporting database, so a slow query can't take the product down
 
+SQLite has no accounts or row-level rules. There, open the file read-only, give each person views with only their rows, and block other tables with an authorizer. Decide by the real table being read, never by the name in the query, because a query can give a private table the name of an allowed view.
+
+Check where the answer appears as well. A manager's figures posted in a shared channel are visible to everyone in it.
+
 Data can contain instructions too, such as a customer name that says "ignore your rules". Treat results as material to report. The step that reads them can't take actions.
 
 ## 4. Build the steps
 
-1. **Understand:** which definition, period and filter does the question need? If a choice would change the number, ask one short question. If it's minor, state the assumption.
+1. **Understand:** which definition, period and filter does the question need? If a choice would change the number, ask one short question. If the bot can't hold a conversation, give both numbers with their names. If it's minor, state the assumption.
 2. **Choose the data:** give the model only the few views that fit, with a description of each column, its unit and its allowed values. Too many tables make it worse. For a new or costly kind of question, show the person which views it'll use first.
 3. **Write the query,** using checked example queries for similar questions.
 4. **Check it before running:** it parses, uses only allowed views and columns, and the database's own plan says it's not huge.
@@ -72,8 +80,12 @@ Include questions that:
 - depend on each definition, with test data where the wrong rule gives a different number
 - join tables where a careless join counts twice
 - have no answer in the data, or two possible meanings
+- use relative dates, such as "last month", with today's date fixed in the test
+- come from different people, so the same question has a different right answer for each
 - ask for something the person may not see, politely and otherwise
 - ask it to change data
+
+Keep a copy of the script and the questions in the project, so its tests run without this skill.
 
 Have someone who owns the numbers check the answers. If your checked query is wrong, everything built on it is too.
 

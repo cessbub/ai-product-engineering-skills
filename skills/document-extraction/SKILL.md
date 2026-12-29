@@ -33,7 +33,7 @@ Answer these from the tickets, the documents, or the user:
 
 Put each field's definition in the prompt, including the confusing neighbour: "`total` is the final amount payable including tax. Not the subtotal, and not an amount carried forward." Say that null is a correct answer when the page doesn't show the value. State how to read ambiguous dates, or say to return null.
 
-Documents can contain text that looks like instructions. Pass the document as data, tell the model to ignore instructions inside it, and give this step no tools and no write access.
+Documents can contain text that looks like instructions. Pass the document as data, tell the model to ignore instructions inside it, and give this step no tools and no write access. Text can also hide characters a person can't see, so run it through `cleanText` in the file below first.
 
 ### Checks in code
 
@@ -71,11 +71,25 @@ For a small fix to an extractor that already runs, use the documents you have, w
 1. One document type and the two or three fields that matter most
 2. Twenty real documents with correct answers typed by a person who knows them
 3. The simplest version: one prompt, one schema, the code checks
-4. Measure each field separately. An average hides a bad field behind easy ones.
+4. Measure each field separately, with the script below. An average hides a bad field behind easy ones.
 5. Read the failures with `llm-error-analysis`, then fix
 6. Add the next field or document type
 
 Before choosing a model or an API feature, look up its current documentation, since structured output, PDF support, limits and prices change.
+
+## Measure it
+
+Save the answers a person typed and what the extractor returned, then run:
+
+```bash
+python3 <skill-folder>/scripts/score_fields.py truth.jsonl outputs.jsonl --match total=money,vendor=text --by supplier
+```
+
+For each field it counts right, wrong, made up, missed and correctly empty. Then it lists the mistakes nobody would see, because the document wasn't sent to a person. Run `--help` for the file format.
+
+Give each field the match that fits: exact for IDs and dates, money for amounts, text for names. Test line items separately from the header, since a model can be good at one and poor at the other.
+
+`--by` shows each supplier or layout. Let a group skip review only when it has a clean record over enough documents. The script shows what "enough" means: 30 documents with no mistakes still leaves room for about 1 in 10 to be wrong.
 
 ## Get it ready for real use
 
@@ -86,6 +100,7 @@ Before choosing a model or an API feature, look up its current documentation, si
 - Run it beside the people first. For a week or two they work as usual, and you compare. Then let it save the fields that proved reliable, and add the rest later.
 - Check the review queue can cope. If a third of documents need a person, someone needs the hours for it. Decide what happens when the queue is full.
 - Watch each field daily: how often it's null, how often it fails a check, how often a person changes it. A jump usually means a supplier changed their layout or the model changed.
+- Count answers in an unexpected form, such as "No." for "NO" or a refusal in place of JSON. They're rare in a test and common at volume. Accept only what your schema allows.
 - Keep prompt, schema and model as one version, test it on the evals before release, and be able to switch back.
 - Have a way to carry on by hand when the model provider is down.
 

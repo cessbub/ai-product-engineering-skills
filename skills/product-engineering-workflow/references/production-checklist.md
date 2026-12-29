@@ -11,7 +11,7 @@ Answer `yes`, `no`, `unknown` or `doesn't apply` with a reason. Lines marked **s
 1. **stop** The evals run with one command, on cases that include known failures.
 2. **stop** Someone who knows the work read real outputs and agreed what error rate is acceptable.
 3. Results come from cases nobody tuned on.
-4. The evals run again on every change to a prompt, model or index, and a drop blocks the release.
+4. The evals run again on every change to a prompt, model or index, and a drop blocks the release. A small change is checked against what luck alone would give.
 
 ## What happens when it's wrong?
 
@@ -41,24 +41,25 @@ Answer `yes`, `no`, `unknown` or `doesn't apply` with a reason. Lines marked **s
 19. Logs let you follow one request from start to finish without showing personal data.
 20. Model, prompt version, tokens and time are recorded for every call.
 21. Quality is checked after launch: a random sample is read every week by a named person.
+22. The business number this was built to change was measured before launch, and someone checks it after.
 
 ## Can you control the cost?
 
-22. The cost of one unit of work is measured from real runs.
-23. **stop** A limit stops runaway spending, and an alert comes before it.
+23. The cost of one unit of work, and the time 95% of people wait, are measured from real runs.
+24. **stop** A limit stops runaway spending, and an alert comes before it.
 
 ## Can you release it and take it back?
 
-24. The change went through tests and a review by someone, or a fresh session, that didn't write it.
-25. **stop** You can go back to the last version, and someone has tried it. Database changes are included.
-26. It starts with a small group or runs beside the old way first.
-27. There's a switch that turns it off without a release.
+25. The change went through tests and a review by someone, or a fresh session, that didn't write it.
+26. **stop** You can go back to the last version, and someone has tried it. Database changes are included.
+27. It starts with a small group or runs beside the old way first.
+28. There's a switch that turns it off without a release.
 
 ## Can someone else run it?
 
-28. Another person can set it up from the repo.
-29. A one-page runbook says how to deploy, go back, turn it off, find logs and who to call.
-30. It's agreed who looks after it after launch, and at what hours.
+29. Another person can set it up from the repo.
+30. A one-page runbook says how to deploy, go back, turn it off, find logs and who to call.
+31. It's agreed who looks after it after launch, and at what hours.
 
 ## Verdict
 
@@ -68,4 +69,4 @@ Answer `yes`, `no`, `unknown` or `doesn't apply` with a reason. Lines marked **s
 
 A prototype with made-up data and no users doesn't need this list. Say so, and use the gates in the main skill.
 
-For a small internal tool, many lines have small answers. A daily spending limit set in the provider's console is a fine answer to 23.
+For a small internal tool, many lines have small answers. A daily spending limit set in the provider's console is a fine answer to 24.

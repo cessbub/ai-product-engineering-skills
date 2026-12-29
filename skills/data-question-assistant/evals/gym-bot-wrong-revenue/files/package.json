@@ -1,0 +1,1 @@
+{ "name": "gym-bot", "private": true, "type": "module", "engines": { "node": ">=24" }, "scripts": { "seed": "node src/seed.ts", "ask": "node src/bot.ts", "test": "node --test" } }

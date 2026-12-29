@@ -14,7 +14,7 @@ Most bad answers start in the search. A model can't use a passage it never recei
 | Situation | Use |
 |---|---|
 | Everything a person may see fits in one prompt, and cost and speed are fine | Send it all. Look up the model's current limits first. |
-| "How many", "total", "list every customer who" | A database query. Search returns some matches, never a guaranteed full list. |
+| "How many", "total", "list every customer who" | A database query, with `data-question-assistant`. Search returns some matches, never a guaranteed full list. |
 | The answer is a fixed field in each document | `document-extraction`, then a query |
 | People only need to find the document | Ordinary search |
 | Many documents, open questions, answers in the text | RAG |
@@ -56,6 +56,7 @@ Start with the simplest version of each part and add more only when the question
 
 ### Prepare the documents
 
+- Read the extracted text of your ten worst documents before anything else. If a table has turned into a run of numbers with no headings, no search or model can fix it. Keep each table whole, with its column names.
 - Split at headings, then paragraphs, then sentences, until every piece is under your limit. Check the longest piece: a page with no blank lines can turn into one giant passage.
 - Keep the document title and nearest heading with every passage. Without them, "this changed in version 2" says nothing.
 - Store with each passage its document ID, position, version, date, status and who may see it. Stop the build when one of these is missing or misspelled. A default such as "everyone" turns a typo into a leak.

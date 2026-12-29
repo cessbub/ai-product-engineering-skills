@@ -27,6 +27,18 @@ export type FieldRule = {
 export type Issue = { field: string; reason: string };
 export type Result = { status: "ok" | "review"; issues: Issue[] };
 
+/**
+ * Removes characters people can't see. They can hide instructions from a reader and still reach
+ * the model. Run this on the text before the prompt, and look at a document where `removed` is high.
+ */
+export function cleanText(text: string): { text: string; removed: number } {
+  // Control characters, zero-width and direction marks, and invisible tag characters.
+  const hidden = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u206f\ufeff]|[\u{e0000}-\u{e007f}]/gu;
+  const lines = text.replace(/\r\n?/g, "\n");
+  const clean = lines.replace(hidden, "");
+  return { text: clean, removed: [...lines].length - [...clean].length };
+}
+
 const CURRENCY = "AED|AUD|BRL|CAD|CHF|CNY|DKK|EUR|GBP|HKD|IDR|INR|JPY|KRW|MXN|MYR|NOK|NZD|PHP|PLN|SEK|SGD|THB|USD|VND|ZAR";
 /** An amount with its sign and currency: 1,200.00, -100, (45.50), GBP -100, 100.00 CR, .50 */
 const AMOUNT = new RegExp(

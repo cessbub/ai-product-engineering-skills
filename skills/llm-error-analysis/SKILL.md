@@ -124,6 +124,14 @@ Run each eval case about three times, because the same prompt can give different
 python3 <skill-folder>/scripts/tally.py labels-after.jsonl --before labels.jsonl
 ```
 
+For evals, compare the two versions directly:
+
+```bash
+python3 <skill-folder>/scripts/run_evals.py eval-cases.jsonl new.jsonl --before old.jsonl
+```
+
+It lists what got better and worse, and says when the difference could be luck. The same prompt gives different answers on different days, so one or two extra passes prove little.
+
 Report what got fixed and what newly broke. Keep some cases out of the prompt and out of your sight while fixing, because a prompt tuned on every case will look better than it is.
 
 ### 9. Keep it working once it's live
@@ -133,6 +141,7 @@ An eval set nobody runs goes stale, and live inputs drift away from the ones you
 - The evals run on every change to the prompt, model or code around it, and a drop below the agreed line blocks the release. The person who owns the feature sets that line.
 - Model versions are fixed by name where the provider allows it, so an update doesn't change results without a test.
 - A named person reads a random sample of live outputs each week, about 20 to start. Label them the same way, so the failure rate can be compared over time.
+- The number the business cares about is tracked beside the evals: hours spent, late payments, complaints. Better evals with no change there means you fixed the wrong thing.
 - Cheap signals are watched daily, such as "not found" answers, failed checks, corrections by staff and complaints. A sudden change means read some outputs.
 - Every new kind of failure becomes an eval before it's fixed.
 - A bad release can be switched back in minutes, with the prompt and model kept together as one version.

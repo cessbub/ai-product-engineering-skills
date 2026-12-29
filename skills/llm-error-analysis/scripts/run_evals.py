@@ -8,12 +8,16 @@
       Test the evals themselves on outputs already labelled. Known failures
       must fail and known passes must pass. Exits 1 if any eval disagrees.
 
+  run_evals.py eval-cases.jsonl new.jsonl --before old.jsonl
+      Compare two versions on the same cases, and say if it could be luck.
+
 outputs.jsonl has one line per case: {"id": "...", "output": ...}
 "id" is the eval case id, or the id of the real case it came from.
 Repeat an id to record several runs of one case. Every run has to pass.
 """
 import argparse
 import json
+import math
 import sys
 
 
@@ -120,20 +124,63 @@ def check_cases(cases):
         sys.exit("Fix the eval file first:\n  " + "\n  ".join(problems))
 
 
+def load_outputs(path):
+    outputs = {}
+    for r in read(path):
+        if "output" not in r:
+            sys.exit(f'{path}: {r["id"]} has no "output"')
+        outputs.setdefault(r["id"], []).append(r["output"])
+    return outputs
+
+
+def pass_rate(case, outputs):
+    runs = outputs.get(case["id"]) or outputs.get(case.get("from"))
+    return sum(problem(case["check"], o) is None for o in runs) / len(runs) if runs else None
+
+
+def compare(cases, old, new):
+    """Which cases got better or worse, and how likely that split is by chance."""
+    better, worse, shaky, skipped = [], [], [], []
+    for c in cases:
+        if c["check"]["kind"] == "judge":
+            continue
+        a, b = pass_rate(c, old), pass_rate(c, new)
+        if a is None or b is None:
+            skipped.append(c["id"])
+            continue
+        if b > a:
+            better.append(c["id"])
+        elif b < a:
+            worse.append(c["id"])
+        if 0 < b < 1:
+            shaky.append(c["id"])
+    print("\nCompared with the version before:")
+    for label, ids in (("Better", better), ("Worse", worse), ("Changes between runs", shaky), ("Not in both", skipped)):
+        print(f"{label}: {len(ids)}" + (f" ({', '.join(ids)})" if ids else ""))
+    n, k = len(better) + len(worse), min(len(better), len(worse))
+    if not n:
+        print("No case changed.")
+        return
+    # Exact sign test: if the change did nothing, better and worse would be equally likely.
+    chance = min(1.0, 2 * sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n)
+    if chance > 0.05:
+        print(f"This split could easily be luck: a change that does nothing would look this uneven {chance:.0%} of the time.")
+        print("Read the cases that changed, and add more cases like them before deciding.")
+    else:
+        print(f"Unlikely to be luck ({chance:.1%} for a change that does nothing). Still read the ones that got worse.")
+
+
 def main():
     p = argparse.ArgumentParser(description="Grade recorded outputs against eval cases.")
     p.add_argument("cases")
     p.add_argument("outputs")
     p.add_argument("--labels", help="labelled cases, to test the evals themselves")
+    p.add_argument("--before", help="outputs from the earlier version, to compare")
     a = p.parse_args()
 
     cases = read(a.cases)
     check_cases(cases)
-    outputs = {}
-    for r in read(a.outputs):
-        if "output" not in r:
-            sys.exit(f'{a.outputs}: {r["id"]} has no "output"')
-        outputs.setdefault(r["id"], []).append(r["output"])
+    outputs = load_outputs(a.outputs)
     labels = {r["id"]: r.get("verdict") for r in read(a.labels)} if a.labels else None
 
     passed, graded, judged, disagree, untested = 0, 0, [], [], []
@@ -170,6 +217,8 @@ def main():
         print(f"Not graded here, needs an LLM judge: {len(judged)} ({', '.join(judged)})")
     if untested:
         print(f"Made-up cases, no labelled output to test them on: {len(untested)} ({', '.join(untested)})")
+    if a.before:
+        compare(cases, load_outputs(a.before), outputs)
     if labels is None:
         sys.exit(0 if passed == graded else 1)
     if disagree:

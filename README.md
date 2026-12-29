@@ -1,6 +1,6 @@
 # AI product engineering skills
 
-A reusable Claude Code workflow for building AI products, from the first client call to something safe to run. It has eleven skills across five areas: product discovery, AI engineering, data engineering, software engineering and development quality.
+A reusable Claude Code workflow for building AI products, from the first client call to something safe to run. It has twelve skills across five areas: product discovery, AI engineering, data engineering, software engineering and development quality.
 
 I made it because the model is rarely the only thing that breaks. The ticket was vague, the prompt had no way to say "not found", the import ran twice, or a log kept someone's bank details. Each skill looks for one of those problems and leaves behind a file or a test, so the next session doesn't start from zero.
 
@@ -14,12 +14,13 @@ I made it because the model is rarely the only thing that breaks. The ticket was
 | AI engineering | [`rag-architecture`](skills/rag-architecture/SKILL.md) | Documents people ask questions about | A tested search, access rules, and answers with sources |
 | AI engineering | [`llm-error-analysis`](skills/llm-error-analysis/SKILL.md) | Real outputs from an AI feature | Why it fails, what to fix first, and evals |
 | Data engineering | [`pipeline-review`](skills/pipeline-review/SKILL.md) | An import, sync or scheduled job | Where it can lose, repeat or corrupt data, with proof |
-| Software engineering | [`pii-and-cost-check`](skills/pii-and-cost-check/SKILL.md) | A feature about to see real data | Where personal data goes, and the cost per document |
+| Data engineering | [`data-question-assistant`](skills/data-question-assistant/SKILL.md) | A database people want to ask questions | Agreed definitions, limits the database enforces, and tested numbers |
+| Software engineering | [`pii-and-cost-check`](skills/pii-and-cost-check/SKILL.md) | A feature about to see real data | Where personal data goes, and the cost and waiting time per document |
 | Development quality | [`client-repo-setup`](skills/client-repo-setup/SKILL.md) | A new or inherited repo | A `CLAUDE.md` that matches the code, and permissions |
 | Development quality | [`implementation-audit`](skills/implementation-audit/SKILL.md) | A spec and the code | What was built, what's missing, and proof for each |
 | Development quality | [`teach-me-the-code`](skills/teach-me-the-code/SKILL.md) | Code you own but can't explain yet | A guided walk with questions, and notes on what you can explain |
 
-Not sure where to start? [`product-engineering-workflow`](skills/product-engineering-workflow/SKILL.md) reads the project, finds the first thing that was skipped, and names one next step. Ask it "are we production ready?" and it goes through a [30-point checklist](skills/product-engineering-workflow/references/production-checklist.md), with evidence for each point.
+Not sure where to start? [`product-engineering-workflow`](skills/product-engineering-workflow/SKILL.md) reads the project, finds the first thing that was skipped, and names one next step. Ask it "are we production ready?" and it goes through a [31-point checklist](skills/product-engineering-workflow/references/production-checklist.md), with evidence for each point.
 
 ## Install
 
@@ -49,6 +50,8 @@ The skills know how to do the work. They don't know your project. I use a `CLAUD
 ## Built for production
 
 A demo and a product that people rely on need different things. Each skill that builds or reviews something also covers what happens when it fails, who gets told, what limits the cost, and how to go back to the last version. They ask for evidence, so "we have tests" counts as unknown until someone runs them.
+
+I also compared the skills with 14 write-ups from teams at Uber, Dropbox, LinkedIn, Grab and others who run this at a large scale. [Field notes](docs/field-notes.md) shows what they found and what I changed because of it.
 
 ## Try it on a broken project
 

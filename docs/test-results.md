@@ -4,7 +4,7 @@ Tested on December 29, 2026, with Claude Opus 5.6 in Claude Code. All the data i
 
 ## The skills didn't beat plain Claude on these tests
 
-Five skills got the same request twice, once with the skill and once without.
+Six skills got the same request twice, once with the skill and once without.
 
 | Skill | Test | With | Without |
 |---|---|---|---|
@@ -12,9 +12,10 @@ Five skills got the same request twice, once with the skill and once without.
 | `client-call-to-tickets` | A messy call with a change of mind, a disagreement and a private remark | 13 of 13 | 12 of 13 |
 | `rag-architecture` | A policy assistant that leaks salaries and quotes old rules | 15 of 15 | 15 of 15 |
 | `llm-error-analysis` | 16 invoice results, a wrong answer key and an unclear date | 9 of 9 | 8 of 9 |
+| `data-question-assistant` | A Slack bot that gets revenue wrong and shows managers other branches | 14 of 14 | 13 of 14 |
 | `implementation-audit` | A finished-looking app that misses most of its spec | 11 of 12 | 12 of 12 |
 
-Claude is already good at these jobs when everything fits on a few pages and the request is clear. In the audit, the run without the skill did better: it pointed out that the README's "all done" was wrong, and the skill's report didn't say so. The skill now asks for it.
+Claude is already good at these jobs when everything fits on a few pages and the request is clear. In the audit, the run without the skill did better: it pointed out that the README's "all done" was wrong, and the skill's report didn't say so. The skill now asks for it. In the Slack bot test, both runs got every number right. The run without the skill didn't mention limits, alerts, or who deals with wrong answers.
 
 What the skills added in these runs:
 
@@ -40,10 +41,11 @@ The models in those projects are stand-ins, so none of this shows how accurate a
 
 ## What the tests changed
 
-- The extraction checker accepted `8903` as a PO number on a line reading `Invoice 8903   PO: 5512`, because the label was somewhere on the line. I rewrote it, and it now has 67 tests, including every trick that got past the old one. On the 16 invoice results, it stops all 8 wrong ones and the unclear one, and passes the 7 good ones.
+- The extraction checker accepted `8903` as a PO number on a line reading `Invoice 8903   PO: 5512`, because the label was somewhere on the line. I rewrote it, and it now has 68 tests, including every trick that got past the old one. On the 16 invoice results, it stops all 8 wrong ones and the unclear one, and passes the 7 good ones.
 - Damaged input files made older scripts crash 93 times in 720 tries. After the fixes, 1,440 tries gave no crashes. A smaller version runs with the tests.
 - `ai-opportunity-assessment` let a bought product skip the data questions. It doesn't now.
 - `rag-architecture` didn't say that a person's group has to come from sign-in. That was the biggest risk in the test project.
+- `data-question-assistant` didn't cover saved queries with a wrong or missing blank, or a private table hiding behind an allowed name. The run that used it found both.
 - The personal data scanner skipped databases. It reads SQLite now.
 
 I ran every script test again after these changes. I haven't rerun the full skill tests on the final wording.

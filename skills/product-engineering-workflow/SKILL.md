@@ -13,7 +13,7 @@ Find the stage the project is at, check the gate before it, and do the next piec
 |---|---|---|---|
 | 1. Discovery | Where would AI help? What was asked for, and what is still open? | `ai-opportunity-assessment` to choose, `client-call-to-tickets` to scope | `assessment.md`, `tickets.json`, `recap.md` |
 | 2. AI engineering | What does the model do, and how do we know it's right? | `document-extraction` or `rag-architecture` to build, `llm-error-analysis` to improve | Checks in code, tested search, `eval-cases.jsonl` |
-| 3. Data engineering | Does the data arrive once, complete and correct? | `pipeline-review` | Findings with a test for each |
+| 3. Data engineering | Does the data arrive once, complete and correct? Can people ask it questions and get the right number? | `pipeline-review`, `data-question-assistant` | Findings with a test for each, checked definitions |
 | 4. Software engineering | Is it safe to run, and what does it cost? | `pii-and-cost-check` | Data map, cost per document |
 | 5. Development quality | Did we build what was agreed? Can people explain it and work on it without being briefed again? | `client-repo-setup`, `implementation-audit`, `teach-me-the-code` | `CLAUDE.md`, `audit.md`, `learning-notes.md` |
 
@@ -38,7 +38,7 @@ Match the effort to the risk. A two-day prototype with made-up data needs stage 
 
 **Before going live:** go through `references/production-checklist.md` line by line, with evidence for each. It covers mistakes, access, failures, alerts, cost, going back a version and who looks after it. A fresh session that didn't write the code should do this review, because the one that wrote it tends to agree with itself.
 
-**After going live:** a named person reads a sample of outputs each week, every new failure becomes an eval, and the checklist is gone through again after a big change.
+**After going live:** the business number this was built for is compared with what it was before. A named person reads a sample of outputs each week, every new failure becomes an eval, and the checklist is gone through again after a big change.
 
 If the user wants to go past a gate, say what the risk is in one line and carry on. It's their call. Record it in `CLAUDE.md` under open risks. There are two exceptions. Real personal data needs a clear yes from whoever owns it. A decision about someone's money, health, job, rights or safety needs a person making the final call.
 

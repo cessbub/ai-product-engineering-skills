@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Work out LLM cost per document from real token counts. Standard library only.
+"""Work out LLM cost and waiting time per document from real calls. Standard library only.
 
   llm_cost.py calls.jsonl prices.json --docs-per-month 1500
 
 calls.jsonl, one line per model call, failed calls and retries included:
-  {"doc": "inv-001", "model": "model-name", "input_tokens": 5200, "output_tokens": 640}
+  {"doc": "inv-001", "model": "model-name", "input_tokens": 5200, "output_tokens": 640, "seconds": 4.1}
+
+"seconds" is optional. Calls for one document are added up, as if they ran one after another.
 
 prices.json, per million tokens, copied from the provider's pricing page:
   {"model-name": {"input": 1.0, "output": 5.0, "source": "https://...", "checked": "2026-12-29"}}
@@ -12,12 +14,18 @@ prices.json, per million tokens, copied from the provider's pricing page:
 import argparse
 import datetime
 import json
+import math
 import sys
 from collections import defaultdict
 
 
 def number(v):
     return isinstance(v, (int, float)) and not isinstance(v, bool) and v >= 0
+
+
+def at_share(values, share):
+    """The time that this share of documents finished within."""
+    return sorted(values)[max(0, math.ceil(share * len(values)) - 1)]
 
 
 def main():
@@ -39,7 +47,7 @@ def main():
     if not isinstance(prices, dict) or not all(isinstance(p, dict) for p in prices.values()):
         sys.exit(f"{a.prices} should hold one entry per model, as shown in the help")
 
-    docs, bad = defaultdict(list), []
+    docs, waits, bad = defaultdict(list), defaultdict(list), []
     for n, line in enumerate(lines, 1):
         if not line.strip():
             continue
@@ -51,6 +59,10 @@ def main():
         if not isinstance(c, dict) or not isinstance(c.get("doc"), str) or not c["doc"]:
             bad.append(f'line {n}: needs a "doc" in text')
             continue
+        if c.get("seconds") is not None and not number(c["seconds"]):
+            bad.append(f"line {n}: seconds should be a number")
+            continue
+        waits[c["doc"]].append(c.get("seconds"))
         price = prices.get(c["model"]) if isinstance(c.get("model"), str) else None
         if not (number(c.get("input_tokens")) and number(c.get("output_tokens"))):
             bad.append(f"line {n}: needs input_tokens and output_tokens")
@@ -77,6 +89,11 @@ def main():
     if a.docs_per_month:
         print(f"Per month at {a.docs_per_month:,} documents: ${average * a.docs_per_month:,.2f}")
         print(f"If every document cost as much as the most expensive: ${totals[top] * a.docs_per_month:,.2f}")
+    timed = [sum(v) for v in waits.values() if None not in v]
+    if timed:
+        print(f"Time per document: half within {at_share(timed, 0.5):.1f}s, 95% within {at_share(timed, 0.95):.1f}s, slowest {max(timed):.1f}s")
+        if len(timed) < 20:
+            print("The 95% figure needs 20 or more documents to mean much.")
     if len(totals) < 10:
         print(f"Only {len(totals)} documents measured, so treat this as a rough figure.")
     for name, price in prices.items():

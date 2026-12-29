@@ -15,6 +15,11 @@ Read the README, the package scripts, the folder layout, the database schema or 
 
 Run the commands you plan to list. A command that fails goes in as a known problem, or not at all.
 
+Then find out whether Claude can work here at all. Two things matter, and one can't make up for the other:
+
+- Can it tell whether something worked? There's one command for the tests, sample data that's safe to use, and errors it can read. If the only way to check is to click around, set up a small test first.
+- Can it reach what it needs? Look for settings that exist only in a web dashboard, steps someone does by hand, and systems with no command line, API or export. List each in `CLAUDE.md` with who can do it, and suggest moving settings into files where the service allows it.
+
 ## 2. Ask only what the repo can't tell you
 
 Usually that's the business side. Ask up to five questions, such as:
@@ -81,4 +86,4 @@ Then test the file itself: start a fresh session and ask for a small, real task.
 
 ## What to report
 
-What you wrote, which commands you ran and what happened, what you assumed, and the open questions with who can answer them.
+What Claude can and can't check or reach here, what you wrote, which commands you ran and what happened, what you assumed, and the open questions with who can answer them.

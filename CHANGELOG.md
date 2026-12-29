@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0, December 29, 2026
+
+- New agent: `independent-reviewer`, which checks finished work without having seen it being built.
+- Added pages on how it works and what each skill needs, leaves behind and leads to.
+- `client-repo-setup` checks whether Claude can test its work and reach what it needs.
+
 ## 0.4.0, December 29, 2026
 
 - `product-engineering-workflow` picks up where you left off and wraps up for the day, using a `progress.md` file that a script checks.

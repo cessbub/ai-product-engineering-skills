@@ -92,7 +92,7 @@ Set the stop line before starting. Afterwards everyone finds a reason to continu
 
 ## 7. Say what running it takes
 
-A pilot that works creates a system someone has to run. For the recommended one, name the owner, the systems it connects to, how mistakes get noticed, the likely running costs to measure, and what the team does if it's switched off. If the client can't support that, recommend something smaller.
+A pilot that works creates a system someone has to run. For the recommended one, name the owner, the systems it connects to and whether each has an API or an export, how mistakes get noticed, the likely running costs to measure, and what the team does if it's switched off. If the client can't support that, recommend something smaller.
 
 ## Report
 

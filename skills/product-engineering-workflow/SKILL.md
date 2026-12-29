@@ -64,7 +64,7 @@ Match the effort to the risk. A two-day prototype with made-up data needs stage 
 
 **Before real data goes in:** you know where personal data is stored, logged and sent, and the client agreed to it. Running the same input twice doesn't create two records. A failed document ends up somewhere a person will see it.
 
-**Before going live:** go through `references/production-checklist.md` line by line, with evidence for each. It covers mistakes, access, failures, alerts, cost, going back a version and who looks after it. A fresh session or a separate agent that didn't write the code has to do this review. If you wrote it in this session, you can list problems and you can't say "ready". Say it still needs an independent review.
+**Before going live:** go through `references/production-checklist.md` line by line, with evidence for each. It covers mistakes, access, failures, alerts, cost, going back a version and who looks after it. Someone who didn't write the code has to do this review. If you worked on it in this conversation, hand it to the `independent-reviewer` agent, or to any fresh agent if that one isn't installed. Send only the folder and the question. Your summary of the work would tell it what to think. Then pass on its answer as it is, and save its report. If no other agent is available, you can list problems and you can't say "ready".
 
 **After going live:** the business number this was built for is compared with what it was before. A named person reads a sample of outputs each week, every new failure becomes an eval, and the checklist is gone through again after a big change.
 

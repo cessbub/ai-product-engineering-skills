@@ -85,4 +85,4 @@ Don't give a percentage. Nine small things done and one legal requirement missin
 
 Don't fix anything during the audit unless asked, because the record should show what was there. Don't change the spec to match the code either. If the code is better than the spec, say so and let the owner choose.
 
-If you wrote the code in this same session, say so and recommend a fresh session for the audit. It's hard to see your own gaps.
+If you wrote the code in this same session, hand the audit to the `independent-reviewer` agent or a fresh session, with the spec and the folder and without your opinion. It's hard to see your own gaps.

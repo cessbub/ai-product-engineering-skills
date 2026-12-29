@@ -47,6 +47,10 @@ Deliberate choices that can look like mistakes:
 
 - [The checks that must pass, and what to report]
 
+## Outside the repo
+
+- [A setting or step that lives only in a dashboard, and who can change it]
+
 ## Known problems
 
 - [What's broken, how to see it, and the date. Delete the line when it's fixed.]

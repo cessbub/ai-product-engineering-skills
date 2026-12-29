@@ -59,6 +59,25 @@ class SkillFiles(unittest.TestCase):
         for link in re.findall(r"\]\((?!https?:)([^)#]+)\)", readme):
             self.assertTrue((ROOT / link).exists(), link)
 
+    def test_catalog_matches_the_skills(self):
+        catalog = (ROOT / "docs/skills-catalog.md").read_text(encoding="utf-8")
+        rows = {m[1]: m[0] for m in re.finditer(r"^\| \[([\w-]+)\]\(\.\./skills/.*$", catalog, re.M)}
+        self.assertEqual(sorted(rows), sorted(p.name for p in SKILLS.iterdir() if p.is_dir()))
+        for name, row in rows.items():
+            skill = (SKILLS / name / "SKILL.md").read_text(encoding="utf-8")
+            for item in re.findall(r"`([^`]+)`", row):
+                if "." in item:
+                    self.assertIn(item, skill, f"{name} doesn't mention {item}")
+                else:
+                    self.assertTrue((SKILLS / item).is_dir(), f"{name} leads to {item}, which isn't a skill")
+
+    def test_reviewer_cannot_use_the_editing_tools(self):
+        head = (ROOT / "agents/independent-reviewer.md").read_text(encoding="utf-8").split("---")[1]
+        tools = re.search(r"\ntools: (.+)\n", head)[1].split(", ")
+        self.assertFalse({"Edit", "Write", "NotebookEdit", "Agent"} & set(tools))
+        for name in re.findall(r"- ai-product-engineering-skills:([\w-]+)", head):
+            self.assertTrue((SKILLS / name / "SKILL.md").is_file(), name)
+
     def test_files_named_in_skills_exist(self):
         for skill in SKILLS.glob("*/SKILL.md"):
             text = skill.read_text(encoding="utf-8")

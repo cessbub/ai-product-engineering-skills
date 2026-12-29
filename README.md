@@ -53,7 +53,7 @@ In Claude Code:
 
 Start a new session, open a project, and say one of the lines from the table. If you're not sure which, ask "what should I do next on this project?" If Claude doesn't pick up a skill, name it: "use pipeline-review on this".
 
-To use one skill only, copy its folder from `skills/` into `.claude/skills/` in your project. The scripts need Python 3.9 or later. One checker is written in TypeScript and needs Node 24 or later. There's nothing else to install.
+To use one skill only, copy its folder from `skills/` into `.claude/skills/` in your project. The reviewer goes in `.claude/agents/`. The scripts need Python 3.9 or later. One checker is written in TypeScript and needs Node 24 or later. There's nothing else to install.
 
 ## Two files keep the memory
 
@@ -68,23 +68,28 @@ I keep a `CLAUDE.md` in each project, so I don't explain the same things every s
 
 A script checks each file, because both go out of date. One finds files and commands that no longer exist. The other finds "done" items with no proof, and notes or commits newer than the file.
 
-## The skills
+## One Claude, several roles
 
-| Area | Skills |
-| --- | --- |
-| Product discovery | [`ai-opportunity-assessment`](skills/ai-opportunity-assessment/SKILL.md), [`client-call-to-tickets`](skills/client-call-to-tickets/SKILL.md) |
-| AI engineering | [`document-extraction`](skills/document-extraction/SKILL.md), [`rag-architecture`](skills/rag-architecture/SKILL.md), [`llm-error-analysis`](skills/llm-error-analysis/SKILL.md) |
-| Data engineering | [`pipeline-review`](skills/pipeline-review/SKILL.md), [`data-question-assistant`](skills/data-question-assistant/SKILL.md) |
-| Software engineering | [`pii-and-cost-check`](skills/pii-and-cost-check/SKILL.md) |
-| Development quality | [`client-repo-setup`](skills/client-repo-setup/SKILL.md), [`implementation-audit`](skills/implementation-audit/SKILL.md), [`teach-me-the-code`](skills/teach-me-the-code/SKILL.md) |
-| All of them | [`product-engineering-workflow`](skills/product-engineering-workflow/SKILL.md) picks the next step, saves progress, and runs the [31-point go-live check](skills/product-engineering-workflow/references/production-checklist.md) |
+The same Claude does each job with a different skill loaded, so there's nothing extra to run.
+
+| Area | Claude works as | Skills |
+| --- | --- | --- |
+| Product discovery | A discovery lead who asks before promising | [`ai-opportunity-assessment`](skills/ai-opportunity-assessment/SKILL.md), [`client-call-to-tickets`](skills/client-call-to-tickets/SKILL.md) |
+| AI engineering | An AI engineer who measures before tuning | [`document-extraction`](skills/document-extraction/SKILL.md), [`rag-architecture`](skills/rag-architecture/SKILL.md), [`llm-error-analysis`](skills/llm-error-analysis/SKILL.md) |
+| Data engineering | A data engineer who runs everything twice | [`pipeline-review`](skills/pipeline-review/SKILL.md), [`data-question-assistant`](skills/data-question-assistant/SKILL.md) |
+| Software engineering | The person who asks where the data goes | [`pii-and-cost-check`](skills/pii-and-cost-check/SKILL.md) |
+| Development quality | A careful teammate and a patient tutor | [`client-repo-setup`](skills/client-repo-setup/SKILL.md), [`implementation-audit`](skills/implementation-audit/SKILL.md), [`teach-me-the-code`](skills/teach-me-the-code/SKILL.md) |
+| All of them | A project lead who keeps track | [`product-engineering-workflow`](skills/product-engineering-workflow/SKILL.md) picks the next step, saves progress, and runs the [31-point go-live check](skills/product-engineering-workflow/references/production-checklist.md) |
+
+The reviewer is the exception. Ask "are we production ready?" about something Claude just built, and the question goes to an [independent reviewer](agents/independent-reviewer.md), a separate agent that didn't see the work being done and isn't given the tools to edit it.
+
+[How it works](docs/how-it-works.md) has the full picture, and the [skills catalog](docs/skills-catalog.md) shows what each skill needs, what it leaves behind and what comes next.
 
 They share a few habits:
 
 - Scripts do the counting and checking. A quote in a ticket is looked up in the call, and a line of code in an audit is looked up in the repo.
 - Claude can say "I don't know". Unclear cases become questions for a person.
 - Nothing gets sent, deployed or deleted without your yes.
-- The session that wrote the code can't declare it ready.
 
 ## When you don't need this
 

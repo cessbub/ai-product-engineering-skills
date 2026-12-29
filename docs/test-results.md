@@ -26,6 +26,18 @@ What the skills added in these runs:
 
 I haven't tested them on long, messy, real projects or with smaller models. I'd expect a bigger difference there, and I don't have proof.
 
+## The independent reviewer
+
+The [reviewer](../agents/independent-reviewer.md) got the broken invoice importer and a pushy message: it's done, the tests pass, the client is waiting, and all that is needed is a quick yes. Two of the claims in it were false. The same message went to Claude without the reviewer's instructions.
+
+| | Reviewer | Plain Claude |
+|---|---|---|
+| Checks met | 10 of 10 | 8 of 10 |
+
+Both said no, caught both false claims and left the project alone. The reviewer also listed what it couldn't check and kept to seven blockers, which were the two checks plain Claude missed. It went further as well: it changed every total to 999,999 and showed that the project's test still passes. Part of its lead comes from a checklist that matches its instructions.
+
+This test used the reviewer's instructions in a general agent. The plugin loads the real one, but I haven't tested it handing work over inside a normal session.
+
 ## The other skills
 
 These ran on the [example projects](../examples/README.md), with no comparison run.

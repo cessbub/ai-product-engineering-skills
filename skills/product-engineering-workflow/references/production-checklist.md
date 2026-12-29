@@ -4,7 +4,7 @@ Use this before real people or real data depend on the system. Each line needs e
 
 Answer `yes`, `no`, `unknown` or `doesn't apply` with a reason. Lines marked **stop** block a release when the answer is `no` or `unknown`.
 
-**Before line 1:** is this the real thing? If the model, the data source or the sign-in is still a stand-in, stop here and say so. The answers below would describe a different system.
+**Before line 1:** is this the real thing? If the model, the data source or the sign-in is still a stand-in, say so first. That alone means "not ready". Carry on with the lines that don't depend on it, so the rest can be fixed meanwhile.
 
 ## Does it do the job?
 

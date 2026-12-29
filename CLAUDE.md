@@ -16,6 +16,7 @@ Each folder in `skills/` works by itself, because people copy single folders int
 | Part | Job | Where |
 |---|---|---|
 | Skill | Instructions Claude follows | `skills/` |
+| Agent | The independent reviewer, which can't use the editing tools | `agents/` |
 | Script | Counting and checking that shouldn't be left to the model | `scripts/` inside a skill |
 | Reference | Detail read only when needed | `references/` inside a skill |
 | Example projects | Broken on purpose, for trying the skills | `examples/` |
@@ -49,5 +50,5 @@ claude plugin validate .
 
 - The commands above pass
 - A changed script has a test in `tests/test_scripts.py`, and a new one is added to `tests/test_bad_input.py`, which feeds damaged files to every script
-- The README's everyday table and skill list still match the skills
+- The README's everyday table and skill list, and `docs/skills-catalog.md`, still match the skills
 - `CHANGELOG.md` has a line for it, and the version in `.claude-plugin/plugin.json` matches

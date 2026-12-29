@@ -5,6 +5,7 @@
 - New agent: `independent-reviewer`, which checks finished work without having seen it being built.
 - Added pages on how it works and what each skill needs, leaves behind and leads to.
 - `client-repo-setup` checks whether Claude can test its work and reach what it needs.
+- The README follows a clearer order: the problem, everyday use, how it works, roles, principles, catalog and installation.
 
 ## 0.4.0, December 29, 2026
 

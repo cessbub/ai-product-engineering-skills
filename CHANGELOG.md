@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.17.2, December 29, 2026
+
+- The independent reviewer has its own bar in the diagram again, between Test and Deploy.
+
 ## 0.17.1, December 29, 2026
 
 - The agent diagram and the table under it now follow six stages: plan, design, build, test, deploy and maintain.

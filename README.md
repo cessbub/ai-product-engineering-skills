@@ -73,7 +73,7 @@ An AI product engineer takes an idea from the first client conversation to somet
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/agents-dark.svg">
-  <img src="assets/agents-light.svg" width="100%" alt="How each agent helps build an AI product, in six stages. Plan: discovery lead and product researcher. Design: product designer and tech lead. Build: AI engineer, data engineer and software engineer. Test: product designer, security checker and the independent reviewer, who can send it back to Build. Deploy: software engineer and reliability engineer. Maintain: support engineer, data analyst and AI engineer. What you learn leads back to Plan. The project lead keeps track through every stage.">
+  <img src="assets/agents-light.svg" width="100%" alt="How each agent helps build an AI product, in six stages. Plan: discovery lead and product researcher. Design: product designer and tech lead. Build: AI engineer, data engineer and software engineer. Test: product designer and security checker. Then the independent reviewer says whether it's ready, or sends it back to Build. Deploy: software engineer and reliability engineer. Maintain: support engineer, data analyst and AI engineer. What you learn leads back to Plan. The project lead keeps track through every stage.">
 </picture>
 
 | Stage | What happens | Who helps | For example |
@@ -81,7 +81,8 @@ An AI product engineer takes an idea from the first client conversation to somet
 | **1. Plan** | Find the real problem, and choose what's worth building | Discovery lead, product researcher | The client asks for a chatbot. The real problem is that nobody can see where an order is. |
 | **2. Design** | Agree on what it does and how it works, before any code | Product designer, tech lead | Everyone has the same stories, and you know what happens when the AI is wrong. |
 | **3. Build** | Make the smallest version that works with real examples | AI engineer, data engineer, software engineer | It reads 20 real invoices, and you know which ones it gets wrong. |
-| **4. Test** | Try to prove it isn't ready | Product designer, security and privacy checker, independent reviewer | A real person gets stuck at the upload step, and no customer can open another customer's file. |
+| **4. Test** | Try it with real people, and look for what could go wrong | Product designer, security and privacy checker | A real person gets stuck at the upload step, and no customer can open another customer's file. |
+| **Ready?** | Someone who didn't build it says yes or no, with proof | Independent reviewer | "Not yet: an invoice can be paid twice." It goes back to Build. |
 | **5. Deploy** | Release it to a few people first, with a way back | Software engineer, reliability engineer | Ten people use it for a week, and going back takes one step. |
 | **6. Maintain** | Keep it working, and learn from how people really use it | Support engineer, data analyst, AI engineer | Half the people stop at one step, so that's what you fix next. |
 | **All stages** | Keep promises, and keep the client informed | Project lead | You tell the client about a delay the same day, with a new date. |

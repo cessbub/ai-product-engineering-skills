@@ -198,22 +198,6 @@ Before you launch, `product-engineering-workflow` takes you through a [32-point 
 
 ---
 
-## Words you'll see
-
-| Word | What it means |
-| --- | --- |
-| **Repo** | Your project's folder of files, kept on a site such as GitHub |
-| **Invoice** | A bill that a business sends you |
-| **Model** | The AI itself, such as Claude |
-| **PRD** | Product requirements document. Your plan for what to build and why. |
-| **User story** | One thing a person wants to do with your product, in a sentence or two |
-| **Eval** | A test for your AI: a question you already know the right answer to |
-| **Deploy** | Put your app where people can use it |
-| **Production** | The real version of your app, with real people using it |
-| **Pull request** | A change to the code that you ask someone to look at first |
-
----
-
 ## How it works inside
 
 You can use the skills without reading this part. Come back to it when you want to know why they work the way they do.

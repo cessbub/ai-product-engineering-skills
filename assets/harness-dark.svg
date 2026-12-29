@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 630" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Harness architecture</title>
+<desc id="d">Five layers from top to bottom: human, agent, skills, checks, project and tools. Checks send wrong work back to the agent. A separate independent reviewer tests a copy of the project and answers the human.</desc>
+<rect width="900" height="630" fill="#0d1117"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#7d8590"/></marker><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#ff7eb0"/></marker></defs>
+<rect x="120" y="24" width="520" height="86" rx="10" fill="#161b22" stroke="#30363d"/>
+<text x="140" y="57" font-size="18" font-weight="700" fill="#e6edf3" text-anchor="start">Human</text>
+<text x="620" y="57" font-size="14" font-weight="400" fill="#9da7b3" text-anchor="end">Judgment and decisions</text>
+<text x="140" y="86" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">Says what&#x27;s needed, answers questions, says yes or no</text>
+<path d="M380.0 110V146" stroke="#7d8590" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<text x="392.0" y="134" font-size="13" font-weight="400" fill="#9da7b3" text-anchor="start">plain words</text>
+<rect x="120" y="148" width="520" height="86" rx="10" fill="#161b22" stroke="#30363d"/>
+<text x="140" y="181" font-size="18" font-weight="700" fill="#e6edf3" text-anchor="start">Agent</text>
+<text x="620" y="181" font-size="14" font-weight="400" fill="#9da7b3" text-anchor="end">Claude Code, working as a persona</text>
+<text x="140" y="210" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">Picks the skills, does the work, asks when it&#x27;s unsure</text>
+<path d="M380.0 234V270" stroke="#7d8590" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<text x="392.0" y="258" font-size="13" font-weight="400" fill="#9da7b3" text-anchor="start">follows</text>
+<rect x="120" y="272" width="520" height="86" rx="10" fill="#161b22" stroke="#30363d"/>
+<text x="140" y="305" font-size="18" font-weight="700" fill="#e6edf3" text-anchor="start">Skills</text>
+<text x="620" y="305" font-size="14" font-weight="400" fill="#9da7b3" text-anchor="end">Know-how, in plain text files</text>
+<text x="140" y="334" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">12 skills: the steps, the usual mistakes, what done means</text>
+<path d="M380.0 358V394" stroke="#7d8590" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<text x="392.0" y="382" font-size="13" font-weight="400" fill="#9da7b3" text-anchor="start">runs</text>
+<rect x="120" y="396" width="520" height="86" rx="10" fill="#161b22" stroke="#30363d"/>
+<text x="140" y="429" font-size="18" font-weight="700" fill="#e6edf3" text-anchor="start">Checks</text>
+<text x="620" y="429" font-size="14" font-weight="400" fill="#9da7b3" text-anchor="end">Small scripts</text>
+<text x="140" y="458" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">Count, compare and look things up, the same way each time</text>
+<path d="M380.0 482V518" stroke="#7d8590" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<text x="392.0" y="506" font-size="13" font-weight="400" fill="#9da7b3" text-anchor="start">against</text>
+<rect x="120" y="520" width="520" height="86" rx="10" fill="#161b22" stroke="#30363d"/>
+<text x="140" y="553" font-size="18" font-weight="700" fill="#e6edf3" text-anchor="start">Project and tools</text>
+<text x="620" y="553" font-size="14" font-weight="400" fill="#9da7b3" text-anchor="end">Code, data, tests, command line</text>
+<text x="140" y="582" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">Memory lives here: CLAUDE.md and progress.md</text>
+<path d="M120 439.0H72V191.0H118" stroke="#7d8590" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#a)"/>
+<text x="56" y="315.0" font-size="13" font-weight="400" fill="#9da7b3" text-anchor="middle" transform="rotate(-90 56 315.0)">sent back if it&#x27;s wrong</text>
+<rect x="690" y="213.0" width="186" height="204" rx="10" fill="#2a1520" stroke="#7a3350"/>
+<text x="783.0" y="253.0" font-size="18" font-weight="700" fill="#ff7eb0" text-anchor="middle">Independent</text>
+<text x="783.0" y="276.0" font-size="18" font-weight="700" fill="#ff7eb0" text-anchor="middle">reviewer</text>
+<text x="783.0" y="313.0" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="middle">A separate agent.</text>
+<text x="783.0" y="335.0" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="middle">Didn&#x27;t do the work.</text>
+<text x="783.0" y="357.0" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="middle">Isn&#x27;t given the</text>
+<text x="783.0" y="379.0" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="middle">tools to edit it.</text>
+<path d="M640 563.0H783.0V419.0" stroke="#ff7eb0" stroke-width="1.5" fill="none" marker-end="url(#h)"/>
+<text x="654" y="583.0" font-size="13" font-weight="400" fill="#9da7b3" text-anchor="start">tests a copy</text>
+<path d="M783.0 213.0V67.0H642" stroke="#ff7eb0" stroke-width="1.5" fill="none" marker-end="url(#h)"/>
+<text x="654" y="57.0" font-size="13" font-weight="400" fill="#9da7b3" text-anchor="start">yes or no, with proof</text>
+</svg>

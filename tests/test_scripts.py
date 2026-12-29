@@ -71,6 +71,25 @@ class SkillFiles(unittest.TestCase):
                 else:
                     self.assertTrue((SKILLS / item).is_dir(), f"{name} leads to {item}, which isn't a skill")
 
+    def test_personas_use_every_skill_and_match_the_readme(self):
+        text = (SKILLS / "product-engineering-workflow/references/personas.md").read_text(encoding="utf-8")
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        used = set()
+        for block in re.split(r"\n## ", text)[1:]:
+            name = block.split("\n")[0]
+            if "- Skills:" not in block:
+                continue
+            for part in ("Workflow", "Asks first", "Won't", "Hands over"):
+                self.assertIn(f"\n- {part}: ", block, name)
+            skills = re.findall(r"`([\w-]+)`", re.search(r"- Skills: (.+)", block)[1])
+            row = re.search(rf"^\| \*\*{name}\*\* \|.*$", readme, re.M)
+            self.assertIsNotNone(row, f"{name} isn't in the README")
+            for skill in skills:
+                self.assertTrue((SKILLS / skill).is_dir(), skill)
+                self.assertIn(f"`{skill}`", row[0])
+            used |= set(skills)
+        self.assertEqual(used, {p.name for p in SKILLS.iterdir() if p.is_dir()})
+
     def test_reviewer_cannot_use_the_editing_tools(self):
         head = (ROOT / "agents/independent-reviewer.md").read_text(encoding="utf-8").split("---")[1]
         tools = re.search(r"\ntools: (.+)\n", head)[1].split(", ")

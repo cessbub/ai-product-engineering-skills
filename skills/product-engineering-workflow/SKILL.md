@@ -1,6 +1,6 @@
 ---
 name: product-engineering-workflow
-description: Take an AI product from a client conversation to something running safely, by working out which stage the project is at and which skill to use next. Use this when someone starts a new AI build, asks "what should I do next on this project", "how do I take this from idea to production", "is this ready to ship", "are we production ready", "can we go live", "continue where we left off", "what was I doing", "wrap up for today", or picks up a half-finished AI project and needs to see what was skipped. Covers five stages, which are product discovery, AI engineering, data engineering, software engineering and development quality. If the request clearly fits one of the other skills in this pack, use that one directly.
+description: Take an AI product from a client conversation to something running safely, by working out which stage the project is at and which skill to use next. Use this when someone starts a new AI build, asks "what should I do next on this project", "how do I take this from idea to production", "is this ready to ship", "are we production ready", "can we go live", "continue where we left off", "what was I doing", "wrap up for today", or asks Claude to act as a persona (discovery lead, AI engineer, data engineer, privacy and cost checker, tech lead or project lead), or picks up a half-finished AI project and needs to see what was skipped. Covers five stages, which are product discovery, AI engineering, data engineering, software engineering and development quality. If the request clearly fits one of the other skills in this pack, use that one directly.
 ---
 
 # Product engineering workflow
@@ -18,6 +18,10 @@ Find the stage the project is at, check the gate before it, and do the next piec
 | 5. Development quality | Did we build what was agreed? Can people explain it and work on it without being briefed again? | `client-repo-setup`, `implementation-audit`, `teach-me-the-code` | `CLAUDE.md`, `audit.md`, `learning-notes.md` |
 
 Stage 5 comes last in the table but starts first. Set up the project's `CLAUDE.md` on day one, then update it whenever a stage settles something.
+
+## Work as a persona
+
+When someone asks you to act as a role, such as a discovery lead, data engineer or tech lead, read `references/personas.md`. It gives each role its skills, its order of work, what it asks first and what it won't do. Without a request, pick the role that fits and name it in one line.
 
 ## Pick up where you left off
 

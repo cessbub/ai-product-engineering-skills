@@ -44,67 +44,54 @@ You don't learn commands. You say what you need, and you end up with a file you 
 
 ---
 
-## How it works
+## Harness architecture
 
-### Five layers: you, Claude, skills, checks, project
+A harness is everything around the AI model that keeps its work on track. This one has five layers, and a reviewer who stands outside them.
 
-```
-+-----------------------------------------------------------+
-|  YOU                                                      |
-|  Say what you need. Make the calls. Say yes or no.        |
-+-----------------------------+-----------------------------+
-                              |  plain words
-+-----------------------------v-----------------------------+
-|  CLAUDE CODE                                              |
-|  Picks the skill, does the work, asks when it's unsure.   |
-+-----------------------------+-----------------------------+
-                              |  follows
-+-----------------------------v-----------------------------+
-|  SKILLS                                                   |
-|  How to do one kind of job well. Plain text files.        |
-+-----------------------------+-----------------------------+
-                              |  runs
-+-----------------------------v-----------------------------+
-|  CHECKS                                                   |
-|  Small scripts that count, compare and look things up.    |
-+-----------------------------+-----------------------------+
-                              |  against
-+-----------------------------v-----------------------------+
-|  YOUR PROJECT                                             |
-|  Code, data, CLAUDE.md and progress.md.                   |
-+-----------------------------------------------------------+
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/harness-dark.svg">
+  <img src="assets/harness-light.svg" width="100%" alt="Harness architecture. Five layers from top to bottom: human, agent, skills, checks, and project and tools. The human gives plain words to the agent, the agent follows skills, skills run checks, and checks run against the project. Work that fails a check goes back to the agent. A separate independent reviewer tests a copy of the project and gives the human a yes or no with proof.">
+</picture>
 
-Skills hold the know-how. They don't know your project, so you can use them anywhere.
+| Layer | What it does | In this repo |
+| --- | --- | --- |
+| **Human** | Decides what matters and approves anything that can't be undone | You |
+| **Agent** | Works as the right persona, picks the skills, asks when it's unsure | Claude Code |
+| **Skills** | Hold the know-how for one kind of job. They don't know your project. | [`skills/`](docs/skills-catalog.md) |
+| **Checks** | Hold the agent to the facts. A quote is looked up in the call, a line of code in the repo. | Scripts inside each skill |
+| **Project and tools** | Hold the code, the data and the memory | Your repo |
+| **Reviewer** | Says whether finished work holds up | [`agents/`](agents/independent-reviewer.md) |
 
-Checks hold Claude to the facts. A quote in a ticket is looked up in the call, and a line of code in an audit is looked up in the repo. If it isn't there, the work goes back.
+### Where the memory lives
 
-Your project holds the memory. Claude forgets a conversation when it ends, so what matters is written down in two files:
+Claude forgets a conversation when it ends, so what matters is written down in two files:
 
 | File | What it holds | Start from |
 | --- | --- | --- |
 | `CLAUDE.md` | What stays true: the business requirements, the architecture and the coding conventions | [This template](skills/client-repo-setup/assets/CLAUDE.template.md) |
 | `progress.md` | What's happening now: the next step, what's done and how we know, what was decided, and what Claude assumed without asking | [This template](skills/product-engineering-workflow/assets/progress.template.md) |
 
-I keep a `CLAUDE.md` in each project, so I don't explain the same things every session. [How it works](docs/how-it-works.md) says more about each layer and what it must not do.
+I keep a `CLAUDE.md` in each project, so I don't explain the same things every session. [The architecture page](docs/how-it-works.md) says more about each layer and what it must not do.
 
 ---
 
-## One Claude, many roles
+## Agent personas: one agent, many roles
 
-The same Claude takes on a different role when it loads different skills. There's nothing extra to install or run.
+The same Claude becomes a different persona when it loads different skills. There's nothing to deploy. Say who you need, or say what you need and it picks.
 
-| Role | Skills | Typical path |
-| --- | --- | --- |
-| **Discovery lead** | `ai-opportunity-assessment`, `client-call-to-tickets` | Notes or a call → what's worth building → tickets → recap to the client |
-| **AI engineer** | `document-extraction`, `rag-architecture`, `llm-error-analysis` | Build the simplest version → read the failures → fix → compare |
-| **Data engineer** | `pipeline-review`, `data-question-assistant` | Trace the data → run it twice → find what's lost or doubled → fix order |
-| **Privacy and cost checker** | `pii-and-cost-check` | Map the data → scan for leaks → measure cost and speed → fix list |
-| **Careful teammate** | `client-repo-setup`, `implementation-audit`, `teach-me-the-code` | Set up the repo → check it against the spec → make sure you can explain it |
-| **Project lead** | `product-engineering-workflow` | Where are we → what was skipped → one next step → wrap up |
-| **Independent reviewer** | [Its own agent](agents/independent-reviewer.md) | Copy the project → run it → yes or no, with proof |
+| Persona | Core skills | Typical workflow | Say this |
+| --- | --- | --- | --- |
+| **Discovery lead** | `ai-opportunity-assessment` + `client-call-to-tickets` | Call or notes → what's worth building → tickets → recap | "Act as my discovery lead" |
+| **AI engineer** | `document-extraction` or `rag-architecture` + `llm-error-analysis` | Simplest version → read the failures → fix one thing → compare | "Act as my AI engineer" |
+| **Data engineer** | `pipeline-review` + `data-question-assistant` | Trace the data → run it twice → break it on purpose → fix in a safe order | "Act as my data engineer" |
+| **Privacy and cost checker** | `pii-and-cost-check` | Map the data → scan for leaks → measure cost and speed → fix list | "Act as my privacy checker" |
+| **Tech lead** | `client-repo-setup` + `implementation-audit` + `teach-me-the-code` | Set up the repo → compare it with the spec → make sure you can explain it | "Act as my tech lead" |
+| **Project lead** | `product-engineering-workflow` | Where are we → what was skipped → one next step → wrap up | "Act as my project lead" |
+| **Independent reviewer** | [Its own agent](agents/independent-reviewer.md) | Copy the project → run it → yes or no, with proof | "Are we production ready?" |
 
-**The reviewer is separate on purpose.** Whoever builds something tends to agree with themselves. The reviewer hasn't seen the work being done, and isn't given the tools to edit it.
+Each persona also has a first question it asks and things it won't do. The data engineer won't test on a live database, and the discovery lead won't promise a date. They're all in [personas.md](skills/product-engineering-workflow/references/personas.md).
+
+**The reviewer is the one persona that's a separate agent.** Whoever builds something tends to agree with themselves. The reviewer hasn't seen the work being done, and isn't given the tools to edit it.
 
 ---
 

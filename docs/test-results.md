@@ -54,7 +54,11 @@ The models in those projects are stand-ins, so none of this shows how accurate a
 
 ## Do the everyday phrases work?
 
-A smaller model saw only the skill descriptions and 20 phrases: the 14 in the README, one more for the workflow skill, and 5 that need no skill, such as "fix the typo in the footer". It picked the right skill for all 15 and none for the other 5. This is a stand-in for real use. With many other plugins installed, Claude has more to choose from and may pick differently.
+A smaller model saw only the skill descriptions and 20 phrases: the 14 in the README, one more for the workflow skill, and 5 that need no skill, such as "fix the typo in the footer". It picked the right skill for all 15 and none for the other 5.
+
+The persona phrases took two tries. "Act as a careful teammate" matched nothing and "act as my project lead" was a weak guess, so I renamed the first one to tech lead and listed every persona in the description. Then all six worked, and "act like a pirate" still matched nothing. In one full run as the data engineer, Claude read only the skill it needed, tested on a copy, and answered the question without changing anything.
+
+This is a stand-in for real use. With many other plugins installed, Claude has more to choose from and may pick differently.
 
 ## What the tests changed
 

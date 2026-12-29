@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0, December 29, 2026
+
+- Agent personas: say "act as my data engineer" and Claude works in that role, with its own skills, first question and limits.
+- Added a picture of the harness architecture, in light and dark.
+
 ## 0.5.0, December 29, 2026
 
 - New agent: `independent-reviewer`, which checks finished work without having seen it being built.

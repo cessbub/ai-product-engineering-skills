@@ -1,25 +1,8 @@
-# How it works
+# Harness architecture
 
 You talk to Claude in plain words. Claude picks the skill that fits, does the work in your project, and small scripts check the parts that shouldn't be taken on trust.
 
-```mermaid
-flowchart TB
-  you["<b>You</b><br/>decide what matters,<br/>and say yes or no"]
-  claude["<b>Claude Code</b><br/>picks a skill, does the work,<br/>asks when it isn't sure"]
-  skills["<b>Skills</b><br/>how to do one kind of job well"]
-  checks["<b>Checks</b><br/>scripts that count, compare<br/>and look things up"]
-  reviewer["<b>Independent reviewer</b><br/>a separate agent that<br/>didn't do the work"]
-  project[("<b>Your project</b><br/>code, data, CLAUDE.md,<br/>progress.md")]
-
-  you -- "plain words" --> claude
-  claude -- "reads" --> skills
-  claude -- "works in" --> project
-  claude -- "runs" --> checks
-  checks -- "wrong or missing" --> claude
-  claude -- "is this ready?" --> reviewer
-  reviewer -- "tests a copy" --> project
-  reviewer -- "yes or no, with proof" --> you
-```
+![Harness architecture: human, agent, skills, checks, and project and tools, with an independent reviewer beside them](../assets/harness-light.svg)
 
 ## Who does what
 
@@ -32,11 +15,11 @@ flowchart TB
 | Reviewer | Say whether finished work holds up | Fix it, or take the builder's word for it |
 | Project files | Remember what's true and what's next | Be believed when they're out of date |
 
-## One Claude, several roles
+## Agent personas
 
-Most roles are the same Claude with a different skill loaded, in the same conversation. Nothing to deploy or connect. That works because these roles need to hear from you as they go.
+Most [personas](../skills/product-engineering-workflow/references/personas.md) are the same Claude with different skills loaded, in the same conversation. Nothing to deploy or connect. That works because these roles need to hear from you as they go.
 
-The reviewer is different, and is a [separate agent](../agents/independent-reviewer.md). It starts with none of the conversation, so it hasn't heard why the shortcuts were fine. It isn't given the tools for editing files. It can still run commands, so it's told to work on a copy. That's an instruction and not a lock.
+The independent reviewer is different, and is a [separate agent](../agents/independent-reviewer.md). It starts with none of the conversation, so it hasn't heard why the shortcuts were fine. It isn't given the tools for editing files. It can still run commands, so it's told to work on a copy. That's an instruction and not a lock.
 
 ## Can Claude work in your project?
 

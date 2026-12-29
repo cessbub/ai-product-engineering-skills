@@ -53,7 +53,7 @@ class SkillFiles(unittest.TestCase):
         names = [p.name for p in SKILLS.iterdir() if p.is_dir()]
         for name in names:
             self.assertIn(f"](skills/{name}/SKILL.md)", readme)
-        self.assertEqual(len(names), 33, "update the number of skills in README.md, CLAUDE.md and marketplace.json")
+        self.assertEqual(len(names), 37, "update the number of skills in README.md, CLAUDE.md and marketplace.json")
         version = json.loads((ROOT / ".claude-plugin/plugin.json").read_text())["version"]
         self.assertIn(f"\n## {version}", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"))
         for link in re.findall(r"\]\((?!https?:)([^)#]+)\)", readme):
@@ -406,6 +406,85 @@ class CountThemes(ScriptTest):
         self.assertIn("May contain an email or phone number", out)
         self.assertNotIn("900123", out)
         self.assertIn("From one person only: Wants a call", out)
+
+
+class Rank(ScriptTest):
+    script = "prioritize-work/scripts/rank.py"
+
+    def item(self, id, reach, weeks, **more):
+        return {"id": id, "name": f"Item {id}", "reach": {"low": reach[0], "high": reach[1], "source": "export"}, "impact": 1,
+                "impact_why": "calls", "confidence": 100, "confidence_why": "measured",
+                "effort_weeks": {"low": weeks[0], "high": weeks[1], "source": "Ana"}, **more}
+
+    def rank(self, items, **more):
+        path = self.write("i.json", json.dumps({"goal": "g", "reach_period": "a month", "items": items, **more}))
+        return self.run_script(self.script, path)
+
+    def test_orders_by_score_and_says_what_is_too_close(self):
+        code, out = self.rank([self.item("A", (90, 110), (1, 1)), self.item("B", (100, 130), (1, 1)), self.item("C", (10, 10), (5, 5))])
+        self.assertEqual(code, 0, out)
+        self.assertIn("| 1 | B. Item B | 115 | 100 to 130 |", out)
+        self.assertIn("B and A are too close to call", out)
+        self.assertNotIn("A and C are too close", out)
+
+    def test_places_items_on_the_matrix(self):
+        out = self.rank([self.item("A", (100, 100), (1, 1)), self.item("B", (90, 90), (9, 9)), self.item("C", (5, 5), (1, 1)), self.item("D", (4, 4), (8, 8))])[1]
+        for line in ("A. Item A | 100 | 100 to 100 | 1 to 1 | Do first", "B. Item B | 10 | 10 to 10 | 9 to 9 | Plan it", "| Fill a gap |", "| Leave it |"):
+            self.assertIn(line, out)
+
+    def test_refuses_musts_that_cannot_fit_or_need_a_should(self):
+        code, out = self.rank([self.item("A", (9, 9), (6, 9), moscow="must", needs=["B"]), self.item("B", (9, 9), (1, 1), moscow="should")], capacity_weeks=5)
+        self.assertEqual(code, 1)
+        self.assertIn("The musts need at least 6 weeks and there are 5", out)
+        self.assertIn("A is a must and needs B, which isn't one", out)
+
+    def test_refuses_missing_sources_low_confidence_and_circles(self):
+        a = self.item("A", (1, 2), (1, 1), confidence=20)
+        a["reach"]["source"] = ""
+        out = self.rank([a])[1]
+        self.assertIn("A: reach has no source", out)
+        self.assertIn("confidence is under 50", out)
+        code, out = self.rank([self.item("A", (1, 2), (1, 1), needs=["B"]), self.item("B", (1, 2), (1, 1), needs=["A"])])
+        self.assertEqual(code, 1)
+        self.assertIn("A, B: these wait for each other in a circle", out)
+
+
+class CompareCosts(ScriptTest):
+    script = "business-case/scripts/compare_costs.py"
+
+    def compare(self, months=12, **parts):
+        line = lambda low, high, **more: {"what": "x", "low": low, "high": high, "basis": "quote", "source": "offer", **more}
+        option = {"id": "buy", "name": "Buy it", "benefit_starts_month": parts.pop("start", 1)}
+        option.update({k: [line(*v)] if len(v) == 2 else [{**line(*v[:2]), **v[2]}] for k, v in parts.items()})
+        return self.run_script(self.script, self.write("o.json", json.dumps({"months": months, "currency": "EUR", "options": [option]})))
+
+    def test_adds_doing_nothing_and_finds_the_payback_month(self):
+        code, out = self.compare(one_off=(1000, 1000), monthly=(100, 100), benefits_monthly=(300, 300, {"kind": "money"}))
+        self.assertEqual(code, 0, out)
+        self.assertIn("| Do nothing | 0 | 0 | 0 | - | - |", out)
+        self.assertIn("| Buy it | 1,000 | 100 | 1,400 | - | month 5 |", out)
+        self.assertIn("Buy it comes out ahead even at its worst", out)
+
+    def test_a_late_start_costs_money(self):
+        out = self.compare(start=7, one_off=(1000, 1000), monthly=(100, 100), benefits_monthly=(300, 300, {"kind": "money"}))[1]
+        self.assertIn("| -400 | - | not in this time |", out)
+
+    def test_saved_time_is_not_counted_as_money(self):
+        out = self.compare(one_off=(1000, 1000), benefits_monthly=(300, 300, {"kind": "time"}))[1]
+        self.assertIn("| -1,000 | 2,600 | no money benefit |", out)
+        self.assertIn("only pays off if the saved time becomes money", out)
+
+    def test_names_the_figure_that_decides_it(self):
+        out = self.compare(one_off=(1000, 1200), benefits_monthly=(50, 300, {"kind": "money", "what": "Fewer returns"}))[1]
+        self.assertIn('could gain or lose money. Check "Fewer returns" first', out)
+        self.assertIn("month 4 at best, maybe never", out)
+        self.assertIn("no option clearly wins", out)
+
+    def test_refuses_an_exact_guess_and_a_missing_source(self):
+        code, out = self.compare(one_off=(500, 500, {"basis": "guess", "source": ""}))
+        self.assertEqual(code, 1)
+        self.assertIn("is a guess, so give a range", out)
+        self.assertIn("has no source", out)
 
 
 class ScanSkill(ScriptTest):

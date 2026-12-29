@@ -54,6 +54,8 @@ def scripts():
     answered = [{"id": "q1", "rows": [[1, "a"]]}, {"id": "q2", "error": "timeout"}, {"id": "q3", "refused": True}]
     truth = [{"id": "a", "supplier": "s", "fields": {"total": 5, "po": None}}]
     read = [{"id": "a", "status": "ok", "fields": {"total": {"value": 5, "quote": "5"}, "po": None}}]
+    backlog = examples("prioritize-work/references/format.md")[0]
+    options = examples("business-case/references/format.md")[0]
     feedback, tags = examples("customer-feedback-analysis/references/format.md")
     labels = [
         {"id": "a", "sample": "random", "verdict": "fail", "note": "n", "type": "t", "cause": "model", "severity": "low", "judge": "fail"},
@@ -70,6 +72,8 @@ def scripts():
     return {
         "client-call-to-tickets/scripts/check_tickets.py": [ticket, "a call"],
         "ai-opportunity-assessment/scripts/assess.py": [ideas],
+        "prioritize-work/scripts/rank.py": [backlog],
+        "business-case/scripts/compare_costs.py": [options],
         "customer-feedback-analysis/scripts/count_themes.py": [feedback, tags],
         "data-question-assistant/scripts/sql_eval.py": [asked, answered],
         "document-extraction/scripts/score_fields.py": [truth, read],

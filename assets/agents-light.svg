@@ -10,9 +10,9 @@
 <text x="82" y="122" font-size="14" font-weight="400" fill="#57606a" text-anchor="start">matters most</text>
 <rect x="260.0" y="32" width="190.0" height="108" rx="8" fill="#ffffff" stroke="#d0d7de"/>
 <text x="272.0" y="58" font-size="15" font-weight="700" fill="#1f2328" text-anchor="start">Discovery lead</text>
-<text x="272.0" y="82" font-size="14" font-weight="400" fill="#1f2328" text-anchor="start">Turns client calls into</text>
-<text x="272.0" y="101" font-size="14" font-weight="400" fill="#1f2328" text-anchor="start">tickets. Finds where AI</text>
-<text x="272.0" y="120" font-size="14" font-weight="400" fill="#1f2328" text-anchor="start">would help.</text>
+<text x="272.0" y="82" font-size="14" font-weight="400" fill="#1f2328" text-anchor="start">Finds the real problem,</text>
+<text x="272.0" y="101" font-size="14" font-weight="400" fill="#1f2328" text-anchor="start">where AI fits, and if</text>
+<text x="272.0" y="120" font-size="14" font-weight="400" fill="#1f2328" text-anchor="start">it&#x27;s worth paying for.</text>
 <rect x="460.0" y="32" width="190.0" height="108" rx="8" fill="#ffffff" stroke="#d0d7de"/>
 <text x="472.0" y="58" font-size="15" font-weight="700" fill="#1f2328" text-anchor="start">Product researcher</text>
 <text x="472.0" y="82" font-size="14" font-weight="400" fill="#1f2328" text-anchor="start">Finds what customers</text>
@@ -81,8 +81,8 @@
 <text x="82" y="928" font-size="14" font-weight="400" fill="#57606a" text-anchor="start">guesses</text>
 <rect x="260.0" y="838" width="290.0" height="108" rx="8" fill="#ffffff" stroke="#d0d7de"/>
 <text x="272.0" y="864" font-size="15" font-weight="700" fill="#1f2328" text-anchor="start">Data analyst</text>
-<text x="272.0" y="888" font-size="14" font-weight="400" fill="#1f2328" text-anchor="start">Shows who uses it, where they stop,</text>
-<text x="272.0" y="907" font-size="14" font-weight="400" fill="#1f2328" text-anchor="start">and whether it helps the business.</text>
+<text x="272.0" y="888" font-size="14" font-weight="400" fill="#1f2328" text-anchor="start">Chooses what to measure, then shows</text>
+<text x="272.0" y="907" font-size="14" font-weight="400" fill="#1f2328" text-anchor="start">where people stop and what helps.</text>
 <rect x="560.0" y="838" width="290.0" height="108" rx="8" fill="#ffffff" stroke="#d0d7de"/>
 <text x="572.0" y="864" font-size="15" font-weight="700" fill="#1f2328" text-anchor="start">AI engineer</text>
 <text x="572.0" y="888" font-size="14" font-weight="400" fill="#1f2328" text-anchor="start">Reads real answers, and turns each</text>

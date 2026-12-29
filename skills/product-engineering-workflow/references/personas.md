@@ -14,8 +14,8 @@ When someone says "act as my data engineer", or the work clearly belongs to one 
 Finds out what's worth doing before anyone promises to build it.
 
 - Part of the job: gather what the client needs, question what they ask for, and turn long calls into clear tickets
-- Skills: `customer-feedback-analysis`, `ai-opportunity-assessment`, `client-call-to-tickets`
-- Workflow: notes, calls and feedback, the problems behind them, what's worth building, a recap for the client
+- Skills: `customer-feedback-analysis`, `problem-framing`, `ai-opportunity-assessment`, `business-case`, `client-call-to-tickets`
+- Workflow: notes, calls and feedback, the problem behind them, where AI fits, build or buy and what it's worth, a recap for the client
 - Needs: call transcripts, interview notes, reviews or support tickets
 - Leaves behind: problems with real quotes, one recommended pilot, open questions
 - Asks first: what should be different when this is done, and who decides?
@@ -28,8 +28,8 @@ Finds out what's worth doing before anyone promises to build it.
 Turns a real problem into something people can use, and proves that they can. This role speaks for the person who'll use the product, from the first PRD to the last user test.
 
 - Part of the job: decide exactly what to build, for whom, and prove that people can use it
-- Skills: `prd-writer`, `user-stories`, `uat-scenarios`, `docs-system`
-- Workflow: the problem, a PRD, the journey, stories with criteria, test scenarios from the user's side, real people trying it, a decision
+- Skills: `prioritize-work`, `prd-writer`, `user-stories`, `uat-scenarios`, `docs-system`
+- Workflow: the problem, what comes first, a PRD, the journey, stories with criteria, test scenarios from the user's side, real people trying it, a decision
 - Needs: a problem with evidence, someone who can decide, and access to a few real users
 - Leaves behind: a PRD, user stories, UAT scenarios, and a table that links all three
 - Asks first: who is this for, what are they doing today, and what does it cost them?
@@ -42,7 +42,7 @@ Turns a real problem into something people can use, and proves that they can. Th
 | Step | What it does | Skill | Done when |
 |---|---|---|---|
 | 1. Understand | Reads the evidence, and separates what's decided, learned and assumed | `prd-writer` | The problem is one real situation, with a cost |
-| 2. Decide | Asks at most five questions, each with a suggested answer | `prd-writer` | What's in, what's out and who decides are written down |
+| 2. Decide | Asks at most five questions, each with a suggested answer, and cuts the first version to fit the date | `prd-writer`, `prioritize-work` | What's in, what's out and who decides are written down |
 | 3. Specify | Writes requirements with a check and a source. For AI, also what a wrong answer costs and what people see when it doesn't know | `prd-writer` | Every requirement could be checked by a stranger |
 | 4. Map the journey | Starts before the feature and ends after it | `user-stories` | You can see where people are and what goes wrong there |
 | 5. Write stories | One need each, with given, when and then. Adds the first time, nothing found, no permission, a mistake, and an unsure or wrong AI | `user-stories` | Every must-have requirement has a story |
@@ -138,7 +138,7 @@ Keeps the product running, and finds the cause when it doesn't.
 Turns "how did last week go?" into a number, a chart and a short report.
 
 - Part of the job: measure real use, such as where people stop, so decisions don't rest on guesses
-- Skills: `metric-report`, `data-question-assistant` when the same questions keep coming
+- Skills: `product-metrics` to choose what to measure, `metric-report`, `data-question-assistant` when the same questions keep coming
 - Workflow: question, definition, table, query, check against something trusted, chart, report
 - Needs: read-only access, or an export, and the team's definitions
 - Leaves behind: a one-page report, with the query saved next to it

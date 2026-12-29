@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.0, December 29, 2026
+
+- Four new skills for product and business judgment: `problem-framing`, `prioritize-work`, `business-case` and `product-metrics`. Together they cover 15 frameworks, from 5 Whys to HEART, and pick the one that fits your question. They haven't been tested on real tasks yet.
+- Two new scripts: one scores a backlog as ranges and says which items are too close to call, and one compares costs, benefits and payback time.
+- [Scope](docs/scope.md) credits the people behind each framework.
+
 ## 0.9.0, December 29, 2026
 
 - The README opens with a diagram of how each agent helps build an AI product, and which part of the job it covers. The everyday phrases moved to [their own page](docs/what-to-say.md).

@@ -1,20 +1,23 @@
 # Skills catalog
 
-What each of the 33 skills does, what it needs, what it leaves behind, and what usually comes next. "Changes your code" means it edits or adds code as part of the job.
+What each of the 37 skills does, what it needs, what it leaves behind, and what usually comes next. "Changes your code" means it edits or adds code as part of the job.
 
 ## Product discovery
 
 | Skill | What it does | Start with | Leaves behind | Changes your code | Often next |
 |---|---|---|---|---|---|
+| [problem-framing](../skills/problem-framing/SKILL.md) | Finds the real problem behind a request, using seven thinking tools | A request, a complaint or an idea | One problem in a sentence, with proof | No | `ai-opportunity-assessment` or `prd-writer` |
 | [customer-feedback-analysis](../skills/customer-feedback-analysis/SKILL.md) | Finds the real problems in reviews, tickets and surveys, counted by person | Reviews, support tickets, survey answers | Problems with counts and quotes, `feedback-tags.jsonl` | No | `prd-writer` |
 | [market-analysis](../skills/market-analysis/SKILL.md) | Compares you with what people could use in its place | A decision, and links to the alternatives | A report with a source for every fact | No | `prd-writer` |
 | [ai-opportunity-assessment](../skills/ai-opportunity-assessment/SKILL.md) | Finds where AI would help a business, where it wouldn't, and one pilot to start with | Interview notes, a process, a list of AI ideas | `assessment.md`, `opportunities.json` | No | `client-call-to-tickets` |
+| [business-case](../skills/business-case/SKILL.md) | Compares building, buying, changing the work and doing nothing | A problem, and the client's own numbers | A one-page case, `options.json` | No | `prioritize-work` |
 | [client-call-to-tickets](../skills/client-call-to-tickets/SKILL.md) | Turns a messy call into tickets, open questions and a recap | A call transcript or messy notes | `tickets.md`, `tickets.csv`, `recap.md` | No | `prd-writer` for something new |
 
 ## Product design
 
 | Skill | What it does | Start with | Leaves behind | Changes your code | Often next |
 |---|---|---|---|---|---|
+| [prioritize-work](../skills/prioritize-work/SKILL.md) | Decides what comes first and what to leave out | A list of ideas, and a goal | A ranked list with reasons, `items.json` | No | `prd-writer` |
 | [prd-writer](../skills/prd-writer/SKILL.md) | Writes a PRD where every requirement can be checked and has a source | An idea, notes, a call or a messy PRD | A PRD where each requirement has a check and a source | No | `user-stories` |
 | [user-stories](../skills/user-stories/SKILL.md) | Writes stories with acceptance criteria, including the moments people forget | A PRD, or a feature someone described | `docs/product/user-stories.md` | No | `uat-scenarios` and `technical-design` |
 | [uat-scenarios](../skills/uat-scenarios/SKILL.md) | Plans tests from the user's side, for real people in real situations | Stories, and a few real people | `docs/product/uat.md`, a script for the session | No | `prd-writer`, with what you learned |
@@ -33,6 +36,7 @@ What each of the 33 skills does, what it needs, what it leaves behind, and what 
 | Skill | What it does | Start with | Leaves behind | Changes your code | Often next |
 |---|---|---|---|---|---|
 | [pipeline-review](../skills/pipeline-review/SKILL.md) | Finds where an import or sync can lose, repeat or corrupt data | An import, sync or scheduled job | A report with proof for each finding | No, it tests a copy | `pii-and-cost-check` |
+| [product-metrics](../skills/product-metrics/SKILL.md) | Chooses the few numbers that show a product is helping | A goal, and what you can record | Definitions, today's values, warning numbers | No | `metric-report` |
 | [metric-report](../skills/metric-report/SKILL.md) | Answers a business question with a checked number and one chart | A question, and read-only access or an export | A one-page report and the saved query | No | `pipeline-review` if the data looks wrong |
 | [data-question-assistant](../skills/data-question-assistant/SKILL.md) | Lets people ask a database questions and get the right number | A database, and the questions people ask | Agreed definitions, `questions.jsonl` | Yes | `pii-and-cost-check` |
 
@@ -84,6 +88,8 @@ The [independent-reviewer](../agents/independent-reviewer.md) agent answers "are
 | A new client | `ai-opportunity-assessment`, `client-call-to-tickets`, `client-repo-setup`, then a build skill |
 | A new feature | `prd-writer`, `user-stories`, `ship-a-feature`, then `uat-scenarios` |
 | One change | `clean-code`, `review-changes`, `pull-request` |
+| Someone asks for a chatbot | `problem-framing`, `ai-opportunity-assessment`, `business-case` |
+| Too many ideas | `prioritize-work`, `prd-writer` |
 | Deciding what to fix | `customer-feedback-analysis`, `prd-writer`, `user-stories` |
 | A feature that gives bad answers | `llm-error-analysis`, the skill that built it, then `llm-error-analysis` again to compare |
 | Something broke | `incident-response`, `kubernetes-ops` if it runs in a cluster, the fix, then `production-watch` for a better alert |

@@ -11,10 +11,10 @@ Find the stage the project is at, check the gate before it, and do the next piec
 
 | Stage | Question to answer | Skill | What it leaves behind |
 |---|---|---|---|
-| 1. Discovery | What hurts, where would AI help, and what was asked for? | `customer-feedback-analysis`, `market-analysis`, `ai-opportunity-assessment` to choose, `client-call-to-tickets` to scope | `assessment.md`, `tickets.json`, `recap.md` |
-| 1b. Product design | What exactly are we building, for whom, and can they use it? | `prd-writer`, `user-stories`, `uat-scenarios`, `docs-system` | A PRD, stories, UAT scenarios and what's not covered |
+| 1. Discovery | What hurts, where would AI help, and what was asked for? | `problem-framing`, `customer-feedback-analysis`, `market-analysis`, `ai-opportunity-assessment` and `business-case` to choose, `client-call-to-tickets` to scope | `assessment.md`, `tickets.json`, `recap.md` |
+| 1b. Product design | What exactly are we building, for whom, and can they use it? | `prioritize-work`, `prd-writer`, `user-stories`, `uat-scenarios`, `docs-system` | A PRD, stories, UAT scenarios and what's not covered |
 | 2. AI engineering | What does the model do, and how do we know it's right? | `document-extraction` or `rag-architecture` to build, `llm-error-analysis` to improve | Checks in code, tested search, `eval-cases.jsonl` |
-| 3. Data engineering | Does the data arrive once, complete and correct? Can people ask it questions and get the right number? | `pipeline-review`, `metric-report`, `data-question-assistant` | Findings with a test for each, checked definitions |
+| 3. Data engineering | Does the data arrive once, complete and correct? Can people ask it questions and get the right number? | `pipeline-review`, `product-metrics`, `metric-report`, `data-question-assistant` | Findings with a test for each, checked definitions |
 | 4. Software engineering | How should it be built, tested and released? Is it safe, and what does it cost? | `technical-design`, `ship-a-feature`, `testing-strategy`, `pull-request`, `ci-pipeline`, `security-check`, `pii-and-cost-check` | A design, tested changes, a data map, cost per document |
 | 4b. Operations | Is it healthy, and what do we do when it isn't? | `production-watch`, `incident-response`, `support-case`, `kubernetes-ops`, `infrastructure-review` | Alerts that matter, incident notes, solved cases |
 | 5. Development quality | Did we build what was agreed? Can people explain it and work on it without being briefed again? | `client-repo-setup`, `clean-code`, `review-changes`, `implementation-audit`, `teach-me-the-code` | `CLAUDE.md`, `audit.md`, `learning-notes.md` |
@@ -74,7 +74,7 @@ Match the effort to the risk. A two-day prototype with made-up data needs stage 
 
 **Before going live:** real people have done the must-have UAT scenarios. Then go through `references/production-checklist.md` line by line, with evidence for each. It covers mistakes, access, failures, alerts, cost, going back a version and who looks after it. Someone who didn't write the code has to do this review. If you worked on it in this conversation, hand it to the `independent-reviewer` agent, or to any fresh agent if that one isn't installed. Send only the folder and the question. Your summary of the work would tell it what to think. Then pass on its answer as it is, and save its report. If no other agent is available, you can list problems and you can't say "ready".
 
-**After going live:** the business number this was built for is compared with what it was before. A named person reads a sample of outputs each week, every new failure becomes an eval, and the checklist is gone through again after a big change.
+**After going live:** the business number, chosen with `product-metrics`, is compared with what it was before. A named person reads a sample of outputs each week, every new failure becomes an eval, and the checklist is gone through again after a big change.
 
 If the user wants to go past a gate, say what the risk is in one line and carry on. It's their call. Record it in `CLAUDE.md` under open risks. There are two exceptions. Real personal data needs a clear yes from whoever owns it. A decision about someone's money, health, job, rights or safety needs a person making the final call.
 

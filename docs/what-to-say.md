@@ -6,9 +6,12 @@ Find your situation, and say the line next to it. Your own words work too. To as
 
 | When this happens | Say this | What you get |
 | --- | --- | --- |
+| Someone asks for a solution, such as a chatbot | "Are we solving the right problem?" | The problem in one sentence, with proof, and what to check first |
 | Reviews and support tickets are piling up | "What are customers complaining about?" | The real problems, how many people have each, and what to do |
 | You need to know what else people could use | "How do we compare with our competitors?" | What to match, where you could win, what to leave alone |
 | A client asks what AI could do for them | "Where would AI help here?" | One pilot to start with, and what not to build |
+| You have to choose a tool or build one | "Should we build or buy this?" | Costs, benefits and payback as ranges, and one recommendation |
+| There are too many ideas | "What should we build first?" | A ranked list, what to leave out, and the guess that matters most |
 | A client call just ended | "Turn this call into tickets" | Tickets with quotes from the call, questions still open, a recap to send |
 | You have an idea and need to agree on it | "Turn these notes into a PRD" | Requirements anyone can check, and the questions still open |
 | It's time to build | "Break this PRD into user stories" | Stories with criteria, including the moments people forget |
@@ -47,6 +50,7 @@ Find your situation, and say the line next to it. Your own words work too. To as
 | You'd like to hear about problems before customers do | "What should we alert on?" | A few alerts someone will act on |
 | It broke in production | "Users are getting wrong answers" | The harm stopped first, then the cause, the repair and what to change |
 | One customer is stuck | "Look into this ticket" | The cause, a reply to send, and a note for engineering |
+| Nobody agrees on what success looks like | "What should we measure?" | A few numbers, each with a definition and a warning number |
 | Someone wants last week's numbers | "Show me last week's active users" | A checked number, one chart and a short report |
 | The AI gives bad answers | "Why does it keep getting this wrong?" | The causes, what to fix first, and tests so it stays fixed |
 | An import ran twice, or lost rows | "Can I rerun this safely?" | Where data gets lost or doubled, with proof |

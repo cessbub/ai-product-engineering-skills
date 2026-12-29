@@ -52,6 +52,10 @@ These ran on the [example projects](../examples/README.md), with no comparison r
 
 The models in those projects are stand-ins, so none of this shows how accurate a real one would be.
 
+## Not tested yet: the four skills added in 0.10.0
+
+`problem-framing`, `prioritize-work`, `business-case` and `product-metrics` have never been run on a task, and have no test cases yet. The scripts in `prioritize-work` and `business-case` have their own tests, and I checked their example results by hand.
+
 ## Not tested yet: the 14 skills added in 0.8.0 and 0.9.0
 
 `ship-a-feature`, `testing-strategy`, `clean-code`, `review-changes`, `pull-request`, `ci-pipeline`, `production-watch`, `kubernetes-ops`, `infrastructure-review`, `security-check`, `metric-report`, `support-case`, `market-analysis` and `hardware-tuning` have never been run on a task, and have no test cases yet. The phrase test below doesn't include them either. The script in `security-check` has its own tests, and I ran the before and after examples in `clean-code` to check that they behave the same. Nothing here was tried on a real cluster, cloud account or device.

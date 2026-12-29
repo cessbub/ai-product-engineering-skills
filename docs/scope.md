@@ -57,3 +57,24 @@ Every topic in the [enterprise-harness-engineering](https://github.com/addxai/en
 | datahub-schema-search, superset, dagster | `metric-report`, and `pipeline-review` for the jobs |
 | troubleshooting, cs-workspace, sla-alert-analysis | `support-case` |
 | firmware-build, instrument-ops | `hardware-tuning` |
+
+## Frameworks, and who they come from
+
+Four skills use well-known product frameworks. The explanations, examples and scripts are my own, and the ideas belong to the people below.
+
+| Framework | From | Here |
+|---|---|---|
+| Jobs to Be Done | Made popular by Clayton Christensen. Tony Ulwick, Bob Moesta and others developed it too, and who was first is disputed. | `problem-framing` |
+| 5 Whys | Toyota. A [paper in BMJ Quality & Safety](https://qualitysafety.bmj.com/content/early/2016/09/02/bmjqs-2016-005849.full) explains its limits, which is why the skill asks for branches and proof. | `problem-framing` |
+| First Principles | An old idea in philosophy and physics | `problem-framing` |
+| Double Diamond | [The UK Design Council](https://www.designcouncil.org.uk/our-resources/the-double-diamond/history-of-the-double-diamond/) | `problem-framing` |
+| Opportunity Solution Tree | Teresa Torres, [Product Talk](https://www.producttalk.org/) | `problem-framing` |
+| Assumption Mapping | David J. Bland, in [Testing Business Ideas](https://www.strategyzer.com/library/testing-business-ideas-book-summary) | `problem-framing` |
+| Desirability, Feasibility, Viability | Common in design thinking, and often credited to IDEO. I couldn't confirm who was first. | `problem-framing` |
+| Impact vs. Effort | Common practice, with no single author I could find | `prioritize-work` |
+| RICE | Sean McBride at Intercom | `prioritize-work` |
+| MoSCoW | Dai Clegg | `prioritize-work` |
+| Build vs. Buy, Cost-Benefit Analysis | Common practice | `business-case` |
+| North Star Metric | Common in product teams. I couldn't confirm who was first. | `product-metrics` |
+| AARRR | Dave McClure | `product-metrics` |
+| HEART | Kerry Rodden, Hilary Hutchinson and Xin Fu, in a [2010 paper from Google](https://research.google/pubs/measuring-the-user-experience-on-a-large-scale-user-centered-metrics-for-web-applications/) | `product-metrics` |

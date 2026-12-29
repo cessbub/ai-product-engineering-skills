@@ -4,17 +4,6 @@
 
 ---
 
-AI makes a demo fast. Then real people use it, and it breaks in places the demo never showed:
-
-- The client changed their mind halfway through the call, and nobody wrote it down.
-- The AI had no way to say "I don't know", so it made up an invoice number that looked right.
-- The data arrived twice, or not at all, and the job still said "done".
-- The tests passed because they tested very little.
-
-Only one of those is about the AI model. The rest is everyday product and engineering work that's easy to skip when building is this quick.
-
----
-
 ## What this is
 
 A skill is a set of instructions that Claude reads when your task matches it. Each one here covers a job where AI products often go wrong: the steps, the usual mistakes, and what "done" means.

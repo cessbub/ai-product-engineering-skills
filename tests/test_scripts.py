@@ -95,15 +95,6 @@ class SkillFiles(unittest.TestCase):
             used |= set(skills)
         self.assertEqual(used, {p.name for p in SKILLS.iterdir() if p.is_dir()})
 
-    def test_the_readme_count_of_tested_skills_matches_the_catalog(self):
-        catalog = (ROOT / "docs/skills-catalog.md").read_text(encoding="utf-8")
-        rows = re.findall(r"^\| \[[\w-]+\]\(\.\./skills/.*\| (Yes|Not yet) \|$", catalog, re.M)
-        done, total = rows.count("Yes"), len(rows)
-        self.assertEqual(total, len([p for p in SKILLS.iterdir() if p.is_dir()]))
-        readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn(f"{done} of the {total} skills have been tested", readme)
-        self.assertIn(f"The other {total - done} haven't", readme)
-
     def test_the_artifact_registry_lists_every_skill_once(self):
         text = (SKILLS / "product-engineering-workflow/references/artifact-registry.md").read_text(encoding="utf-8")
         listed = re.findall(r"^\| `([\w-]+)` \|", text, re.M)

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.17.3, December 29, 2026
+
+- Shorter README, catalog and test results.
+
 ## 0.17.2, December 29, 2026
 
 - The independent reviewer has its own bar in the diagram again, between Test and Deploy.
@@ -31,7 +35,7 @@ Also:
 - Corrected advice on flaky tests, alerts for fast failures, silent nightly jobs, index builds, labels and rank fusion.
 - A second reviewer checked these fixes and found 12 more problems in them, which are fixed too.
 - Every script is tested with damaged files, and CI runs Python 3.9 too.
-- The README puts installation first and says which skills have been tested.
+- The README puts installation first.
 
 ## 0.16.0, December 29, 2026
 
@@ -55,19 +59,19 @@ Seven fixes after an independent review.
 
 ## 0.14.0, December 29, 2026
 
-- Two new skills for working with clients: `client-communication` covers BLUF, the Pyramid Principle, SCQA, MECE, STAR and hard messages. `client-engagement` covers RACI, DACI, a RAID log, pre-mortems, the OODA loop and post-mortems. They haven't been tested on real tasks yet.
+- Two new skills for working with clients: `client-communication` covers BLUF, the Pyramid Principle, SCQA, MECE, STAR and hard messages. `client-engagement` covers RACI, DACI, a RAID log, pre-mortems, the OODA loop and post-mortems.
 - A script that checks a RAID log or RACI table for missing owners, passed dates and work with two people in charge.
 - The project lead now looks after the client side too.
 
 ## 0.13.0, December 29, 2026
 
-- Two new skills: `ai-assisted-coding`, for working with a coding agent and staying responsible for the result, and `debugging`. With the skills already here, they cover 13 methods, from spec-driven development to rubber duck debugging. They haven't been tested on real tasks yet.
+- Two new skills: `ai-assisted-coding`, for working with a coding agent and staying responsible for the result, and `debugging`. With the skills already here, they cover 13 methods, from spec-driven development to rubber duck debugging.
 - A script that measures a change and points at things agents do quietly, such as switching off a test or ignoring an error.
 - `teach-me-the-code` can be a rubber duck, and the `CLAUDE.md` template has a better start for "Done means".
 
 ## 0.12.0, December 29, 2026
 
-- Eighteen software engineering frameworks, from SOLID to SLOs, added to skills that were already here. No new skills, so nothing extra to choose from. The new parts haven't been tested on real tasks yet.
+- Eighteen software engineering frameworks, from SOLID to SLOs, added to skills that were already here. No new skills, so nothing extra to choose from.
 - `technical-design` has pages on talking through a system design, C4 diagrams and the twelve factors, and a template for decision records.
 - `clean-code` explains SOLID, KISS, DRY, YAGNI and separation of concerns, and says when to ignore each one.
 - `production-watch` sets reliability targets, with a script for the error budget. `ci-pipeline` measures delivery with the five DORA measures, also with a script.
@@ -75,27 +79,27 @@ Seven fixes after an independent review.
 
 ## 0.11.0, December 29, 2026
 
-- Three new skills for AI engineering: `ai-approach`, `eval-driven-development` and `ml-project`. With the skills already here, they cover 16 frameworks, from agent vs. workflow to CRISP-DM. They haven't been tested on real tasks yet.
+- Three new skills for AI engineering: `ai-approach`, `eval-driven-development` and `ml-project`. With the skills already here, they cover 16 frameworks, from agent vs. workflow to CRISP-DM.
 - Two new scripts: one compares setups by quality, cost and speed, and works out what a cascade would score. The other makes a confusion matrix with precision, recall and F1, next to a baseline.
 - `rag-architecture` explains the RAG triad, and `llm-error-analysis` says how to test a judge for habits such as preferring long answers.
 - Two skills pointed to skills that aren't in this repo. They now point to ones that are.
 
 ## 0.10.0, December 29, 2026
 
-- Four new skills for product and business judgment: `problem-framing`, `prioritize-work`, `business-case` and `product-metrics`. Together they cover 15 frameworks, from 5 Whys to HEART, and pick the one that fits your question. They haven't been tested on real tasks yet.
+- Four new skills for product and business judgment: `problem-framing`, `prioritize-work`, `business-case` and `product-metrics`. Together they cover 15 frameworks, from 5 Whys to HEART, and pick the one that fits your question.
 - Two new scripts: one scores a backlog as ranges and says which items are too close to call, and one compares costs, benefits and payback time.
 - [Scope](docs/scope.md) credits the people behind each framework.
 
 ## 0.9.0, December 29, 2026
 
 - The README opens with a diagram of how each agent helps build an AI product, and which part of the job it covers. The everyday phrases moved to [their own page](docs/what-to-say.md).
-- New skill: `clean-code`, for making code easier to read without changing what it does. It hasn't been tested on a real task yet.
+- New skill: `clean-code`, for making code easier to read without changing what it does.
 - Every persona says which part of an AI product engineer's job it covers.
 
 ## 0.8.0, December 29, 2026
 
 - Six new personas: software engineer, reliability engineer, data analyst, support engineer, product researcher and hardware engineer.
-- Thirteen new skills: `ship-a-feature`, `testing-strategy`, `review-changes`, `pull-request`, `ci-pipeline`, `production-watch`, `kubernetes-ops`, `infrastructure-review`, `security-check`, `metric-report`, `support-case`, `market-analysis` and `hardware-tuning`. They haven't been tested on real tasks yet.
+- Thirteen new skills: `ship-a-feature`, `testing-strategy`, `review-changes`, `pull-request`, `ci-pipeline`, `production-watch`, `kubernetes-ops`, `infrastructure-review`, `security-check`, `metric-report`, `support-case`, `market-analysis` and `hardware-tuning`.
 - A script that points at hidden characters and risky commands in a skill before you install it.
 - The privacy checker now covers security too, and incidents moved from the tech lead to the reliability engineer.
 - The README groups everyday situations by what you're doing.

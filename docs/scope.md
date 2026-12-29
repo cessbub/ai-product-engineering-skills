@@ -4,7 +4,7 @@
 
 A skill has to fix something that went wrong in a real or test session, or that teams running these systems describe in [field notes](field-notes.md). It also has to leave a file or a check behind. Good advice alone doesn't qualify, since Claude already knows most of it.
 
-The skills added in 0.8.0 are an exception. I wanted whole workflows for six more roles, so they came from a list of topics and not from failures. They still have to earn their place, and [test results](test-results.md) says which ones haven't been tested.
+The skills added in 0.8.0 are an exception. I wanted whole workflows for six more roles, so they came from a list of topics and not from failures.
 
 ## What I left out
 

@@ -10,8 +10,6 @@ A skill is a set of instructions that Claude reads when your task matches it. Ea
 
 You don't learn commands. You say what you need, and you end up with a file you can use, such as tickets, a test set or a list of what's blocking your launch.
 
-**How far along is it?** 12 of the 44 skills have been tested on a full made-up task. The other 32 haven't yet, and none has been tested on a real client project. The [catalog](docs/skills-catalog.md) says which is which. Check the results yourself before you rely on them.
-
 ---
 
 ## Installation

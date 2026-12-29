@@ -64,6 +64,14 @@ class SkillFiles(unittest.TestCase):
         for link in re.findall(r"\]\((?!https?:)([^)#]+)\)", readme):
             self.assertTrue((ROOT / link).exists(), link)
 
+    def test_the_commands_in_the_readme_are_skills(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        commands = re.findall(r"(?:→ `|^)/([\w-]+)", readme, re.M)
+        commands = [c for c in commands if c != "plugin"]
+        self.assertGreater(len(commands), 10)
+        for name in commands:
+            self.assertTrue((SKILLS / name / "SKILL.md").is_file(), name)
+
     def test_catalog_matches_the_skills(self):
         catalog = (ROOT / "docs/skills-catalog.md").read_text(encoding="utf-8")
         rows = {m[1]: m[0] for m in re.finditer(r"^\| \[([\w-]+)\]\(\.\./skills/.*$", catalog, re.M)}
@@ -91,7 +99,6 @@ class SkillFiles(unittest.TestCase):
             self.assertIsNotNone(row, f"{name} isn't in the README")
             for skill in skills:
                 self.assertTrue((SKILLS / skill).is_dir(), skill)
-                self.assertIn(f"`{skill}`", row[0])
             used |= set(skills)
         self.assertEqual(used, {p.name for p in SKILLS.iterdir() if p.is_dir()})
 

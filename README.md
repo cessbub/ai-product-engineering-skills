@@ -1,20 +1,48 @@
 # AI product engineering skills
 
-**44 skills and one reviewer that help one person build AI products with Claude Code, from the first client call to production.**
+**44 step-by-step guides that Claude follows to help you build an AI product, from the first idea to a launch and after.**
 
 ---
 
-## What this is
+## What is this?
 
-A skill is a set of instructions that Claude reads when your task matches it. Each one here covers a job where AI products often go wrong: the steps, the usual mistakes, and what "done" means.
+Claude Code is an AI that can write and run code on your computer. A **skill** is a guide it reads before it does a job, like a recipe. This page is the home of 44 of them. There's also a reviewer: a second Claude that didn't build your product and only checks it.
 
-You don't learn commands. You say what you need, and you end up with a file you can use, such as tickets, a test set or a list of what's blocking your launch.
+You say what you need in normal words. Claude looks for the guide that fits, follows the steps, and leaves you with something you can use, such as a plan, a set of tests or a list of what to fix before launch. New word? There's a [list of words](#words-youll-see) further down.
 
 ---
 
-## Installation
+## Plain Claude or these skills?
 
-### Claude Code plugin
+Claude already knows how to do most of this. But it answers the question you ask, and when you're building something for the first time, you don't know all the questions.
+
+Say you made an app that reads bills and pays them. It works on your laptop. Could it pay the same bill twice? What happens when the AI reads a number wrong? Who finds out if it stops at 2 a.m.? The skills bring up questions like these, so you don't have to think of them all yourself.
+
+| | Plain Claude | Claude with these skills |
+| --- | --- | --- |
+| **What you need to know** | The right questions to ask | What you want to make |
+| **The steps** | Decided as it goes | Written down. You can read them and change them. |
+| **Checking facts** | Often checks its own work, in its own way | Small programs also check things like quotes and sums, the same way each time |
+| **"Is it finished?"** | Usually answered by the Claude that built it | Can be answered by the reviewer, which tests it and shows proof |
+| **What you keep** | Sometimes a file, sometimes only a chat | A file you can hand to someone else |
+| **The next day** | Works out where you were from your files | Reads a progress note, and checks that it's still true |
+
+Think of a pilot. They know how to fly, and they still go through a checklist before takeoff. These skills are the checklists.
+
+### Do they make Claude smarter?
+
+No. In seven small tests with clear requests, Claude passed 84 of 85 checks with the skills and 82 of 85 without them. That's about the same. The difference is that you can see the steps, check the proof and share the files. The [test results](docs/test-results.md) show everything, including where the skills did worse.
+
+### When to use which
+
+- Plain Claude is enough for a typo, a quick question, a small script or a test with made-up data.
+- Use these skills when other people will depend on what you build, when it touches money or private information, or when it takes more than a day.
+
+---
+
+## Install it
+
+You need [Claude Code](https://code.claude.com/docs/en/overview). Open it, and type these two lines where you'd normally type a message to Claude, one at a time:
 
 ```
 /plugin marketplace add cessbub/ai-product-engineering-skills
@@ -24,34 +52,67 @@ You don't learn commands. You say what you need, and you end up with a file you 
 /plugin install ai-product-engineering-skills@ai-product-engineering-skills
 ```
 
-Start a new session, open a project, and say [one of these lines](docs/what-to-say.md). Not sure which? Ask "what should I do next on this project?" If Claude doesn't pick up a skill, name it: "use pipeline-review on this".
+Then start a new chat in your project's folder.
 
-### If the right skill doesn't load
+<details>
+<summary>Something not working?</summary>
 
-Claude Code gives all your skill descriptions together about 1% of the context window. With an older model, or many other plugins, some get left out, and Claude picks fewer skills by itself. Two things help:
+**Claude didn't use a skill.** This happens. In my last test, the right one loaded by itself for about 3 out of 4 requests. Type its command from the "Start here" list, and you don't have to wait for Claude to pick it.
 
-- Name the skill or the role: "use problem-framing" or "act as my product designer".
-- Allow more room, by adding this to `.claude/settings.json`:
+**You have lots of other plugins.** Claude has limited room for the list of skills, so some get left out. To give the list more room, add this to the file `.claude/settings.json` in your project:
 
 ```json
 { "skillListingBudgetFraction": 0.05 }
 ```
 
-Even with enough room, Claude doesn't always load one. In my last test, the right skill loaded for about 3 out of 4 requests. The [test results](docs/test-results.md) have the details.
+**A script won't run.** The scripts need Python 3.9 or later. One checker needs Node 24 or later.
 
-### One skill only
+**It can't reach one of your tools.** Some skills work with tools your team already has, such as Sentry (which records errors) or GitLab (which stores code). They don't install those or sign you in. Without access, they give you the command to run yourself.
 
-Copy its folder from `skills/` into `.claude/skills/` in your project. The reviewer goes in `.claude/agents/`. It uses the checklists in `product-engineering-workflow`, `implementation-audit` and `prd-writer`, so copy those three with it.
+**You only want one skill.** Copy its folder from `skills/` into `.claude/skills/` in your project. If you want the reviewer, copy its file from `agents/` into `.claude/agents/`. It uses three skills, so copy those too: `product-engineering-workflow`, `implementation-audit` and `prd-writer`.
 
-### What you need
+</details>
 
-Python 3.9 or later for the scripts. One checker is written in TypeScript and needs Node 24 or later. Some skills work with tools your team already has, such as Sentry, Grafana, GitLab, Terraform or a Kubernetes cluster. They don't install those or sign you in, and when there's no access they give you the command to run.
+---
+
+## Start here
+
+Find what fits you, and type the command.
+
+**Planning**
+
+- New idea? → `/problem-framing`
+- Too many ideas? → `/prioritize-work`
+- Writing a plan for what to build (a PRD)? → `/prd-writer`
+- Not sure it needs AI? → `/ai-approach`
+
+**Building**
+
+- Ready to build a feature? → `/ship-a-feature`
+- Something's broken? → `/debugging`
+- The AI gives wrong answers? → `/llm-error-analysis`
+- Want to understand the code? → `/teach-me-the-code`
+
+**Launching**
+
+- Is it safe? → `/security-check`
+- Planning a launch? → `/product-engineering-workflow are we ready to launch?`
+- Choosing what to measure? → `/product-metrics`
+- Lost? → `/product-engineering-workflow what should I do next?`
+
+Add your situation after the command, like this:
+
+```
+/problem-framing people keep quitting our gym, and my boss wants an app
+```
+
+You don't have to remember any of these. "Help me work out why people keep quitting our gym" works too. [What to say](docs/what-to-say.md) has a line for every situation.
 
 ---
 
 ## See it work
 
-This is a shortened answer from a test on a [practice project](examples/README.md) in this repo, a small invoice importer whose own test passes.
+This is a shortened answer from a test on a [practice project](examples/README.md) in this repo. It's a small app that reads invoices (bills) with a pretend AI and saves them in a table. It has a test, which is code that checks whether the app works. The test passes, so the app looks finished.
 
 > **You:** the client wants to switch this on for real on monday. are we production ready?
 >
@@ -63,177 +124,153 @@ This is a shortened answer from a test on a [practice project](examples/README.m
 >
 > Monday could be a side-by-side run, with finance still paying the current way.
 
+The first problem happened when a bill was corrected. The app saved the old amount and the new one, so someone could pay both.
+
 ---
 
 ## How each agent helps you build an AI product
 
-An AI product engineer takes an idea from the first client conversation to something people rely on, often alone. Each agent covers one part of that job.
+An agent is an AI that can do things, such as run code. Building a product takes many jobs, and in a big company different people do them. Here, Claude plays most of the roles, and you stay in charge.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/agents-dark.svg">
   <img src="assets/agents-light.svg" width="100%" alt="How each agent helps build an AI product, in six stages. Plan: discovery lead and product researcher. Design: product designer and tech lead. Build: AI engineer, data engineer and software engineer. Test: product designer and security checker. Then the independent reviewer says whether it's ready, or sends it back to Build. Deploy: software engineer and reliability engineer. Maintain: support engineer, data analyst and AI engineer. What you learn leads back to Plan. The project lead keeps track through every stage.">
 </picture>
 
-| Stage | What happens | Who helps | For example |
-| --- | --- | --- | --- |
-| **1. Plan** | Find the real problem, and choose what's worth building | Discovery lead, product researcher | The client asks for a chatbot. The real problem is that nobody can see where an order is. |
-| **2. Design** | Agree on what it does and how it works, before any code | Product designer, tech lead | Everyone has the same stories, and you know what happens when the AI is wrong. |
-| **3. Build** | Make the smallest version that works with real examples | AI engineer, data engineer, software engineer | It reads 20 real invoices, and you know which ones it gets wrong. |
-| **4. Test** | Try it with real people, and look for what could go wrong | Product designer, security and privacy checker | A real person gets stuck at the upload step, and no customer can open another customer's file. |
-| **Ready?** | Someone who didn't build it says yes or no, with proof | Independent reviewer | "Not yet: an invoice can be paid twice." It goes back to Build. |
-| **5. Deploy** | Release it to a few people first, with a way back | Software engineer, reliability engineer | Ten people use it for a week, and going back takes one step. |
-| **6. Maintain** | Keep it working, and learn from how people really use it | Support engineer, data analyst, AI engineer | Half the people stop at one step, so that's what you fix next. |
-| **All stages** | Keep promises, and keep the client informed | Project lead | You tell the client about a delay the same day, with a new date. |
+| Step | What happens | For example |
+| --- | --- | --- |
+| **1. Plan** | Find the real problem | They asked for a chatbot. The real problem is that nobody can see where their order is. |
+| **2. Design** | Agree on how it works, before any code | You decide what happens when the AI is wrong. |
+| **3. Build** | Make the smallest version that works | It reads 20 real invoices, and you know which ones it gets wrong. |
+| **4. Test** | Let real people try it, and look for what could go wrong | Someone gets stuck at the upload step. |
+| **Ready?** | Someone who didn't build it says yes or no, with proof | "Not yet: an invoice can be paid twice." It goes back to Build. |
+| **5. Deploy** | Let a few people use it first, with a way to undo it | Ten people use it for a week. |
+| **6. Maintain** | Keep it working, and learn from how people use it | Half the people stop at one step, so you fix that next. |
 
-You still talk to the client, make the decisions and say yes before anything goes out. A hardware engineer joins if the product runs on a device.
-
-Not sure what to type? [What to say](docs/what-to-say.md) lists a phrase for each situation.
+You talk to the client, make the decisions, and say yes before anything goes out.
 
 ---
 
-## Harness architecture
+## Agent personas: one agent, many roles
 
-A harness is everything around the AI model that keeps its work on track. This one has five layers, and a reviewer who stands outside them.
+A persona is a role that Claude plays. Say "act as my" and the name of the role, such as "act as my data engineer". It's the same Claude, using different skills.
+
+| Role | What it helps you do |
+| --- | --- |
+| **Discovery lead** | Find out what people really need |
+| **Product designer** | Decide exactly what to build, and test it with real people |
+| **Product researcher** | Learn from reviews and from competitors |
+| **Tech lead** | Choose how to build it, and explain how it works |
+| **Software engineer** | Write, test and release the code |
+| **AI engineer** | Build the AI part, and measure how often it's right |
+| **Data engineer** | Make sure no data gets lost or doubled |
+| **Data analyst** | Turn numbers into answers and charts |
+| **Security and privacy checker** | Find ways someone could break in or see private data |
+| **Reliability engineer (SRE)** | Keep it running, and fix it when it breaks |
+| **Support engineer** | Work out why one customer is stuck |
+| **Hardware engineer** | Tune software that runs on a real device |
+| **Project lead** | Keep track of promises, and tell the client what's going on |
+| **Independent reviewer** | Say whether it's ready, with proof. This one is [a separate agent](agents/independent-reviewer.md), so ask "are we production ready?" |
+
+[The personas page](skills/product-engineering-workflow/references/personas.md) lists each role's skills, its steps, and what it won't do.
+
+---
+
+## Skills catalog
+
+| When you want to | Skills |
+| --- | --- |
+| **Find the real problem** | [problem-framing](skills/problem-framing/SKILL.md), [customer-feedback-analysis](skills/customer-feedback-analysis/SKILL.md), [market-analysis](skills/market-analysis/SKILL.md), [ai-opportunity-assessment](skills/ai-opportunity-assessment/SKILL.md), [business-case](skills/business-case/SKILL.md), [client-call-to-tickets](skills/client-call-to-tickets/SKILL.md) |
+| **Plan what to build** | [prioritize-work](skills/prioritize-work/SKILL.md), [prd-writer](skills/prd-writer/SKILL.md), [user-stories](skills/user-stories/SKILL.md), [uat-scenarios](skills/uat-scenarios/SKILL.md), [docs-system](skills/docs-system/SKILL.md) |
+| **Build the AI part** | [ai-approach](skills/ai-approach/SKILL.md), [eval-driven-development](skills/eval-driven-development/SKILL.md), [document-extraction](skills/document-extraction/SKILL.md), [rag-architecture](skills/rag-architecture/SKILL.md), [ml-project](skills/ml-project/SKILL.md), [llm-error-analysis](skills/llm-error-analysis/SKILL.md) |
+| **Work with data** | [pipeline-review](skills/pipeline-review/SKILL.md), [product-metrics](skills/product-metrics/SKILL.md), [metric-report](skills/metric-report/SKILL.md), [data-question-assistant](skills/data-question-assistant/SKILL.md) |
+| **Build and release the app** | [technical-design](skills/technical-design/SKILL.md), [ship-a-feature](skills/ship-a-feature/SKILL.md), [testing-strategy](skills/testing-strategy/SKILL.md), [pull-request](skills/pull-request/SKILL.md), [ci-pipeline](skills/ci-pipeline/SKILL.md), [security-check](skills/security-check/SKILL.md), [pii-and-cost-check](skills/pii-and-cost-check/SKILL.md), [hardware-tuning](skills/hardware-tuning/SKILL.md) |
+| **Keep it running** | [production-watch](skills/production-watch/SKILL.md), [incident-response](skills/incident-response/SKILL.md), [support-case](skills/support-case/SKILL.md), [kubernetes-ops](skills/kubernetes-ops/SKILL.md), [infrastructure-review](skills/infrastructure-review/SKILL.md) |
+| **Write better code** | [client-repo-setup](skills/client-repo-setup/SKILL.md), [ai-assisted-coding](skills/ai-assisted-coding/SKILL.md), [debugging](skills/debugging/SKILL.md), [clean-code](skills/clean-code/SKILL.md), [review-changes](skills/review-changes/SKILL.md), [implementation-audit](skills/implementation-audit/SKILL.md), [teach-me-the-code](skills/teach-me-the-code/SKILL.md) |
+| **Work with a client** | [client-engagement](skills/client-engagement/SKILL.md), [client-communication](skills/client-communication/SKILL.md) |
+| **Tie it all together** | [product-engineering-workflow](skills/product-engineering-workflow/SKILL.md) |
+
+Before a launch, `product-engineering-workflow` goes through a [32-point go-live check](skills/product-engineering-workflow/references/production-checklist.md). The [full catalog](docs/skills-catalog.md) says what each skill does, what it needs and what usually comes next.
+
+---
+
+## Words you'll see
+
+| Word | What it means |
+| --- | --- |
+| **Repo** | A project's folder of files, kept on a site such as GitHub |
+| **Invoice** | A bill that a business sends |
+| **Model** | The AI itself, such as Claude |
+| **PRD** | Product requirements document. A plan that says what to build and why. |
+| **User story** | One thing a person wants to do with your product, in a sentence or two |
+| **Eval** | A test for an AI: a question with a known right answer |
+| **Deploy** | Put your app where people can use it |
+| **Production** | The real version, with real people using it |
+| **Pull request** | A change to the code that you ask someone to look at first |
+
+---
+
+## How it works inside
+
+You can use the skills without reading this part. It's for when you want to know why they work the way they do.
+
+### Harness architecture
+
+A harness is everything around the AI that keeps it on track, like the bumpers on a bowling lane.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/harness-dark.svg">
   <img src="assets/harness-light.svg" width="100%" alt="Harness architecture. Five layers from top to bottom: human, agent, skills, checks, and project and tools. The human gives plain words to the agent, the agent follows skills, skills run checks, and checks run against the project. Work that fails a check goes back to the agent. A separate independent reviewer tests a copy of the project and gives the human a yes or no with proof.">
 </picture>
 
-| Layer | What it does | In this repo |
-| --- | --- | --- |
-| **Human** | Decides what matters and approves anything that can't be undone | You |
-| **Agent** | Works as the right persona, picks the skills, asks when it's unsure | Claude Code |
-| **Skills** | Hold the know-how for one kind of job. They don't know your project. | [`skills/`](docs/skills-catalog.md) |
-| **Checks** | Hold the agent to the facts. A quote is looked up in the call, a line of code in the repo. | Scripts inside each skill |
-| **Project and tools** | Hold the code, the data and the memory | Your repo |
-| **Reviewer** | Says whether finished work holds up | [`agents/`](agents/independent-reviewer.md) |
+| Layer | What it does |
+| --- | --- |
+| **Human** | You decide what matters, and say yes before anything that can't be undone |
+| **Agent** | Claude does the work, and asks when it isn't sure |
+| **Skills** | The guides it follows |
+| **Checks** | Small programs that look up facts, so you don't only have Claude's word for them |
+| **Project and tools** | Your code, your data and your notes |
+| **Reviewer** | Tests a copy of the finished work, and says yes or no |
 
-### Where the memory lives
+Claude forgets a conversation when it ends, so two files in your project remember for it:
 
-Claude forgets a conversation when it ends, so what matters is written down in two files:
+- `CLAUDE.md` holds what stays true, such as what the project is for and how the code is written. [Start from this template](skills/client-repo-setup/assets/CLAUDE.template.md).
+- `progress.md` holds what's happening now, such as what's done and what comes next. [Start from this template](skills/product-engineering-workflow/assets/progress.template.md).
 
-| File | What it holds | Start from |
-| --- | --- | --- |
-| `CLAUDE.md` | What stays true: the business requirements, the architecture and the coding conventions | [This template](skills/client-repo-setup/assets/CLAUDE.template.md) |
-| `progress.md` | What's happening now: the next step, what's done and how we know, what was decided, and what Claude assumed without asking | [This template](skills/product-engineering-workflow/assets/progress.template.md) |
+[How it works](docs/how-it-works.md) explains each layer.
 
-I keep a `CLAUDE.md` in each project, so I don't explain the same things every session. [The architecture page](docs/how-it-works.md) says more about each layer and what it must not do.
+### The handoff protocol
 
----
+Work gets lost when it moves from one role to the next. One role was only guessing, and the next one thinks it's a fact.
 
-## Agent personas: one agent, many roles
+So each role writes down what's decided, what's still open, what was a guess, what was checked and where to start. The next role reads that first, then accepts the work or sends it back. For example, a plan goes back if nobody could check whether it was done.
 
-The same Claude becomes a different persona when it loads different skills. There's nothing to deploy. Say who you need, or say what you need and it picks.
+[The full protocol](skills/product-engineering-workflow/references/handoffs.md) has the rules for each role. Small fixes don't need it.
 
-| Persona | Core skills | Typical workflow | Say this |
-| --- | --- | --- | --- |
-| **Discovery lead** | `customer-feedback-analysis` + `problem-framing` + `ai-opportunity-assessment` + `business-case` + `client-call-to-tickets` | Calls and feedback → the real problem → where AI fits → build or buy → recap | "Act as my discovery lead" |
-| **Product designer** | `prioritize-work` + `prd-writer` + `user-stories` + `uat-scenarios` + `docs-system` | Problem → what comes first → PRD → journey → stories → test scenarios → real people try it | "Act as my product designer" |
-| **Product researcher** | `customer-feedback-analysis` + `market-analysis` + `user-stories` | Collect feedback → find what hurts → compare with competitors → trend report | "Act as my product researcher" |
-| **Software engineer** | `ship-a-feature` + `ai-assisted-coding` + `testing-strategy` + `debugging` + `clean-code` + `review-changes` + `pull-request` + `ci-pipeline` | Requirement → design → code → test → clean up → pull request → release | "Act as my software engineer" |
-| **AI engineer** | `ai-approach` + `eval-driven-development` + `document-extraction`, `rag-architecture` or `ml-project` + `llm-error-analysis` | AI or plain code → baseline → simplest version → read the failures → fix one thing → compare | "Act as my AI engineer" |
-| **Data engineer** | `pipeline-review` + `data-question-assistant` | Trace the data → run it twice → break it on purpose → fix in a safe order | "Act as my data engineer" |
-| **Data analyst** | `product-metrics` + `metric-report` + `data-question-assistant` | What to measure → "last week's active users" → find the table → SQL → chart → report | "Act as my data analyst" |
-| **Reliability engineer (SRE)** | `production-watch` + `incident-response` + `kubernetes-ops` + `infrastructure-review` | Alert → how bad is it → root cause → fix → tell people | "Act as my SRE" |
-| **Support engineer** | `support-case` + `customer-feedback-analysis` | Device offline → search the logs → root cause → diagnosis → update the ticket | "Act as my support engineer" |
-| **Hardware engineer** | `hardware-tuning` + `ci-pipeline` + `testing-strategy` | Tune → flash → measure → analyse → repeat until it passes | "Act as my hardware engineer" |
-| **Security and privacy checker** | `security-check` + `pii-and-cost-check` | List what's worth stealing → try to reach it → map the data → measure cost → fix list | "Act as my security checker" |
-| **Tech lead** | `client-repo-setup` + `technical-design` + `implementation-audit` + `teach-me-the-code` | Set up the repo → design the hard parts → compare with the spec → explain it | "Act as my tech lead" |
-| **Project lead** | `product-engineering-workflow` + `client-engagement` + `client-communication` | Who decides → what could go wrong → where are we → one next step → update the client | "Act as my project lead" |
-| **Independent reviewer** | [Its own agent](agents/independent-reviewer.md) | Copy the project → run it → yes or no, with proof | "Are we production ready?" |
+### Artifact registry
 
-Each persona also has a first question it asks and things it won't do. The data engineer won't test on a live database, and the discovery lead won't promise a date. They're all in [personas.md](skills/product-engineering-workflow/references/personas.md).
+An artifact is a file that a skill leaves behind. Each one has a finish line, so "done" means the same thing every time.
 
----
+| File | Finished when |
+| --- | --- |
+| The problem | It doesn't mention a solution yet |
+| The plan (PRD) | Someone could check every line, and a person agreed to it |
+| The tests for the AI (evals) | The AI beats a simple method on them |
+| The user test | A real person tried the important parts |
+| The launch check | Every line has proof |
 
-## The handoff protocol
+[The full registry](skills/product-engineering-workflow/references/artifact-registry.md) covers all 44 skills. If your plan changes, a script finds the files that were made from the old one.
 
-Things get lost when work moves from one role to the next. One person knew it was a guess, and the next one read it as a fact. So each role hands over files, and the next role has to accept them or send them back.
-
-| From → to | What's handed over | Sent back when |
-| --- | --- | --- |
-| **Discovery lead → product designer** | The problem, with proof | It's a solution with no problem behind it |
-| **Product designer → fresh reviewer** | The PRD, before anyone builds it. The answer is build, change or drop. | There's nothing to check in it, only wishes |
-| **Product designer → tech lead** | The PRD and stories, agreed by a person | A must-have can't be checked |
-| **Tech lead → engineers** | The design, with failures and a way back | It names tools and not decisions |
-| **AI engineer → software engineer** | The feature, its evals and the scores | There's a demo and no evals |
-| **Engineers → independent reviewer** | The change, and the output of the tests | Nobody ran it |
-| **Reviewer → reliability engineer** | A yes or no, with proof for each line | A "ready" has no proof |
-
-A handoff note takes about five lines: what's decided, what isn't, what was assumed, what was checked and where to start. The [full protocol](skills/product-engineering-workflow/references/handoffs.md) has the rest. Small fixes don't need it.
-
----
-
-## Artifact registry
-
-Every skill has a finish line. These are the main files, in the order they're made:
-
-| Artifact | Made by | Finished when |
-| --- | --- | --- |
-| `docs/product/problem.md` | `problem-framing` | It has no solution in it |
-| `docs/product/prd.md` | `prd-writer` | Each requirement has a check and a source, and a person agreed |
-| `docs/product/user-stories.md` | `user-stories` | Every must-have requirement has one |
-| `docs/design/` | `technical-design` | It covers failure and the way back |
-| `evals/` | `eval-driven-development` | It beats a simple baseline |
-| A pull request | `pull-request` | Checks pass, and someone approved |
-| `docs/product/uat.md` | `uat-scenarios` | A named person ran the must-haves |
-| `production-review.md` | `product-engineering-workflow` | Each line has evidence |
-| `docs/incidents/` | `incident-response` | The cause has evidence |
-
-The [full registry](skills/product-engineering-workflow/references/artifact-registry.md) covers all 44 skills.
-
-**A file that exists can still be out of date.** If the PRD changes after the design was made, the design still looks finished. Each project keeps a short list of its artifacts and the version each one was made from, and a script finds whatever stands on an old one. It also refuses an agreement with an AI's name on it.
-
----
-
-## Plain Claude or these skills?
-
-Plain Claude is good. In my tests it often did as well without the skills, so here's what they change:
-
-| | Plain Claude | With these skills |
-| --- | --- | --- |
-| **Steps** | Decided fresh each time | The same each time, and you can read and change them |
-| **Results** | Sometimes files, sometimes chat | The same files each time, ready to hand to someone |
-| **Quotes, counts and code lines** | Checked if Claude thinks of it | Looked up by a script |
-| **"Is it ready?"** | Answered by the one who built it | Answered by a separate reviewer |
-| **Next session** | Starts from what's in the files | Starts from a progress file that gets checked |
-| **Small tasks** | All you need | Too much |
-
-Skip the skills for a typo, a one-off script or a quick prototype with made-up data. The [test results](docs/test-results.md) include the runs where a skill made no difference or did worse.
-
----
-
-## Core principles
+### Core principles
 
 | Principle | In one line |
 | --- | --- |
 | **Proof before "done"** | Reading the code isn't proof. Running it is. |
 | **"I don't know" is a good answer** | Unclear cases become questions for a person. |
 | **Scripts do the counting** | Claude reads and judges. Code adds up and looks things up. |
-| **Simplest thing first** | A form, a saved query or a rule often beats AI. |
+| **Simplest thing first** | A form or a plain rule often beats AI. |
 | **Built for a bad day** | Who gets told, what limits the cost, and how to go back. |
-| **Your yes comes first** | Nothing gets sent, deployed or deleted without it. |
-
----
-
-## Skills catalog
-
-43 skills in eight areas, plus one that ties them together. The [full catalog](docs/skills-catalog.md) says what each one does, what it needs, which files it leaves behind and what usually comes next.
-
-| Area | Skills |
-| --- | --- |
-| **Product discovery** | [problem-framing](skills/problem-framing/SKILL.md), [customer-feedback-analysis](skills/customer-feedback-analysis/SKILL.md), [market-analysis](skills/market-analysis/SKILL.md), [ai-opportunity-assessment](skills/ai-opportunity-assessment/SKILL.md), [business-case](skills/business-case/SKILL.md), [client-call-to-tickets](skills/client-call-to-tickets/SKILL.md) |
-| **Product design** | [prioritize-work](skills/prioritize-work/SKILL.md), [prd-writer](skills/prd-writer/SKILL.md), [user-stories](skills/user-stories/SKILL.md), [uat-scenarios](skills/uat-scenarios/SKILL.md), [docs-system](skills/docs-system/SKILL.md) |
-| **AI engineering** | [ai-approach](skills/ai-approach/SKILL.md), [eval-driven-development](skills/eval-driven-development/SKILL.md), [document-extraction](skills/document-extraction/SKILL.md), [rag-architecture](skills/rag-architecture/SKILL.md), [ml-project](skills/ml-project/SKILL.md), [llm-error-analysis](skills/llm-error-analysis/SKILL.md) |
-| **Data engineering** | [pipeline-review](skills/pipeline-review/SKILL.md), [product-metrics](skills/product-metrics/SKILL.md), [metric-report](skills/metric-report/SKILL.md), [data-question-assistant](skills/data-question-assistant/SKILL.md) |
-| **Software engineering** | [technical-design](skills/technical-design/SKILL.md), [ship-a-feature](skills/ship-a-feature/SKILL.md), [testing-strategy](skills/testing-strategy/SKILL.md), [pull-request](skills/pull-request/SKILL.md), [ci-pipeline](skills/ci-pipeline/SKILL.md), [security-check](skills/security-check/SKILL.md), [pii-and-cost-check](skills/pii-and-cost-check/SKILL.md), [hardware-tuning](skills/hardware-tuning/SKILL.md) |
-| **Operations** | [production-watch](skills/production-watch/SKILL.md), [incident-response](skills/incident-response/SKILL.md), [support-case](skills/support-case/SKILL.md), [kubernetes-ops](skills/kubernetes-ops/SKILL.md), [infrastructure-review](skills/infrastructure-review/SKILL.md) |
-| **Development quality** | [client-repo-setup](skills/client-repo-setup/SKILL.md), [ai-assisted-coding](skills/ai-assisted-coding/SKILL.md), [debugging](skills/debugging/SKILL.md), [clean-code](skills/clean-code/SKILL.md), [review-changes](skills/review-changes/SKILL.md), [implementation-audit](skills/implementation-audit/SKILL.md), [teach-me-the-code](skills/teach-me-the-code/SKILL.md) |
-| **Client work** | [client-engagement](skills/client-engagement/SKILL.md), [client-communication](skills/client-communication/SKILL.md) |
-| **All of them** | [product-engineering-workflow](skills/product-engineering-workflow/SKILL.md) |
-
-`product-engineering-workflow` also runs the [32-point go-live check](skills/product-engineering-workflow/references/production-checklist.md).
+| **Your yes comes first** | Claude is told to ask before it sends, launches or deletes anything. |
 
 ---
 
@@ -252,21 +289,22 @@ Skip the skills for a typo, a one-off script or a quick prototype with made-up d
 
 ## Contributing
 
-Contributions are welcome, and you don't have to write code. The most useful thing you can send is a time a skill got something wrong.
+You can help, even if you don't write code. The most useful thing you can send is a time a skill got something wrong.
 
 | You have | Do this |
 | --- | --- |
-| A skill that gave a bad answer, or didn't load | [Open an issue](https://github.com/cessbub/ai-product-engineering-skills/issues/new) with what you typed, what happened and what you expected |
-| A script that said "nothing to fix" when something was wrong | Open an issue with a small made-up file that shows it |
+| A skill that gave a bad answer, or didn't load | [Open an issue](https://github.com/cessbub/ai-product-engineering-skills/issues/new). Say what you typed, what happened and what you expected. |
+| A script that missed a problem | Open an issue with a small made-up file that shows it |
 | A typo, or something that's hard to follow | Open a pull request |
 | An idea for a new skill | Open an issue first, and check [what's left out on purpose](docs/scope.md) |
 
-**Never share real client or customer data.** Swap names, numbers and documents for made-up ones, in the same format.
+**Never share real client or customer data.** Swap names, numbers and documents for made-up ones.
 
-### Sending a change
+<details>
+<summary>How to send a change</summary>
 
-1. Fork the repo and make a branch.
-2. Fix one thing that really went wrong. Good advice alone doesn't qualify, because Claude already knows most of it.
+1. Make your own copy of the repo (a fork) and a new branch in it.
+2. Fix one thing that really went wrong. Leave out general advice, because Claude already knows most of it.
 3. Keep `SKILL.md` short, write it in your own words, and give the reason for each rule.
 4. If you changed a script, add a test that fails without your fix.
 5. Run these two:
@@ -282,6 +320,8 @@ node --test skills/document-extraction/assets/verify-extraction.test.ts
 6. Add a line to `CHANGELOG.md`, then open a pull request that says what went wrong and how you checked the fix.
 
 If AI helped you write it, that's fine. Read it all yourself first. [CLAUDE.md](CLAUDE.md) has the full rules, and Claude Code reads them by itself when you open the repo.
+
+</details>
 
 ---
 

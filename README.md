@@ -14,36 +14,6 @@ You say what you need in normal words. Claude looks for the guide that fits, fol
 
 ---
 
-## Plain Claude or these skills?
-
-Claude is already good at building things. The hard part is knowing what to ask for, especially if this is your first AI product.
-
-Say your app reads bills and pays them, and it works on your laptop. Would you think to ask these?
-
-- Could it pay the same bill twice?
-- What happens if the AI reads a number wrong?
-- If it stops working at 2 a.m., who finds out?
-
-Miss one, and you may only find out when it goes wrong. The skills have questions like that built in, so Claude can bring them up while there's still time to fix things.
-
-| | Plain Claude | Claude with these skills |
-| --- | --- | --- |
-| **What you bring** | Your idea, and the right questions | Your idea |
-| **The steps** | Claude decides them as it goes | You can read them, and change them |
-| **Checking facts** | Claude often checks its own work, in its own way | You also get small programs that check things like quotes and sums, the same way each time |
-| **"Is it finished?"** | The Claude that built it usually tells you | A reviewer that didn't build it can test it and show you proof |
-| **What you keep** | Sometimes a file, sometimes only your chat | A file you can hand to someone else |
-| **The next day** | Claude works out where you were from your files | Claude reads your progress note, and checks that it's still true |
-
-Think of a pilot. They know how to fly, and they still go through a checklist before takeoff. These skills are your checklists.
-
-### When to use which
-
-- Plain Claude is enough for a typo, a quick question, a small script, or trying something out with made-up data.
-- Use these skills when other people will depend on what you build, when it touches money or private information, or when it takes more than a day.
-
----
-
 ## Install it
 
 You need [Claude Code](https://code.claude.com/docs/en/overview). Open it, and type these two lines where you'd normally type a message to Claude, one at a time:

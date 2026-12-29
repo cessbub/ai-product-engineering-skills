@@ -1,6 +1,6 @@
 # AI product engineering skills
 
-**44 skills and one reviewer that help one person build AI products with Claude Code, from the first client call to something safe to run.**
+**44 skills and one reviewer that help one person build AI products with Claude Code, from the first client call to production.**
 
 ---
 

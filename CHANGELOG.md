@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.19.0, December 30, 2026
+
+- `product-engineering-workflow` designs new products and features with Google's Elephant-Goldfish Model before building: one session writes the design, and new agents that haven't seen the conversation review it. It says what to do when that plugin isn't installed.
+
 ## 0.18.2, December 29, 2026
 
 - The README shows how the skills follow the tasks in a real job post for an engineer who builds AI products.

@@ -29,6 +29,22 @@ For the client side of any stage, use `client-engagement` for roles, decisions a
 
 Stage 5 comes last in the table but starts first. Set up the project's `CLAUDE.md` on day one, then update it whenever a stage settles something.
 
+## Design with the Elephant-Goldfish Model
+
+Use Google's Elephant-Goldfish Model (EGM) to design a new product or feature before anyone builds it. The elephant is the session that knows the project and writes the design. The goldfish are new agents that read only the design and the files it points to, so they notice what the elephant took for granted.
+
+EGM is a separate plugin, and its skills don't load by themselves. Find the `installPath` of `egm@egm` in `~/.claude/plugins/installed_plugins.json`, read `docs/claude.md` and the `SKILL.md` you need under `skills/`, and follow it. `${CLAUDE_PLUGIN_ROOT}` in those files means that `installPath`.
+
+| The work | EGM skills, in order |
+|---|---|
+| A new product, a big feature, or a change to how the system fits together | `egm-brainstorm`, `egm-draft`, `egm-review`, `egm-resolve` |
+| A small feature or a refactor | `egm-lite` |
+| A typo, a wording or styling tweak, a quick bug fix | None. Make the change and test it |
+
+Start from what stage 1 and 1b left behind, such as the PRD and stories, so nobody answers the same questions twice. Use `technical-design` for the questions the draft has to answer about data, failures and the way back. Keep the approved design in `docs/designs/`.
+
+If the plugin isn't installed, say so and point to https://github.com/google/elephant-goldfish-model. Until it is, write the design with `technical-design` and give the file to a new agent with none of the conversation. If the user wants to skip the review, treat it like any other gate.
+
 ## Work as a persona
 
 When someone asks you to act as a role, such as a discovery lead, data engineer or tech lead, read `references/personas.md`. It gives each role its skills, its order of work, what it asks first and what it won't do. Without a request, pick the role that fits and name it in one line.
@@ -84,7 +100,7 @@ Match the effort to the risk. A two-day prototype with made-up data needs stage 
 
 ## Gates
 
-**Before building:** each ticket has a way to tell it's done. Someone has said what a wrong answer costs. Questions that could change the design have an answer or an agreed fallback.
+**Before building:** each ticket has a way to tell it's done. Someone has said what a wrong answer costs. Questions that could change the design have an answer or an agreed fallback. For a new product or feature, fresh reviewers have read the design, and the user approved it after their findings were dealt with.
 
 **Before showing the client:** `implementation-audit` shows what was agreed against what was built. The evals run, and you've read the failures yourself. The demo uses an input nobody tuned the prompt on. The person presenting can explain how it works and what it gets wrong.
 
